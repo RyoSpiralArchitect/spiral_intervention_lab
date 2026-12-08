@@ -8,7 +8,8 @@ Date: 2026-11-03. Follows [`structural_rescue_contract.md`](structural_rescue_co
 3. Fix the evaluator and pre-register a second baseline-failing split.
 
 Before any model run, six independent critics reviewed the design and five
-reviewed the code; the design below is the revised one.
+reviewed the code (62 findings, all addressed or recorded); the design below is
+the revised one.
 
 ## Step 0: evaluator v2
 
@@ -62,10 +63,14 @@ groups with exactly one output each. So:
 
 - `examples/structural_first_token_table.py` measures every catalog push at a
   boundary with one edited forward, then decodes one PR #39-path branch per
-  distinct first token, and repeats that decode for a second push with the same
-  first token on every sixth case. Mismatches are recorded, not raised. The
-  worker can reuse a packet built for the same state, which removes an unedited
-  readout forward per push.
+  distinct first token. On every sixth case it decodes again, from the push
+  with the largest cap that produced the same token (a lone push is decoded
+  twice). A push that fails is recorded and counts as no flip at its cap; a case
+  whose decomposition fails is kept as invalid and never scored. The worker can
+  reuse a packet built for the same state, which removes an unedited readout
+  forward per push.
+- `examples/structural_table_io.py` is the one selector of cases (the last
+  attempt per pool index) for the sampler and the analyzer alike.
 - `examples/structural_controller_sampling.py` asks the controller arms k times
   per case on the packets the table stored. No model runs; each choice is scored
   by lookup.
@@ -84,13 +89,21 @@ headroom only, never shown to a policy).
   maximum calibrated closure for its stratum (at least 5 calibration pushes);
   otherwise noop.
 - **Controller arms.** `controller` is the PR #39 prompt and packet byte for byte
-  (at 0.08). `controller_mechanics` adds actuator facts that hold by
+  (at 0.08). `controller_mechanics` adds three actuator facts that hold by
   construction: the edit acts on the next token only, an unchanged next token
-  means an identical continuation, pushing the current top token changes nothing,
-  and sentence-final punctuation ends the answer. `controller_datasheet` also
-  gets packet v3, whose recipes carry the datasheet: closure (n, min, median,
-  max) for the target's stratum, a reach band (likely, borderline, unlikely,
-  already top, uncalibrated) and whether the target ends the answer.
+  means an identical continuation, and sentence-final punctuation ends the
+  answer. `controller_datasheet` also gets packet v3, whose recipes carry the
+  datasheet as calibration data: closure (n, min, median, max) for the target's
+  stratum, a reach band (likely, borderline, unlikely, already top,
+  uncalibrated) and whether the target ends the answer.
+- **Support criterion (fixed before step 1).** Primary, choice level: an arm
+  helps only if it makes more choices whose push changes the first token on the
+  rescue split than its comparator, with no more harm-split losses. Secondary,
+  outcome level: more rescue-split rescues, no more harm-split losses.
+- **Provider calls.** One retry when no response arrived; a call that still
+  fails, or three failed calls in a row, stops the run; an invalid output or an
+  isolated non-transient error counts as noop; recorded rows are final on a
+  rerun. Settings the analysis will require are checked before any call.
 
 ## Step 1: datasheet for the controller (development)
 

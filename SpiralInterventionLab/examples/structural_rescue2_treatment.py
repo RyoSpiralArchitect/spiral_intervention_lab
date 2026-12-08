@@ -4,10 +4,12 @@ Reads the sweep's analysis and binds it, by hash, to the pool62 sweep manifest
 it analysed. Refuses unless that manifest froze the analysis plan the analysis
 used, the evaluator is unchanged since the sweep, reproduction passed with
 pushes compared, no pool case is missing, the measurement invariants are clean,
-the analysis code equals the code every contributing part snapshotted, and no
-third-token flip or already-top first-token change occurred at r*. Invalid
-cases and errored pushes are recorded, not refused: the analysis already
-excluded or scored them by the pre-declared rules. Then it copies the cap rule
+and the analysis code equals the code every contributing part snapshotted.
+Third-token flips and already-top first-token changes at r* are recorded: no
+controller prompt states anything they could contradict. Invalid pool cases and
+errored pushes are recorded, not refused, because the analysis already
+excluded or scored them by the pre-declared rules; on a PR #39 reference case
+they fail the bitwise reproduction gate instead. Then it copies the cap rule
 and r* from the analysis, binds the datasheets at r* and at 0.08, renders every
 controller prompt at r*, records the code that builds what the controller sees,
 and writes one JSON file that the screen-2 manifest embeds. After that file
@@ -23,26 +25,23 @@ from typing import Any
 
 from ..runtime import reach_datasheet
 from . import run_hygiene
-from .structural_controller_sampling import ARMS, prompt
+from .structural_controller_sampling import (
+    ARMS, MISSING_DATA_RULE, PINNED_SOURCES, REPLAY_RULE, RETRY_RULE, SAMPLES_PER_ARM, prompt,
+)
 from .structural_first_token_table import SWEEP_CAPS
 from .summarize_structural_table import BLOCKING_INVARIANTS, RESCUE2_COMPARISONS, SUPPORT_CRITERIA
 
 VERSION = "structural_rescue2_treatment_v2"
 CONTROL_CAP = 0.08
-SAMPLES = 3
 # The v1 confirmation cases are replayed in the rescue-2 table; their PR #39 receipt must be reproduced.
 CONFIRMATION_REFERENCE = "results/structural_rescue_contract_20261103/pilot/results.json"
-# What builds the packets and requests a controller sees.
-CONTROLLER_CODE = ("SpiralInterventionLab/examples/structural_controller_sampling.py",
-                   "SpiralInterventionLab/runtime/reach_datasheet.py",
-                   "SpiralInterventionLab/controllers/base.py",
-                   "SpiralInterventionLab/controllers/providers.py")
 DETERMINISTIC_ARMS = ("b0", "fixed", "fixed_readout", "random", "random_readout", "datasheet_rule",
                       "fixed_readout_at_control_cap", "datasheet_rule_at_control_cap")
 REQUIRED_KEYS = ("version", "sweep_analysis_sha256", "sweep_manifest_sha256", "sweep_checks", "cap_rule", "r_star",
                  "control_cap", "datasheets", "evaluator_sha256", "table", "deterministic_arms", "datasheet_rule",
                  "controller_arms", "samples_per_arm", "provider", "model", "opaque_case_ids", "system_prompt_sha256",
-                 "controller_code_sha256", "missing_data_rule", "errored_push_rule", "invalid_case_rule", "primary",
+                 "controller_code_sha256", "retry_rule", "missing_data_rule", "replay_rule", "errored_push_rule",
+                 "invalid_case_rule", "case_error_rule", "primary",
                  "comparisons", "comparison_scope", "harm", "strata", "secondary", "support_criteria", "inference")
 
 
@@ -80,9 +79,8 @@ def treatment(sweep_dir: Path) -> dict[str, Any]:
     if not analysis["analysis_sources"]["all_equal"]:
         raise ValueError("analysis_code_differs_from_what_the_sweep_parts_ran")
     cap = float(analysis["r_star"]["r_star"])
+    # Recorded, not gating: no controller prompt states anything these counts could contradict.
     at_r_star = analysis["mechanics"][f"{cap:.2f}"]
-    if at_r_star["third_token_flips"] or at_r_star["already_top_first_token_changes"]:
-        raise ValueError("third_token_flips_or_already_top_first_token_changes_at_r_star")
     sheets = {}
     for label, value in (("r_star", cap), ("control", CONTROL_CAP)):
         key = f"{value:.2f}"
@@ -112,20 +110,23 @@ def treatment(sweep_dir: Path) -> dict[str, Any]:
             "deterministic_arms": list(DETERMINISTIC_ARMS),
             "datasheet_rule": "readouts_in_source_order_skip_ends_output_and_already_top_push_first_gap_below_"
                               "stratum_max_closure_n_ge_5_else_noop",
-            "controller_arms": list(ARMS), "samples_per_arm": SAMPLES, "provider": "openai", "model": "gpt-5.6-luna",
+            "controller_arms": list(ARMS), "samples_per_arm": SAMPLES_PER_ARM, "provider": "openai",
+            "model": "gpt-5.6-luna",
             "opaque_case_ids": True,
             "system_prompt_sha256": {arm: _sha256(prompt(arm, cap).encode()) for arm in ARMS},
-            "controller_code_sha256": {path: _sha256((run_hygiene.REPO / path).read_bytes()) for path in CONTROLLER_CODE},
-            "missing_data_rule": "intention_to_treat_error_or_invalid_choice_counts_as_noop_one_transport_retry",
+            "controller_code_sha256": {path: _sha256((run_hygiene.REPO / path).read_bytes()) for path in PINNED_SOURCES},
+            "retry_rule": RETRY_RULE, "missing_data_rule": MISSING_DATA_RULE, "replay_rule": REPLAY_RULE,
             "errored_push_rule": "an_errored_push_counts_as_no_flip_the_b0_outcome_at_its_own_cap_and_is_listed",
             "invalid_case_rule": "a_case_whose_first_token_decomposition_failed_is_listed_and_never_scored",
+            "case_error_rule": "a_case_that_errors_is_rerun_once_as_a_new_part_attempt_if_it_errors_again_it_is_"
+                               "excluded_from_every_arm_and_listed",
             "primary": "choice_level_first_token_changing_choices_per_arm_on_the_rescue_split_and_harm_split_"
                        "losses_vs_b0_decided_by_support_criteria",
             "comparisons": [f"{left}_vs_{right}" for left, right in RESCUE2_COMPARISONS],
             "comparison_scope": "every_comparison_reported_separately_on_the_rescue_harm_and_confirmation_splits",
             "harm": "losses_vs_b0_on_the_harm_split_reported_separately_per_arm; "
                     "v1_confirmation_cases_reported_as_replay",
-            "strata": ["b0_failure_type", "top1_class", "family"],
+            "strata": ["b0_failure", "top1_class", "family"],
             "secondary": ["outcome_level_joint_success_rescue_and_loss_counts_per_arm_and_split_evaluator_v2_and_v1",
                           "oracle_ceiling_per_evaluator",
                           "fresh_datasheet_coverage_and_rule_flip_prediction_all_four_cells_and_gate_ties",

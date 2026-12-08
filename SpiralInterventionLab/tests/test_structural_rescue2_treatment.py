@@ -4,6 +4,7 @@ import json
 import pytest
 
 from SpiralInterventionLab.examples import run_hygiene
+from SpiralInterventionLab.examples import structural_controller_sampling as sampling
 from SpiralInterventionLab.examples import structural_rescue2_treatment as treat
 from SpiralInterventionLab.examples import structural_rescue_screen_v2 as screen2
 from SpiralInterventionLab.examples import summarize_structural_table as report
@@ -61,8 +62,8 @@ def test_treatment_binds_r_star_both_datasheets_every_prompt_and_the_controller_
     assert frozen["cap_rule"] == {**analysis["cap_rule"], "result": analysis["r_star"]}
     assert set(frozen["system_prompt_sha256"]) == {"controller", "controller_mechanics", "controller_datasheet"}
     assert frozen["controller_code_sha256"] == {path: sha((run_hygiene.REPO / path).read_bytes())
-                                                for path in treat.CONTROLLER_CODE}
-    assert set(treat.CONTROLLER_CODE) == {"SpiralInterventionLab/examples/structural_controller_sampling.py",
+                                                for path in sampling.PINNED_SOURCES}
+    assert set(sampling.PINNED_SOURCES) == {"SpiralInterventionLab/examples/structural_controller_sampling.py",
                                           "SpiralInterventionLab/runtime/reach_datasheet.py",
                                           "SpiralInterventionLab/controllers/base.py",
                                           "SpiralInterventionLab/controllers/providers.py"}
@@ -80,23 +81,15 @@ def test_treatment_binds_r_star_both_datasheets_every_prompt_and_the_controller_
     screen2.check_treatment(frozen)
 
 
-def test_mechanics_counterexamples_block_only_at_r_star(tmp_path):
-    def flips_at(cap):
-        def edit(analysis):
-            analysis["mechanics"][cap]["third_token_flips"] = 2
-            analysis["invariants"]["third_token_flip"] = [["gen_005", "r", float(cap)]] * 2
-        return edit
-    write_sweep(tmp_path, r_star=0.10, edit=flips_at("0.12"))
-    assert treat.treatment(tmp_path)["sweep_checks"]["mechanics_at_r_star"]["third_token_flips"] == 0
-    write_sweep(tmp_path, r_star=0.10, edit=flips_at("0.10"))
-    with pytest.raises(ValueError, match="at_r_star"):
-        treat.treatment(tmp_path)
-
-    def already_top(analysis):
+def test_mechanics_counts_at_r_star_are_recorded_not_gating(tmp_path):
+    # No controller prompt states anything third-token flips or already-top changes could contradict.
+    def counts(analysis):
+        analysis["mechanics"]["0.10"]["third_token_flips"] = 2
         analysis["mechanics"]["0.10"]["already_top_first_token_changes"] = 1
-    write_sweep(tmp_path, r_star=0.10, edit=already_top)
-    with pytest.raises(ValueError, match="at_r_star"):
-        treat.treatment(tmp_path)
+        analysis["invariants"]["third_token_flip"] = [["gen_005", "r", 0.10]] * 2
+    write_sweep(tmp_path, r_star=0.10, edit=counts)
+    recorded = treat.treatment(tmp_path)["sweep_checks"]["mechanics_at_r_star"]
+    assert (recorded["third_token_flips"], recorded["already_top_first_token_changes"]) == (2, 1)
 
 
 def _set(path, value):

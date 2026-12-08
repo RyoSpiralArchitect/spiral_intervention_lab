@@ -38,6 +38,7 @@ from .structural_table_io import load_table, measured
 
 VERSION = "structural_controller_sampling_v2"
 ARMS = ("controller", "controller_mechanics", "controller_datasheet")
+SAMPLES_PER_ARM = 3
 REPO = Path(__file__).resolve().parents[2]
 MAX_OUTPUT_TOKENS = 1600
 CLIENT_TIMEOUT_SECONDS = 90
@@ -198,9 +199,10 @@ def sampled_cases(table_dir: Path, cap: float) -> tuple[dict, list[dict], dict]:
             raise ValueError("measured_case_without_a_packet_at_this_cap:" + case["case_id"])
         pushed = {p["recipe_id"]: p.get("status") for p in case["pushes"] if abs(float(p["cap"]) - cap) < 1e-9}
         for offered in packet["recipes"]:
+            # An errored push is a measurement (no flip at its cap); an unpushed recipe is not.
             status = pushed.get(offered["recipe_id"], "not_pushed")
-            if status != "ok":
-                raise ValueError(f"offered_recipe_not_pushed_ok:{case['case_id']}:{offered['recipe_id']}:{status}")
+            if status not in ("ok", "error"):
+                raise ValueError(f"offered_recipe_not_pushed:{case['case_id']}:{offered['recipe_id']}:{status}")
     parts = set(binding["chosen_parts"].values())
     # The whole binding (chosen parts, invalid cases, case errors, attempts), so the analyzer can compare it.
     return table_manifest, chosen, {
@@ -220,6 +222,34 @@ def sheets_for(path: Path, cap: float) -> tuple[dict, str]:
         if case_id != "*" and sheet["provenance"].get("excluded_case") != case_id:
             raise ValueError("leave_one_out_sheet_does_not_exclude_its_case:" + case_id)
     return sheets, hashlib.sha256(raw).hexdigest()
+
+
+def check_design(table_manifest: dict, plan: dict, sheets: dict, treatment_path: Path | None, cap: float) -> None:
+    """Refuse, before any call, a run the analysis would refuse afterwards.
+
+    known16 (step 1) uses every arm, k = SAMPLES_PER_ARM, real case IDs and
+    leave-one-out sheets built from this very table. rescue2 (step 3) must equal
+    the frozen treatment that the table's screen-2 manifest embeds.
+    """
+    name = (table_manifest.get("case_set") or {}).get("name")
+    if name == "known16":
+        if (plan["arms"], plan["samples_per_arm"], plan["opaque_case_ids"]) != (list(ARMS), SAMPLES_PER_ARM, False):
+            raise ValueError("step1_sampling_must_use_every_arm_k_and_real_case_ids")
+        digest = plan["table"]["table_manifest_sha256"]
+        if any(sheet["provenance"].get("table_manifest_sha256") != digest for sheet in sheets.values()):
+            raise ValueError("datasheets_built_from_another_table")
+    elif name == "rescue2":
+        from .structural_rescue_screen_v2 import manifest_bytes as screen2_manifest_bytes
+        from .summarize_structural_table import check_sampling_against_treatment
+        if treatment_path is None:
+            raise ValueError("rescue2_sampling_requires_the_frozen_treatment")
+        treatment = json.loads(treatment_path.read_text())
+        bound = table_manifest["case_set"]["screen2"]["screen2_manifest_sha256"]
+        if hashlib.sha256(screen2_manifest_bytes(treatment)).hexdigest() != bound:
+            raise ValueError("treatment_is_not_the_one_screen2_froze")
+        if abs(float(treatment["r_star"]) - cap) > 1e-12:
+            raise ValueError("sampling_cap_is_not_r_star")
+        check_sampling_against_treatment(plan, treatment, cap)
 
 
 def reference_traces(references: dict[str, str]) -> list[dict]:
@@ -380,7 +410,8 @@ def main(argv=None) -> int:
     parser.add_argument("--table-dir", type=Path, required=True)
     parser.add_argument("--datasheets", type=Path, required=True)
     parser.add_argument("--cap", type=float, required=True)
-    parser.add_argument("--samples", type=int, default=3)
+    parser.add_argument("--samples", type=int, default=SAMPLES_PER_ARM)
+    parser.add_argument("--treatment", type=Path, help="the frozen rescue-2 treatment (required for rescue2 tables)")
     parser.add_argument("--arms", default=",".join(ARMS))
     parser.add_argument("--opaque-case-ids", action="store_true")
     parser.add_argument("--controller-provider", choices=("openai",), default="openai")
@@ -408,6 +439,8 @@ def main(argv=None) -> int:
     plan = manifest(table=table, cap=args.cap, k=args.samples, arms=arms, provider=args.controller_provider,
                     model=args.controller_model, opaque=args.opaque_case_ids, datasheet_sha256=sheet_sha,
                     packet_sha256=packet_ids, pr39=pr39)
+    # Settings the analysis will hold the run to are checked before any paid call.
+    check_design(table_manifest, plan, sheets, args.treatment, args.cap)
     frozen = (json.dumps(plan, indent=2, sort_keys=True) + "\n").encode()
     digest = hashlib.sha256(frozen).hexdigest()
     output = args.output_dir.expanduser().resolve()

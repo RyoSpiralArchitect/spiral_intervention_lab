@@ -22,6 +22,9 @@ from typing import Any
 
 from ..runtime import reach_datasheet
 from .run_hygiene import REPO
+from .structural_controller_sampling import (
+    ARMS, MISSING_DATA_RULE, REPLAY_RULE, RETRY_RULE, SAMPLES_PER_ARM, VERSION as SAMPLING_VERSION,
+)
 from .structural_table_io import load_table, measured
 from .summarize_structural_rescue import failure_type
 
@@ -31,8 +34,8 @@ R_STAR_DEFAULT = 0.08
 R_STAR_MARGIN = 2
 MODE_CASE_SET = {"known16": "known16", "sweep": "pool62", "rescue2": "rescue2"}
 # Step 1 (design r2): three controller arms, three calls each, real case IDs for test-retest with PR #39.
-STEP1_CONTROLLER_ARMS = ("controller", "controller_mechanics", "controller_datasheet")
-STEP1_SAMPLES = 3
+STEP1_CONTROLLER_ARMS = ARMS
+STEP1_SAMPLES = SAMPLES_PER_ARM
 DETERMINISTIC_ARMS = ("b0", "fixed", "fixed_readout", "random", "random_readout", "datasheet_rule")
 CONTROL_CAP_ARMS = {"fixed_readout": "fixed_readout_at_control_cap", "datasheet_rule": "datasheet_rule_at_control_cap"}
 # The code that decides what a table means; each contributing part snapshotted it before it ran.
@@ -42,7 +45,7 @@ ANALYSIS_SOURCES = ("SpiralInterventionLab/examples/summarize_structural_table.p
                     "SpiralInterventionLab/examples/structural_table_io.py")
 BLOCKING_INVARIANTS = ("gap_mismatch", "edited_winner_not_first_token", "decomposition_mismatch",
                        "state_not_restored", "baseline_repeat_drift")
-# Not errors of the measurement, but counterexamples a controller prompt must never deny; counted per cap.
+# Not errors of the measurement; counted per cap and reported (no controller prompt states anything about them).
 MECHANICS_COUNTEREXAMPLES = ("third_token_flip", "already_top_first_token_change")
 REPRODUCTION_CHECKS = ("boundary_found", "b0_logits", "b0_output", "recipe_ids", "pushes", "outputs",
                        "screen_boundary_found", "screen_b0_output")
@@ -859,10 +862,14 @@ def load_sampling(sampling_dir: Path, *, table_digest: str, binding: dict, cases
     report = json.loads(raw)
     if report.get("manifest_sha256") != sha256(manifest_bytes) or report.get("status") != "complete":
         raise ValueError("sampling_incomplete_or_unbound")
+    if manifest.get("version") != SAMPLING_VERSION:
+        raise ValueError("sampling_made_by_another_sampler_version")
+    if not (report.get("provenance") or {}).get("git_clean_tracked"):
+        raise ValueError("sampling_ran_from_a_modified_tree")
     table = manifest["table"]
     if table["table_manifest_sha256"] != table_digest:
         raise ValueError("sampling_ran_on_another_table")
-    if "chosen_parts" in table and table["chosen_parts"] != binding["chosen_parts"]:
+    if table.get("chosen_parts") != binding["chosen_parts"]:
         raise ValueError("sampling_chose_other_table_parts")
     recorded = table.get("table_parts", {})
     if any(recorded.get(part) != digest for part, digest in chosen_part_hashes(binding).items()):
@@ -903,7 +910,8 @@ def check_sampling_against_treatment(sampling: dict, treatment: dict, cap: float
               "provider": treatment["provider"], "model": treatment["model"],
               "opaque_case_ids": treatment["opaque_case_ids"], "system_prompt_sha256": treatment["system_prompt_sha256"],
               "datasheet_file_sha256": treatment["datasheets"]["r_star"]["file_sha256"],
-              "code_sha256": treatment["controller_code_sha256"]}
+              "code_sha256": treatment["controller_code_sha256"], "retry_rule": treatment["retry_rule"],
+              "missing_data_rule": treatment["missing_data_rule"], "replay_rule": treatment["replay_rule"]}
     differs = [key for key, value in frozen.items() if sampling.get(key) != value]
     if abs(float(sampling["cap"]) - float(cap)) > 1e-12:
         differs.insert(0, "cap")
@@ -912,20 +920,23 @@ def check_sampling_against_treatment(sampling: dict, treatment: dict, cap: float
 
 
 def retest(choices: list[dict], reference_paths: list[str], resolved_models: list[str],
-           reference_resolved: dict[str, str] | None = None) -> dict[str, Any]:
+           reference_resolved: dict[str, str] | None = None, *, prompt_sha256: str | None = None,
+           packet_check: dict | None = None) -> dict[str, Any]:
     """Agreement of the v2 arm with the PR #39 choice on a byte-identical packet.
 
-    Labelled test-retest only when PR #39's resolved model snapshot is known for
-    every traced case (in its trace, or as the sampling run's pr39_resolved_models
-    lookup by response id, where 'error:<type>' means unknown) and equals this
-    run's single resolved model.
+    Labelled test-retest only when the controller prompt is PR #39's, every
+    compared packet matched before any call (compared == matched > 0), and PR
+    #39's resolved model snapshot is known for every traced case (in its trace,
+    or as the sampling run's pr39_resolved_models lookup by response id, where
+    'error:<type>' means unknown) and equals this run's single resolved model.
     """
-    earlier, snapshots = {}, set()
+    earlier, snapshots, prompts = {}, set(), set()
     for path in reference_paths:
         report = json.loads((REPO / path).read_text())
         for case in report.get("cases", []):
             trace = case["policies"].get("controller", {}).get("selection", {})
             if trace.get("packet_sha256"):
+                prompts.add(trace.get("system_prompt_sha256"))
                 chosen = json.loads(trace["response"]).get("recipe_id") if trace.get("response") else None
                 earlier[case["case_id"]] = (trace["packet_sha256"], chosen)
                 response_id = (trace.get("response_metadata") or {}).get("response_id")
@@ -935,7 +946,12 @@ def retest(choices: list[dict], reference_paths: list[str], resolved_models: lis
     same_packet = [r for r in rows if r["packet_sha256"] == earlier[r["case_id"]][0]]
     known = sorted(s for s in snapshots if s)
     same_model = bool(snapshots) and None not in snapshots and len(known) == 1 and known == sorted(resolved_models)
-    return {"label": "test_retest" if same_model else "replicate_on_an_unknown_or_different_model_snapshot",
+    same_prompt = prompt_sha256 is not None and prompts == {prompt_sha256}
+    packets_checked = bool(packet_check) and 0 < packet_check.get("compared", 0) == packet_check.get("matched", -1)
+    label = ("test_retest" if same_model and same_prompt and packets_checked
+             else "replicate_on_an_unknown_or_different_model_snapshot" if not same_model
+             else "replicate_with_another_prompt_or_unchecked_packets")
+    return {"label": label, "same_prompt": same_prompt, "packets_checked": packets_checked,
             "pr39_resolved_models": known, "pr39_snapshot_unknown": None in snapshots,
             "resolved_models": sorted(resolved_models), "samples": len(rows),
             "byte_identical_packets": len(same_packet),
@@ -976,7 +992,9 @@ def known16_summary(manifest: dict, cases: list[dict], binding: dict, cap: float
             datasheet_file_sha256=sha256(loo_file))
         out["sampling"] = record
         out["retest"] = retest(controller_rows, list(manifest["references"]), record["resolved_models"],
-                               record["pr39_resolved_models"])
+                               record["pr39_resolved_models"],
+                               prompt_sha256=(record.get("system_prompt_sha256") or {}).get("controller"),
+                               packet_check=record.get("pr39_packet_check"))
     choices, values = scored_arms(cases, cap, loo, determined, controller_rows, DETERMINISTIC_ARMS)
     groups = {**splits, "all": [i for ids in splits.values() for i in ids]}
     out.update(choices=choices, per_case_mean=per_case_mean(values, groups), comparisons={

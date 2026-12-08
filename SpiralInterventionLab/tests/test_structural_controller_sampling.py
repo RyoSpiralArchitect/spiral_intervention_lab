@@ -287,12 +287,12 @@ def test_cases_come_from_the_shared_selector_and_the_binding_is_frozen(harness):
     assert sorted({r["case_id"] for r in report["choices"]}) == ["c0", "c1"]
 
 
-def test_a_packet_offering_a_recipe_without_an_ok_push_is_refused_before_any_call(harness):
+def test_a_packet_offering_an_unpushed_recipe_is_refused_before_any_call(harness):
+    # An errored push is a measurement (no flip at its cap, by the frozen rule), so it may be offered.
     harness.table = write_table(harness.tmp / "errored_push", {"part_000_002_r1": ("complete", [
         table_row("c0", 0), table_row("c1", 1, push_error="c1:period")])}, cases=2)
-    with pytest.raises(ValueError, match="offered_recipe_not_pushed_ok:c1:c1:period:error"):
-        prepare(harness, "a")
-    assert not (harness.tmp / "a").exists()
+    prepare(harness, "a")
+    assert (harness.tmp / "a" / "manifest.json").exists()
     # A table that changes after --prepare is refused by --run, before the provider exists.
     harness.table = write_table(harness.tmp / "changed", {"part_000_002_r1": ("complete", [
         table_row("c0", 0), table_row("c1", 1)])}, cases=2)
@@ -302,7 +302,7 @@ def test_a_packet_offering_a_recipe_without_an_ok_push_is_refused_before_any_cal
     report["cases"][1]["pushes"] = report["cases"][1]["pushes"][:-1]
     part.write_text(json.dumps(report))
     harness.monkeypatch.setattr(sampling, "make_client", lambda: pytest.fail("no client before the checks"))
-    with pytest.raises(ValueError, match="offered_recipe_not_pushed_ok:c1:c1:period:not_pushed"):
+    with pytest.raises(ValueError, match="offered_recipe_not_pushed:c1:c1:period:not_pushed"):
         sampling.main([*argv(harness, "b"), "--run", "--manifest-sha256", digest])
     assert not (harness.tmp / "b" / "results.json").exists()
 

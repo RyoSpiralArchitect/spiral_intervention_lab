@@ -83,11 +83,8 @@ def case_set(name: str, *, screen1_dir: Path, screen2_dir: Path | None = None,
 
 def analysis_plan() -> dict[str, Any]:
     """Constants the analyzer must use, frozen with the table before it runs."""
-    from ..runtime import reach_datasheet
-    from .summarize_structural_table import R_STAR_CANDIDATES, R_STAR_DEFAULT, R_STAR_MARGIN
-    return {"r_star_candidates": list(R_STAR_CANDIDATES), "r_star_default": R_STAR_DEFAULT,
-            "r_star_margin": R_STAR_MARGIN, "datasheet_min_n": reach_datasheet.MIN_N,
-            "quantum": reach_datasheet.QUANTUM}
+    from .summarize_structural_table import analysis_plan as frozen
+    return frozen()
 
 
 def manifest(cases: tuple, binding: dict, *, caps: list[float], patch_caps: list[float], patch_scope: str,

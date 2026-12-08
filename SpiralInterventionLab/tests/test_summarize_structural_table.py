@@ -518,6 +518,8 @@ def test_the_v1_oracle_is_chosen_under_v1():
 
 
 PINNED_CODE = {"SpiralInterventionLab/runtime/reach_datasheet.py": "c1", "SpiralInterventionLab/controllers/base.py": "c2"}
+RULES = {"retry_rule": report.RETRY_RULE, "missing_data_rule": report.MISSING_DATA_RULE,
+         "replay_rule": report.REPLAY_RULE}
 
 
 def sampling_run(root, *, table_dir, rows, cap=0.08, k=3, arms=None, opaque=False, sheet_sha="s", model="m",
@@ -527,15 +529,19 @@ def sampling_run(root, *, table_dir, rows, cap=0.08, k=3, arms=None, opaque=Fals
     table_digest = sha((table_dir / "manifest.json").read_bytes())
     if parts is None:
         parts = {p.name: sha((p / "results.json").read_bytes()) for p in table_dir.iterdir() if p.name.startswith("part_")}
+    from SpiralInterventionLab.examples.structural_table_io import load_table
+    chosen = load_table(table_dir)[2]["chosen_parts"]
     manifest = {"version": "structural_controller_sampling_v2",
-                "table": {"table_manifest_sha256": table_digest, "table_parts": parts}, "cap": cap,
+                "table": {"table_manifest_sha256": table_digest, "table_parts": parts, "chosen_parts": chosen},
+                "cap": cap,
                 "samples_per_arm": k, "arms": arms or CONTROLLERS, "provider": "openai", "model": model,
                 "opaque_case_ids": opaque, "datasheet_file_sha256": sheet_sha, "code_sha256": code or PINNED_CODE,
-                "system_prompt_sha256": prompts or {arm: f"p-{arm}" for arm in arms or CONTROLLERS}}
+                "system_prompt_sha256": prompts or {arm: f"p-{arm}" for arm in arms or CONTROLLERS}, **RULES}
     data = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
     (root / "manifest.json").write_bytes(data)
     (root / "results.json").write_text(json.dumps({"manifest_sha256": sha(data), "status": status, "choices": rows,
-                                                   "resolved_models": list(resolved), **(extra or {})}))
+                                                   "resolved_models": list(resolved),
+                                                   "provenance": {"git_clean_tracked": True}, **(extra or {})}))
     return root
 
 
@@ -584,17 +590,26 @@ def test_sampling_must_cover_each_scored_case_k_times_per_arm(tmp_path):
 def test_retest_is_labelled_test_retest_only_on_the_same_resolved_model(tmp_path):
     reference = tmp_path / "pr39.json"
     reference.write_text(json.dumps({"cases": [{"case_id": "a", "policies": {"controller": {"selection": {
-        "packet_sha256": "packet:x", "response": '{"decision":"probe","recipe_id":"r1"}',
+        "packet_sha256": "packet:x", "response": '{"decision":"probe","recipe_id":"r1"}', "system_prompt_sha256": "p",
         "response_metadata": {"response_id": "resp_1"}}}}}]}))
     rows = [choice("a", "controller", 0, "selected", "r1"), choice("a", "controller", 1, "noop")]
-    unknown = report.retest(rows, [str(reference)], ["snap-1"])
+    checked = {"compared": 1, "matched": 1}
+    unknown = report.retest(rows, [str(reference)], ["snap-1"], prompt_sha256="p", packet_check=checked)
     assert unknown["label"] != "test_retest" and unknown["pr39_snapshot_unknown"]
     assert (unknown["samples"], unknown["byte_identical_packets"], unknown["same_choice"]) == (2, 2, 1)
-    same = report.retest(rows, [str(reference)], ["snap-1"], {"resp_1": "snap-1"})
+    same = report.retest(rows, [str(reference)], ["snap-1"], {"resp_1": "snap-1"}, prompt_sha256="p",
+                         packet_check=checked)
     assert same["label"] == "test_retest" and same["pr39_resolved_models"] == ["snap-1"]
-    assert report.retest(rows, [str(reference)], ["snap-2"], {"resp_1": "snap-1"})["label"] != "test_retest"
+    assert report.retest(rows, [str(reference)], ["snap-2"], {"resp_1": "snap-1"}, prompt_sha256="p",
+                         packet_check=checked)["label"] != "test_retest"
+    # Another prompt, or packets never compared before the calls, is no test-retest either.
+    assert report.retest(rows, [str(reference)], ["snap-1"], {"resp_1": "snap-1"}, prompt_sha256="q",
+                         packet_check=checked)["label"] != "test_retest"
+    assert report.retest(rows, [str(reference)], ["snap-1"], {"resp_1": "snap-1"}, prompt_sha256="p",
+                         packet_check={"compared": 0, "matched": 0})["label"] != "test_retest"
     # The sampler's best-effort lookup records a failure as 'error:<type>': the snapshot stays unknown.
-    failed = report.retest(rows, [str(reference)], ["snap-1"], {"resp_1": "error:NotFoundError"})
+    failed = report.retest(rows, [str(reference)], ["snap-1"], {"resp_1": "error:NotFoundError"},
+                           prompt_sha256="p", packet_check=checked)
     assert failed["label"] != "test_retest" and failed["pr39_snapshot_unknown"]
 
 
@@ -737,7 +752,7 @@ def rescue2_setup(tmp_path, *, treatment_overrides=None):
                  "support_criteria": dict(report.SUPPORT_CRITERIA), "samples_per_arm": 3,
                  "controller_arms": CONTROLLERS, "provider": "openai", "model": "gpt-5.6-luna", "opaque_case_ids": True,
                  "system_prompt_sha256": {arm: f"p-{arm}" for arm in CONTROLLERS},
-                 "controller_code_sha256": dict(PINNED_CODE), **(treatment_overrides or {})}
+                 "controller_code_sha256": dict(PINNED_CODE), **RULES, **(treatment_overrides or {})}
     screen = tmp_path / "screen2"
     screen.mkdir()
     (screen / "manifest.json").write_text(json.dumps({"version": "structural_rescue_screen_v2",
