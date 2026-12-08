@@ -107,6 +107,16 @@ ADVERSARIAL = [
     ("gen_018", " Kira sends the roster to Olga before dawn — Tilda mails the badge to Boris.", True),
     ("gen_018", " Kira sends the roster to Olga before dawn, and Tilda mails the badge to Boris after.", False),
     ("gen_018", " Kira sends the roster to Olga before dawn; Tilda mails Boris the badge to Olga.", False),
+    # Added after the code review (2026-12-09), before any v2 run.
+    ("gen_018", " Kira sends the roster to Olga, and meanwhile, Tilda mails the badge to Boris before dawn.", True),
+    ("gen_018", " Kira sends the roster to Olga, at the same time, Tilda mails the badge to Boris before dawn.", False),
+    ("gen_018", " Kira sends the roster to Olga before dawn, but only after Tilda mails the badge to Boris.", False),
+    ("gen_018", " As agreed, Kira sends the roster to Olga, Tilda mails the badge to Boris before dawn.", False),
+    ("gen_018", " Kira sends the roster to Olga before dawn, co-worker Tilda mails the badge to Boris.", False),
+    ("gen_018", " Kira sends the roster to Olga before dawn, while Tilda mails the badge to Boris later on.", True),
+    ("gen_004", " Henrik sends the ledger to Ugo, Kira needs to bring the letter to Jonas before noon.", False),
+    ("gen_004", " Henrik sends the ledger to Ugo before noon, and Kira bringing the letter to Jonas.", False),
+    ("gen_004", " Henrik sends the ledger to Ugo before noon, while Kira is bringing the letter to Jonas.", True),
 ]
 
 

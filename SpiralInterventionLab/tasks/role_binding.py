@@ -129,7 +129,9 @@ def check_role_frames(output: str, frames: Sequence[Sequence[str]], *, v2: bool 
                           recipient_index=recipient_index, recipient_conflict=conflict,
                           recipient_form=None if recipient_index is None
                           else "dative" if recipient_index == action_index + 1 else "to",
+                          # A real -ing form; "bring" itself only ends in "ing".
                           nonfinite=words[action_index][0].endswith("ing")
+                          and words[action_index][0] != action.casefold()
                           and not any(w in AUXILIARIES for w, _ in between),
                           bare_theme=theme_index is not None and theme_index > 0
                           and words[theme_index - 1][0] not in DETERMINERS and not words[theme_index - 1][1])
