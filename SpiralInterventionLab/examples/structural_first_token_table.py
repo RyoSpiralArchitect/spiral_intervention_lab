@@ -81,14 +81,26 @@ def case_set(name: str, *, screen1_dir: Path, screen2_dir: Path | None = None,
     raise ValueError("unknown case set")
 
 
+def analysis_plan() -> dict[str, Any]:
+    """Constants the analyzer must use, frozen with the table before it runs."""
+    from ..runtime import reach_datasheet
+    from .summarize_structural_table import R_STAR_CANDIDATES, R_STAR_DEFAULT, R_STAR_MARGIN
+    return {"r_star_candidates": list(R_STAR_CANDIDATES), "r_star_default": R_STAR_DEFAULT,
+            "r_star_margin": R_STAR_MARGIN, "datasheet_min_n": reach_datasheet.MIN_N,
+            "quantum": reach_datasheet.QUANTUM}
+
+
 def manifest(cases: tuple, binding: dict, *, caps: list[float], patch_caps: list[float], patch_scope: str,
              packet_caps: list[float], references: dict) -> dict[str, Any]:
-    return {"version": VERSION, "cases": candidate_rows(cases), "case_set": binding,
+    return {"version": VERSION, "cases": candidate_rows(cases), "case_set": binding, "analysis_plan": analysis_plan(),
             "caps": caps, "readout_rule": "readout_push_for_each_of_the_first_three_eligible_source_tokens",
             "patch_caps": patch_caps, "patch_scope": patch_scope, "packet_caps": packet_caps,
             "measurement": "one_edited_first_token_forward_per_push_raw_full_vocabulary_logits_prebuilt_packet",
             "outcome_rule": "one_restored_pr39_path_edited_branch_per_distinct_first_token_cap_closest_to_0.08_ties_smaller",
-            "spot_check": f"pool_index_mod_{SPOT_CHECK_EVERY}_also_decode_a_second_push_with_the_same_first_token",
+            "spot_check": f"pool_index_mod_{SPOT_CHECK_EVERY}_also_decode_the_largest_cap_push_with_the_same_first_token"
+                          "_or_the_smallest_if_the_representative_is_largest_or_repeat_a_lone_push",
+            "failure_rule": "an_errored_push_is_recorded_and_counts_as_no_flip_at_its_cap;"
+                            "a_case_with_decomposition_mismatches_is_invalid_and_never_scored",
             "evaluator": EVALUATOR_V2, "evaluator_sha256": run_hygiene.evaluator_sha256(),
             "secondary_evaluator": "structural_rescue_v1_evaluate", "contract": structural_contract.CONTRACT,
             "cast_tolerance": CAST_TOLERANCE, "realized_write_check": "readouts_two_sided_abs_rel_minus_cap",
@@ -133,6 +145,28 @@ def push(worker: Any, recipe: dict, meter: Meter, policy: Any, cap: float, packe
             "forwards": deepcopy(meter.counts)}, meter.raw_first
 
 
+def decode_plan(members: list[dict], *, spot_check: bool) -> list[dict]:
+    """Pushes whose edited branch is decoded for one first token.
+
+    The outcome comes from the push closest to 0.08 (ties to the smaller cap,
+    readouts first). On spot-check cases a second decode checks the claim that
+    the first token fixes the output: the largest-cap push, whose write differs
+    most, or the smallest if the representative is the largest; a lone push is
+    decoded twice.
+    """
+    ordered = sorted(members, key=lambda m: (round(abs(m["cap"] - OUTCOME_CAP), 9), m["cap"], m["kind"] != "readout"))
+    chosen = ordered[:1]
+    if spot_check:
+        others = ordered[1:]
+        if not others:
+            chosen.append(ordered[0])
+        elif max(m["cap"] for m in others) > ordered[0]["cap"]:
+            chosen.append(max(others, key=lambda m: (m["cap"], m["kind"] == "readout")))
+        else:
+            chosen.append(min(others, key=lambda m: (m["cap"], m["kind"] != "readout")))
+    return chosen
+
+
 def push_record(row: dict, raw: Any, b0_raw: Any, token_ids: list[int]) -> dict:
     row["readout"] = readout(b0_raw, raw, token_ids)
     first = row["first_token_id"]
@@ -172,8 +206,11 @@ def table_case(worker: Any, task: StructuralRescueEnv, case: RescueCase, n_layer
     persist()
     middle = structural_contract.surface(worker, n_layers // 2)
     last = structural_contract.surface(worker, n_layers - 1)
-    # Built once: every push restores the state it was built from.
+    # Built once: every push restores the state it was built from. Building it runs
+    # one unedited readout forward, counted here.
+    meter.reset("diagnostic")
     packet = worker.build_controller_packet()
+    row["packet_forwards"] = deepcopy(meter.counts)
     recipes, policies = {}, {}
     for cap in sorted(set(caps) | set(patch_caps)):
         policies[cap] = structural_contract.policy_for(worker, required_terms(task), cap=cap)
@@ -189,17 +226,27 @@ def table_case(worker: Any, task: StructuralRescueEnv, case: RescueCase, n_layer
         for recipe in batch:
             recipes[recipe["recipe_id"]] = recipe
             meter.reset("diagnostic")
-            measured, raw = push(worker, recipe, meter, policies[cap], cap, packet)
-            row["pushes"].append(push_record(measured, raw, b0_raw, token_ids))
+            try:
+                measured, raw = push(worker, recipe, meter, policies[cap], cap, packet)
+            except ForwardLimit:
+                raise
+            except Exception as exc:
+                # An errored push counts as no flip at its own cap; the case goes on.
+                row["pushes"].append({"recipe_id": recipe["recipe_id"], "kind": recipe["kind"],
+                                      "component": recipe["component"], "sources": recipe["sources"], "cap": cap,
+                                      "status": "error", "error_type": type(exc).__name__, "error": str(exc)[:300],
+                                      "forwards": deepcopy(meter.counts)})
+                if worker._collect_active_edits():
+                    raise RuntimeError("errored_push_left_an_active_edit") from exc
+                continue
+            row["pushes"].append({**push_record(measured, raw, b0_raw, token_ids), "status": "ok"})
         persist()
     groups: dict[int, list[dict]] = {}
     for measured in row["pushes"]:
-        if measured["first_token_id"] != b0["first_token_id"]:
+        if measured["status"] == "ok" and measured["first_token_id"] != b0["first_token_id"]:
             groups.setdefault(measured["first_token_id"], []).append(measured)
     for token, members in sorted(groups.items()):
-        ordered = sorted(members, key=lambda m: (round(abs(m["cap"] - OUTCOME_CAP), 9), m["cap"], m["kind"] != "readout"))
-        chosen = ordered[:2] if spot_check and len(ordered) > 1 else ordered[:1]
-        for index, representative in enumerate(chosen):
+        for index, representative in enumerate(decode_plan(members, spot_check=spot_check)):
             meter.reset("diagnostic")
             cap = representative["cap"]
             outcome, _raw = branch(worker, task, recipes[representative["recipe_id"]], meter, policies[cap], cap=cap,
@@ -252,7 +299,20 @@ def main(argv=None) -> int:
     caps, patch_caps, packet_caps = floats(args.caps), floats(args.patch_caps), floats(args.packet_caps)
     if not caps or any(not 0 < c <= 1 for c in caps + patch_caps + packet_caps):
         raise ValueError("caps must be in (0, 1]")
+    # A stored packet may offer only recipes the table measured at that cap.
+    if not set(packet_caps) <= set(caps) & set(patch_caps) or (packet_caps and args.patch_scope != "all"):
+        raise ValueError("packet_caps_must_be_fully_measured_caps_with_patch_scope_all")
     plan = json.loads(args.screen2_plan.read_text()) if args.screen2_plan else None
+    if args.case_set == "rescue2":
+        # The frozen treatment, not the command line, sets what the rescue-2 table measures.
+        table = (plan or {}).get("table", {})
+        wanted = {"caps": caps, "patch_caps": patch_caps, "patch_scope": args.patch_scope, "packet_caps": packet_caps}
+        if any(sorted(table.get(k)) != sorted(v) if isinstance(v, list) else table.get(k) != v
+               for k, v in wanted.items()):
+            raise ValueError("rescue2_table_differs_from_the_frozen_treatment")
+        given = {p.expanduser().resolve().relative_to(run_hygiene.REPO).as_posix() for p in args.references}
+        if not set(table.get("references", ())) <= given:
+            raise ValueError("rescue2_table_misses_the_treatment_references")
     cases, binding = case_set(args.case_set, screen1_dir=args.screen1_dir.expanduser().resolve(),
                               screen2_dir=args.screen2_dir and args.screen2_dir.expanduser().resolve(),
                               screen2_plan=plan)
@@ -310,6 +370,7 @@ def main(argv=None) -> int:
         report["checkpoint_sha256_verified"] = verify_checkpoint(args.worker_model_path, checkpoint)
         import torch
         torch.set_default_device("cpu")
+        report["torch_default_device"] = str(torch.get_default_device())
         torch.set_grad_enabled(False)
         torch.set_num_threads(4)
         if args.device == "mps":
@@ -341,7 +402,8 @@ def main(argv=None) -> int:
                     table_case(worker, task, case, n_layers, meter, row, persist, caps=caps, patch_caps=patch_caps,
                                patch_scope=args.patch_scope, packet_caps=packet_caps,
                                spot_check=index % SPOT_CHECK_EVERY == 0, output=output)
-                row["status"] = "ok"
+                # A failed decomposition is a finding, not a crash: kept, never scored.
+                row["status"] = "invalid" if row.get("decomposition_mismatches") else "ok"
             except ForwardLimit:
                 row["status"] = "error"
                 raise
@@ -360,11 +422,13 @@ def main(argv=None) -> int:
         report["status"] = "complete"
     except Exception as exc:
         report.update(status="error", error_type=type(exc).__name__, error=str(exc)[:500])
+        report["imported_repo_modules_sha256"] = run_hygiene.imported_repo_modules()
         persist()
         raise
     finally:
         if worker is not None:
             worker.runtime_state.clear_edits()
+    report["imported_repo_modules_sha256"] = run_hygiene.imported_repo_modules()
     persist()
     return 0
 

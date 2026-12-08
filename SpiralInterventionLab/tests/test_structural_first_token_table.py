@@ -118,3 +118,44 @@ def test_evaluator_hash_covers_the_evaluator_sources():
     for relative in run_hygiene.EVALUATOR_SOURCES:
         digest.update(relative.encode() + b"\0" + (run_hygiene.REPO / relative).read_bytes() + b"\0")
     assert run_hygiene.evaluator_sha256() == digest.hexdigest()
+
+
+def member(cap, kind="readout"):
+    return {"cap": cap, "kind": kind, "recipe_id": f"{kind}@{cap}"}
+
+
+def test_decode_plan_spot_checks_the_largest_cap_or_repeats_a_lone_push():
+    sweep = [member(c) for c in (0.06, 0.07, 0.08, 0.09, 0.12)]
+    assert [m["cap"] for m in table.decode_plan(sweep, spot_check=False)] == [0.08]
+    assert [m["cap"] for m in table.decode_plan(sweep, spot_check=True)] == [0.08, 0.12]
+    # The representative is the largest cap: check against the smallest instead.
+    low = [member(c) for c in (0.04, 0.05, 0.08)]
+    assert [m["cap"] for m in table.decode_plan(low, spot_check=True)] == [0.08, 0.04]
+    lone = [member(0.08)]
+    assert table.decode_plan(lone, spot_check=True) == [lone[0], lone[0]]
+    # At one cap a readout outranks a patch that emitted the same token.
+    mixed = [member(0.12, "patch"), member(0.12)]
+    assert [m["kind"] for m in table.decode_plan(mixed, spot_check=True)] == ["readout", "patch"]
+
+
+def test_packets_are_only_stored_at_fully_measured_caps(tmp_path):
+    base = ["--prepare", "--output-dir", str(tmp_path / "t"), "--case-set", "known16",
+            "--screen1-dir", str(RECEIPTS / "screen_r2"), "--caps", "0.08"]
+    with pytest.raises(ValueError, match="packet_caps"):
+        table.main(base + ["--packet-caps", "0.08"])
+    with pytest.raises(ValueError, match="packet_caps"):
+        table.main(base + ["--patch-caps", "0.08", "--patch-scope", "orthogonal_plus_spot_checks",
+                           "--packet-caps", "0.08"])
+    assert table.main(base + ["--patch-caps", "0.08", "--packet-caps", "0.08"]) == 0
+    frozen = (tmp_path / "t" / "manifest.json").read_text()
+    assert '"analysis_plan"' in frozen and '"r_star_margin": 2' in frozen
+
+
+def test_startup_state_and_imported_modules_are_recorded_without_secrets(monkeypatch):
+    monkeypatch.setenv("SPIRALTON_TOKEN", "do-not-record")
+    monkeypatch.setenv("SPIRALTON_TORCH", "0")
+    state = run_hygiene.startup_state()
+    assert state["env"].get("SPIRALTON_TORCH") == "0" and "SPIRALTON_TOKEN" not in state["env"]
+    imported = run_hygiene.imported_repo_modules()
+    assert "SpiralInterventionLab/examples/run_hygiene.py" in imported
+    assert all(not path.startswith("/") for path in imported)

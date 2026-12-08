@@ -73,13 +73,41 @@ def preflight(output: Path, *, floor_gib: float, allow_dirty: bool = False) -> N
         raise RuntimeError("modified_git_tree")
 
 
+# Environment switches that change what a run computes; never names that could hold a secret.
+STARTUP_ENV_PREFIXES = ("SPIRALTON", "PYTORCH_MPS", "HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE")
+
+
+def startup_state() -> dict[str, Any]:
+    """What ran before any repo code: the same in every part of one table run."""
+    custom = sys.modules.get("sitecustomize")
+    return {"enable_user_site": site.ENABLE_USER_SITE, "no_user_site_flag": sys.flags.no_user_site,
+            "sitecustomize": getattr(custom, "__file__", None), "python": sys.version,
+            "env": {k: v for k, v in sorted(os.environ.items()) if k.startswith(STARTUP_ENV_PREFIXES)
+                    and not any(s in k for s in ("KEY", "TOKEN", "SECRET", "PASS"))},
+            "startup_files_sha256": startup_files()}
+
+
+def imported_repo_modules() -> dict[str, str]:
+    """sha256 of every repo source file this process imported, by repo-relative path."""
+    found = {}
+    for module in list(sys.modules.values()):
+        path = getattr(module, "__file__", None)
+        # Some extension modules report a bare relative name; only real files count.
+        if not path or not os.path.isabs(path) or not Path(path).is_file():
+            continue
+        try:
+            relative = Path(path).resolve().relative_to(REPO).as_posix()
+        except ValueError:
+            continue
+        found[relative] = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    return dict(sorted(found.items()))
+
+
 def provenance() -> dict[str, Any]:
-    return {"argv": list(sys.argv), "pid": os.getpid(), "sid": os.getsid(0), "python": sys.version,
+    return {"argv": list(sys.argv), "pid": os.getpid(), "sid": os.getsid(0),
             "git_head": _git("rev-parse", "HEAD"),
             "git_clean_tracked": not _git("status", "--porcelain", "--untracked-files=no"),
-            "power": power_source(), "evaluator_sha256": evaluator_sha256(),
-            "pytorch_mps_env": {k: v for k, v in os.environ.items() if k.startswith("PYTORCH_MPS")},
-            "startup_files_sha256": startup_files()}
+            "power": power_source(), "evaluator_sha256": evaluator_sha256(), "startup": startup_state()}
 
 
 def telemetry(output: Path) -> dict[str, Any]:
