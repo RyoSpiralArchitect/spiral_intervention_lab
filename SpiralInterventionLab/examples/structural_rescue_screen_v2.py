@@ -2,7 +2,9 @@
 
 Same generator pools and boundary rule as the first screen and a fresh seed.
 --prepare freezes the candidates, both selection quotas, the stopping rule and
-the whole follow-up treatment (passed in as a JSON file) before any model call.
+the whole follow-up treatment before any model call. The treatment is the JSON
+file structural_rescue2_treatment wrote; anything else (another version, a
+missing key, another evaluator) is refused.
 --run decodes candidates in generation order, records each boundary's first
 token and the eligible sources' gaps, and stops once both quotas are met, which
 cannot change which candidates "the first N in generation order" selects.
@@ -55,7 +57,21 @@ def candidates() -> tuple[tuple[RescueCase, ...], list[str]]:
     return tuple(c for c in drawn if c.source not in seen), [c.case_id for c in drawn if c.source in seen]
 
 
+def check_treatment(treatment: Any) -> None:
+    """Refuse anything but a complete treatment frozen by structural_rescue2_treatment for this evaluator."""
+    # Imported here so that the screen, the freezer and the table runner never import each other at load time.
+    from .structural_rescue2_treatment import REQUIRED_KEYS, VERSION as TREATMENT_VERSION
+    if not isinstance(treatment, dict) or treatment.get("version") != TREATMENT_VERSION:
+        raise ValueError("treatment_is_not_" + TREATMENT_VERSION)
+    missing = [key for key in REQUIRED_KEYS if key not in treatment]
+    if missing:
+        raise ValueError("treatment_lacks:" + ",".join(missing))
+    if treatment["evaluator_sha256"] != run_hygiene.evaluator_sha256():
+        raise ValueError("treatment_evaluator_differs_from_this_evaluator")
+
+
 def manifest(treatment: dict[str, Any]) -> dict[str, Any]:
+    check_treatment(treatment)
     kept, excluded = candidates()
     return {"version": VERSION, "generator": GENERATOR_VERSION, "seed": SEED, "count": COUNT,
             "candidates": candidate_rows(kept), "excluded_repeats_of_first_screen": excluded,
