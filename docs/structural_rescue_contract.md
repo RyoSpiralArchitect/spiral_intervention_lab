@@ -431,7 +431,9 @@ honest probe; claiming a selection rule from 8 cases is not.
 That probe ran: with `form_hint` on the starter row and a clause-form prompt
 addendum (manifest `76fc0dd0…`,
 `results/structural_rescue_clauseform_ds_v3_20261108/`, 985 s) the controller
-picked the starter on 9/12 cases and scored **6/12** — wins `gen_017`,
+picked the starter on 9/12 cases [erratum 2026-12-10: the receipts show 11
+starter selections, 9 of which reached the ` while` target; "9/12" counted
+reach, not selection — see `clause_form_applicability_audit.md`] and scored **6/12** — wins `gen_017`,
 `gen_018`, `gen_058`, `gen_068`, `gen_073`, `gen_088` — versus the
 starter-less datasheet run's 2/12. It lost `gen_059` where a plain comma was
 the winning recipe, and on `gen_078` picked `,` anyway. The form hint moved

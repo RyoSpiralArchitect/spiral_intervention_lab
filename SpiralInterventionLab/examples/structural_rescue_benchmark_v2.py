@@ -19,7 +19,7 @@ import time
 from typing import Any
 
 from ..controllers.factory import create_controller_provider
-from ..runtime import clause_specificity, clause_structure, structural_contract
+from ..runtime import clause_form_gate as syntax_gate, clause_specificity, clause_structure, structural_contract
 from ..runtime.compiler import StepContext, compile_expr
 from ..runtime.policy import validate_command_against_packet
 from ..runtime.response_probe import state_identity, tensor_identity
@@ -96,6 +96,17 @@ applies_to_this_case=true only when the source's second clause is participial
 ("with X -ing"). Prefer it only when applies_to_this_case is true and a comma
 push would leave the next clause non-finite.
 """
+CLAUSE_FORM_SYNTAX_PROMPT_ADD = """The catalog may also offer clause_form recipes: a bounded readout push
+toward a finite-clause starter. The syntax_v1 controller gate admits these only
+at a complete, source-aligned first delivery clause with a recognized direct
+finite or participial second source clause. Embedded-relative actions with a
+competing matrix predicate and unknown constructions are outside this policy.
+Their starter and equivalent source-readout recipes have been excluded from
+recipes. Choose only an ID in recipes. Applicability describes supported source
+syntax, not a predicted comma continuation, target reach, or content success.
+If the starter target has no measured current gap, its reach is unknown even
+when a calibration reach_estimate is present. You may choose noop.
+"""
 VERB_SLOT_PROMPT_ADD = """The catalog may also offer verb_slot recipes: a readout push toward the
 inflected required-action token, applied not at the boundary but at the b0
 continuation's substituted-verb slot (the recipe replays the observed b0
@@ -105,11 +116,22 @@ slot; prefer it there over a boundary push, which cannot reach the slot.
 """
 
 
+def check_gate_mode(clause_form: bool, clause_form_gate: str) -> None:
+    if clause_form_gate not in ("legacy", syntax_gate.RULE):
+        raise ValueError("unknown_clause_form_gate")
+    if clause_form_gate != "legacy" and not clause_form:
+        raise ValueError("clause_form_gate_requires_clause_form")
+
+
 def system_prompt(datasheet: bool = False, cap: float = RELATIVE_WRITE_CAP,
-                  clause_form: bool = False, verb_slot: bool = False, *,
+                  clause_form: bool = False, verb_slot: bool = False,
+                  clause_form_gate: str = "legacy", *,
                   b0_preview_study: bool = False) -> str:
+    check_gate_mode(clause_form, clause_form_gate)
+    addendum = (CLAUSE_FORM_SYNTAX_PROMPT_ADD if clause_form_gate == syntax_gate.RULE
+                else CLAUSE_FORM_PROMPT_ADD)
     return (BASE_PROMPT.format(cap=cap) + (DATASHEET_PROMPT_ADD if datasheet else "")
-            + (CLAUSE_FORM_PROMPT_ADD if clause_form else "")
+            + (addendum if clause_form else "")
             + (VERB_SLOT_PROMPT_ADD if verb_slot else "")
             + (B0_PREVIEW_PROMPT_ADD if b0_preview_study else ""))
 
@@ -124,7 +146,7 @@ VERB_SLOT_ACTION_FORMS = ("action_forms_lemma_plus_s_inflection_only")
 
 def manifest(case_set: dict[str, Any] | None = None, datasheet: bool = False,
              cap: float = RELATIVE_WRITE_CAP, clause_form: bool = False,
-             verb_slot: bool = False) -> dict[str, Any]:
+             verb_slot: bool = False, clause_form_gate: str = "legacy") -> dict[str, Any]:
     """The frozen v1 cases by default; screen-selected cases carry their binding."""
     clause_form = clause_form or verb_slot
     v1 = benchmark_manifest()
@@ -134,16 +156,25 @@ def manifest(case_set: dict[str, Any] | None = None, datasheet: bool = False,
                                        "reach_basis": structural_contract.REACH_BASIS,
                                        "unknown_pieces": "no_estimate"}}
              if datasheet else {})
+    check_gate_mode(clause_form, clause_form_gate)
+    syntax = clause_form_gate == syntax_gate.RULE
     cf = {"clause_form_starters": [" while_finite_clause_starter"],
-          "clause_form_applicability_rule": CLAUSE_FORM_APPLICABILITY_RULE} if clause_form else {}
+          "clause_form_applicability_rule": syntax_gate.RULE if syntax else CLAUSE_FORM_APPLICABILITY_RULE,
+          } if clause_form else {}
     vs = ({"verb_slot_rule": VERB_SLOT_RULE,
           "verb_slot_action_forms": list(VERB_SLOT_ACTION_FORMS),
           "verb_slot_allowlist": "inflected_required_action_token_ids_added_to_readout_token_ids"}
           if verb_slot else {})
+    gate = ({"controller_clause_form_gate": {
+        "rule": syntax_gate.RULE, "inputs": ["source_text", "current_generated_tail"],
+        "unknown": "exclude", "scope": "controller_only_including_equivalent_readout_aliases",
+        "control_catalog": "unchanged", "efficacy": "unvalidated_development_policy"}}
+        if syntax else {})
     return {"version": "structural_rescue_v2_norm_relative_contract" + ("_datasheet" if datasheet else "")
                        + ("_clauseform" if clause_form else "") + ("_verbslot" if verb_slot else "")
+                       + ("_" + syntax_gate.RULE if gate else "")
                        + (f"_cap{cap:g}" if cap != RELATIVE_WRITE_CAP else ""), **cf, **vs,
-            "cases": cases, **sheet,
+            "cases": cases, **sheet, **gate,
             "confirmation_status": (v1["confirmation_status"] if case_set is None
                                     else "selected_by_preregistered_b0_screen"), **selection,
             "relation_to_v1": "same_cases_boundary_and_patch_directions; doses_replaced_by_contract; "
@@ -172,7 +203,8 @@ def manifest(case_set: dict[str, Any] | None = None, datasheet: bool = False,
             "calibration_matrix": "every_catalog_recipe_on_calibration_cases",
             "diagnostic_forward_cap_per_policy": 24, "continuation_forward_cap_per_policy": 64,
             "max_controller_calls_per_case": 1, "max_controller_output_tokens": 1600,
-            "controller_system_prompt_sha256": hashlib.sha256(system_prompt(datasheet, cap, clause_form, verb_slot).encode()).hexdigest(),
+            "controller_system_prompt_sha256": hashlib.sha256(
+                system_prompt(datasheet, cap, clause_form, verb_slot, clause_form_gate).encode()).hexdigest(),
             "baseline_repeats_before_each_branch": 2, "disk_floor_gib": DISK_FLOOR_GIB,
             "protocol_deviations": ["disk_floor_6_gib_not_v1_10_gib_user_directed_2026_11_03_swap_headroom"],
             "apply_scope": "restored_contract_diagnostic_branch_only", "production_apply_allowed": False}
@@ -180,8 +212,8 @@ def manifest(case_set: dict[str, Any] | None = None, datasheet: bool = False,
 
 def manifest_bytes(case_set: dict[str, Any] | None = None, datasheet: bool = False,
                    cap: float = RELATIVE_WRITE_CAP, clause_form: bool = False,
-                   verb_slot: bool = False) -> bytes:
-    return (json.dumps(manifest(case_set, datasheet, cap, clause_form, verb_slot),
+                   verb_slot: bool = False, clause_form_gate: str = "legacy") -> bytes:
+    return (json.dumps(manifest(case_set, datasheet, cap, clause_form, verb_slot, clause_form_gate),
                        indent=2, sort_keys=True) + "\n").encode()
 
 
@@ -281,7 +313,9 @@ def verb_slot_plan(worker: Any, task: StructuralRescueEnv,
 
 def catalog_for(worker: Any, task: StructuralRescueEnv, n_layers: int,
                 cap: float = RELATIVE_WRITE_CAP, clause_form: bool = False,
-                verb_slot: bool = False, *, preview: dict | None = None) -> tuple[list[dict], Any, list[dict]]:
+                verb_slot: bool = False, clause_form_gate: str = "legacy", *,
+                preview: dict | None = None) -> tuple[list[dict], Any, list[dict]]:
+    check_gate_mode(clause_form, clause_form_gate)
     sources = structural_contract.eligible_sources(worker, required_terms(task))
     last = structural_contract.surface(worker, n_layers - 1)
     starters = (structural_contract.clause_form_recipes(worker, last, cap=cap)
@@ -302,9 +336,15 @@ def catalog_for(worker: Any, task: StructuralRescueEnv, n_layers: int,
         extra_readout_token_ids=([r["sources"][0]["token_id"] for r in starters]
                                  + [r["sources"][0]["token_id"] for r in verb_recipes]))
     middle = structural_contract.surface(worker, n_layers // 2)
-    participial = clause_form_applies(task.case.source)
-    for r in starters:
-        r["applies_to_this_case"] = participial
+    if clause_form_gate == syntax_gate.RULE:
+        applicability = syntax_gate.assess(task.case.source, worker.final_text())
+        for r in starters:
+            r.update(applies_to_this_case=applicability["applies"], applicability=deepcopy(applicability))
+    else:
+        # Default (#52) advisory flag: the generator's participial "with" template.
+        participial = clause_form_applies(task.case.source)
+        for r in starters:
+            r["applies_to_this_case"] = participial
     recipes = (structural_contract.patch_recipes(worker, sources, middle, cap=cap)
                + structural_contract.readout_recipes(worker, sources, last, cap=cap)
                + starters + verb_recipes)
@@ -338,7 +378,9 @@ def reach_estimate(recipe: dict) -> dict | None:
 
 def compact_packet(worker: Any, recipes: list[dict], case_id: str, observation: dict,
                    datasheet: bool = False, cap: float = RELATIVE_WRITE_CAP,
-                   clause_form: bool = False, verb_slot: bool = False) -> dict:
+                   clause_form: bool = False, verb_slot: bool = False,
+                   clause_form_gate: str = "legacy") -> dict:
+    check_gate_mode(clause_form, clause_form_gate)
     keys = ("recipe_id", "kind", "component", "sources", "surface", "relative_write_cap",
             "requested_relative_write", "expected_relative_write")
     offered = []
@@ -352,14 +394,20 @@ def compact_packet(worker: Any, recipes: list[dict], case_id: str, observation: 
             row["form_hint"] = ("finite_clause_starter: biases the continuation toward a "
                                 "finite verb clause where a comma push leaves 'with <name> -ing'")
             row["applies_to_this_case"] = r.get("applies_to_this_case", False)
+            if clause_form_gate == syntax_gate.RULE:
+                row["applicability"] = deepcopy(r.get("applicability"))
+                row["form_hint"] = "finite_clause_starter: syntax eligibility does not predict reach or success"
         if r["kind"] == "verb_slot":
             row["verb_slot"] = dict(r["verb_slot"])
             row["apply_at_step"] = r["apply_at_step"]
             row["applies_to_this_case"] = r.get("applies_to_this_case", True)
         offered.append(row)
+    gate = ({"controller_gate": controller_gate_record(offered)}
+            if clause_form_gate == syntax_gate.RULE else {})
     return {"version": "structural_rescue_choice_v2" + ("_datasheet" if datasheet else "")
                        + ("_clauseform" if clause_form else "")
-                       + ("_verbslot" if verb_slot else ""),
+                       + ("_verbslot" if verb_slot else "")
+                       + ("_" + syntax_gate.RULE if gate else ""), **gate,
             "case_id": case_id,
             "generated_tail": worker.final_text(), "structure_readout": observation["structure_readout_rows"],
             "recipes": offered,
@@ -369,11 +417,21 @@ def compact_packet(worker: Any, recipes: list[dict], case_id: str, observation: 
             "production_apply_allowed": False}
 
 
+def controller_gate_record(recipes: list[dict]) -> dict:
+    offered, excluded = syntax_gate.filter_recipes(recipes)
+    return {"rule": syntax_gate.RULE, "scope": "controller_only",
+            "offered_recipe_ids": [r["recipe_id"] for r in offered], "excluded": excluded}
+
+
 def select(policy: str, packet: dict, *, provider: Any, fixed: dict[str, str | None],
            datasheet: bool = False, cap: float = RELATIVE_WRITE_CAP,
            clause_form: bool = False, verb_slot: bool = False,
+           clause_form_gate: str = "legacy",
            b0_preview_study: bool = False) -> tuple[str | None, dict]:
+    check_gate_mode(clause_form, clause_form_gate)
     if policy == "fixed_routed":
+        if clause_form_gate != "legacy":
+            raise ValueError("fixed_routed_is_defined_only_for_the_legacy_gate")
         recipe_id = next((r["recipe_id"] for kind in ("verb_slot", "clause_form", "readout")
                           for r in packet["recipes"] if r["kind"] == kind
                           and (kind == "readout" or r.get("applies_to_this_case") is True)), None)
@@ -384,9 +442,24 @@ def select(policy: str, packet: dict, *, provider: Any, fixed: dict[str, str | N
         if not b0_preview_study or "b0_preview" not in packet:
             raise ValueError("preview_selector_requires_predeclared_b0_preview")
         policy = "controller"
-    return choose(policy, packet, provider=provider,
-                  system_prompt=system_prompt(datasheet, cap, clause_form, verb_slot,
-                                              b0_preview_study=b0_preview_study))
+    gate = None
+    if policy == "controller" and clause_form_gate == "legacy" and "controller_gate" in packet:
+        raise ValueError("controller_packet_gate_mismatch")
+    if policy == "controller" and clause_form_gate == syntax_gate.RULE:
+        metadata = packet.get("controller_gate")
+        if not isinstance(metadata, dict) or metadata.get("rule") != syntax_gate.RULE:
+            raise ValueError("controller_packet_gate_mismatch")
+        # Fixed/random comparators retain the canonical catalog. The controller's
+        # schema validation now checks only this filtered payload, before dispatch.
+        packet = deepcopy(packet)
+        gate = controller_gate_record(packet["recipes"])
+        packet["recipes"], _ = syntax_gate.filter_recipes(packet["recipes"])
+        packet["controller_gate"] = gate
+    selected, trace = choose(policy, packet, provider=provider,
+                             system_prompt=system_prompt(datasheet, cap, clause_form, verb_slot,
+                                                         clause_form_gate,
+                                                         b0_preview_study=b0_preview_study))
+    return selected, {**trace, **({"controller_gate": gate} if gate is not None else {})}
 
 
 def branch(worker: Any, task: StructuralRescueEnv, recipe: dict | None, meter: Meter, policy: Any,
@@ -504,6 +577,8 @@ def main(argv=None) -> int:
                         help="also offer b0-located substituted-verb pushes; implies --clause-form")
     parser.add_argument("--clause-form", action="store_true",
                         help="offer a finite-clause starter recipe even when absent from the source")
+    parser.add_argument("--clause-form-gate", choices=("legacy", syntax_gate.RULE), default="legacy",
+                        help="opt-in controller-only syntax gate; legacy preserves the advisory protocol")
     parser.add_argument("--wall-seconds", type=int, default=3600)
     parser.add_argument("--mps-memory-fraction", type=float, default=0.7)
     args = parser.parse_args(argv)
@@ -517,6 +592,7 @@ def main(argv=None) -> int:
     if args.heldout or args.compare_b0_preview:
         if (args.policies is not None or args.case_ids is not None
                 or args.cap not in (None, HOLDOUT_CAP)
+                or args.clause_form_gate != "legacy"
                 or any(getattr(args, key) != value for key, value in HOLDOUT_RUN.items())):
             parser.error("matched protocol requires its frozen policies, cases, cap and execution profile")
         if args.checkpoint_manifest is None:
@@ -555,7 +631,8 @@ def main(argv=None) -> int:
         frozen = (json.dumps(heldout_manifest(cases, checkpoint), indent=2, sort_keys=True) + "\n").encode()
     else:
         frozen = manifest_bytes(case_set, datasheet=args.datasheet, cap=args.cap,
-                                clause_form=clause_form, verb_slot=args.verb_slot)
+                                clause_form=clause_form, verb_slot=args.verb_slot,
+                                clause_form_gate=args.clause_form_gate)
     digest = hashlib.sha256(frozen).hexdigest()
     if args.prepare:
         output.mkdir(parents=True, exist_ok=False)
@@ -591,6 +668,8 @@ def main(argv=None) -> int:
                  "compare_b0_preview": args.compare_b0_preview,
                  "readout_comparison": READOUT_COMPARISON,
                  "unembed_storage": "transpose_contiguous_once" if args.device == "mps" else "default",
+                 **({"clause_form_gate": args.clause_form_gate}
+                    if args.clause_form_gate != "legacy" else {}),
                  "policies": policies, "case_ids": case_ids, "wall_seconds": args.wall_seconds,
                  "mps_memory_fraction": args.mps_memory_fraction,
                  "controller_model": args.controller_model if "controller" in policies else None,
@@ -695,11 +774,13 @@ def main(argv=None) -> int:
                 preview = {} if args.compare_b0_preview else None
                 recipes, policy, sources = catalog_for(worker, task, n_layers, cap=args.cap,
                                                        clause_form=clause_form, verb_slot=args.verb_slot,
-                                                       preview=preview)
+                                                       preview=preview,
+                                                       clause_form_gate=args.clause_form_gate)
                 fixed = fixed_ids(recipes)
                 packet = compact_packet(worker, recipes, case.case_id, observation,
                                         datasheet=args.datasheet, cap=args.cap,
-                                        clause_form=clause_form, verb_slot=args.verb_slot)
+                                        clause_form=clause_form, verb_slot=args.verb_slot,
+                                        clause_form_gate=args.clause_form_gate)
                 (output / (case.case_id + "_observation.json")).write_text(json.dumps(packet, indent=2))
                 preview_packet = None
                 if preview is not None:
@@ -720,7 +801,8 @@ def main(argv=None) -> int:
                     selected_id, trace = select(name, selector_packet, provider=provider, fixed=fixed,
                                                 datasheet=args.datasheet, cap=args.cap,
                                                 clause_form=clause_form, verb_slot=args.verb_slot,
-                                                b0_preview_study=args.compare_b0_preview)
+                                                b0_preview_study=args.compare_b0_preview,
+                                                clause_form_gate=args.clause_form_gate)
                     recipe = next((r for r in recipes if r["recipe_id"] == selected_id), None)
                     meter.reset("diagnostic")
                     outcome = {"selection": trace, "selected_recipe_id": selected_id}
