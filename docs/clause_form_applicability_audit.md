@@ -16,6 +16,34 @@ gate. It also preserves a reproducible audit of the existing receipts. There
 are **zero new worker/controller experiment calls** and no new effectiveness measurement. Historical
 results, manifests, evaluation code, and source archives remain unchanged.
 
+## Update after #52, #53 and #54 (2026-12-10)
+
+This audit was written against main `768fa69` (#50). Since then:
+
+- **"Legacy" changed meaning.** #52 replaced the PR50 `with|who` search with
+  the `\bwith\b` advisory flag (`clause_form_applies`). In this document "PR50
+  flag" still means the old search; after this merge the default, legacy gate
+  is #52's flag. `syntax_v1` is unchanged and still opt-in.
+- **Runs since this audit** (all in [`structural_rescue_contract.md`](structural_rescue_contract.md)):
+  the `with|who` rerun scored 5/12, the with-only run 8/12, and #53's verb-slot
+  run 10/12. `verb_slot` recipes pass through the syntax gate unfiltered.
+- **On the twelve development cases `syntax_v1` differs from the with-only flag
+  only on `gen_017`**, where it keeps the starter, plus enforcement: an excluded
+  recipe can no longer be chosen. Replaying `syntax_v1` over the verb-slot run's
+  packets removes no recipe the controller actually picked, so it adds no
+  measured benefit here.
+- **The evaluator caveat below is stronger than stated.** All eight
+  participle-family B0 outputs fail only the literal `done()` check: roles pass,
+  no violations, one sentence, at most 18 words. Recomputed offline from the
+  saved outputs (no receipt changed), a `done()` that accepted inflections would
+  give B0 8/12 instead of 0/12 and the controller 9, 10 and 12 instead of 6
+  (PR49), 8 (with-only) and 10 (verb-slot). #54 flags the same contradiction for
+  `gen_008`. Any repair needs a separately versioned evaluator.
+- **The validation protocol is re-versioned** to `clause_form_gate_validation_v2`:
+  source pins recomputed from the merged tree, `runtime/worker.py` (changed by
+  #53) added, the legacy arm set to #52's with-only prompt (`0f29249f…`), verb
+  slots out of scope. It is still not executed.
+
 ## Reproduce the audit without model dependencies
 
 From the repository root:
@@ -227,7 +255,7 @@ manifests and the complete source archive must be saved before that run.
 | Inputs | Existing twelve cases, manifest `76fc0dd0…` | Generator v3, seed `2026110901`, 120 candidates, existing family rotation; ordered source/prompt rows bound by the hash above |
 | Selection | All twelve, including failures and regressions | All 120, without outcome-based screening; report unavailable boundaries rather than dropping them |
 | Overlap check | Already inspected | Check source hashes against all prior screens before running; any exact overlap blocks preparation and requires a newly documented input manifest |
-| Controller comparison | Legacy PR50 mode versus syntax_v1 | The same two frozen modes, one call per available case per mode; no retries chosen by outcome |
+| Controller comparison | Legacy (#52 with-only since v2; PR50 `with|who` in v1) versus syntax_v1 | The same two frozen modes, one call per available case per mode; no retries chosen by outcome |
 | Shared controls | B0, fixed patch, fixed comma, fixed starter, random | Same policies and complete fixed/random catalogs |
 | Worker and budget | Preserve checkpoint, device/dtype, greedy decoding, boundary rule, cap `0.12`, one edit/token, and existing 64-token/forward limits | Identical to development, pinned in the execution plan; disclose any required deviation before running |
 | Resources | One ordered shard of twelve; 7,200 seconds, 6 GiB disk floor, MPS memory fraction 0.85 | Ten consecutive shards of twelve with the same limits; retain incomplete attempts, no outcome-based reordering |
