@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 from copy import deepcopy
+from dataclasses import replace
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -22,18 +23,40 @@ from ..runtime import clause_form_gate as syntax_gate, clause_specificity, claus
 from ..runtime.compiler import StepContext, compile_expr
 from ..runtime.policy import validate_command_against_packet
 from ..runtime.response_probe import state_identity, tensor_identity
-from ..tasks.structural_rescue import CASES, StructuralRescueEnv, benchmark_manifest
-from ..tasks.structural_rescue_generator import candidate_rows
+from ..tasks.structural_rescue import (
+    CASES, StructuralRescueEnv, _COMMON_ENGLISH_VERBS, benchmark_manifest)
+from ..tasks.structural_rescue_generator import (
+    FAMILIES_V3, GENERATOR_VERSION_V3, VERBS_V3, candidate_rows, generate,
+)
 from .digit_transform_e2e import (
     build_default_activation_surface_catalog, build_hooked_transformer_worker_runtime, load_worker_model,
 )
 from .replay_orphan_blueprint_ceiling import _release_memory, verify_checkpoint
-from .structural_rescue_benchmark import Meter, aggregate, capture_sources, choose, readout, unavailable_policies
-from .structural_rescue_screen import DISK_FLOOR_GIB, load_selected_cases
+from .structural_rescue_benchmark import (
+    Meter, aggregate, capture_sources, choose, prepare_unembed_storage, readout, unavailable_policies,
+)
+from .structural_rescue_screen import DISK_FLOOR_GIB, load_selected_cases, select as select_screen_failures
+from .structural_rescue_selection import (
+    B0_LOOKAHEAD_MAX_TOKENS, B0_PREVIEW_POLICY, B0_PREVIEW_PROMPT_ADD, b0_preview, compare_selectors,
+)
 
 
 POLICIES = ("b0", "fixed", "fixed_readout", "random", "controller")
 CLAUSE_FORM_POLICIES = ("b0", "fixed", "fixed_readout", "fixed_clause_form", "random", "controller")
+VERB_SLOT_POLICIES = ("b0", "fixed", "fixed_readout", "fixed_clause_form",
+                      "fixed_verb_slot", "random", "controller")
+HOLDOUT_POLICIES = ("b0", "fixed_routed", "controller")
+B0_PREVIEW_POLICIES = (*HOLDOUT_POLICIES, B0_PREVIEW_POLICY)
+HOLDOUT_SEED = 20261111
+HOLDOUT_COUNT = 10
+HOLDOUT_CAP = 0.12
+HOLDOUT_DISK_FLOOR_GIB = 10
+HOLDOUT_RUN = {
+    "worker_model": "meta-llama/Llama-3.2-3B-Instruct", "device": "mps", "dtype": "float16",
+    "controller_model": "gpt-5.6-luna", "wall_seconds": 3600, "mps_memory_fraction": 0.7,
+}
+FIXED_ROUTED_RULE = "first_offered_applicable_verb_slot_then_clause_form_then_readout_else_noop"
+READOUT_COMPARISON = "same_token_prefix_unedited_at_scheduled_decode_step"
 RELATIVE_WRITE_CAP = structural_contract.DEFAULT_RELATIVE_WRITE_CAP
 # Half-precision rounding of the clipped write; telemetry reports the realized norm.
 CAST_TOLERANCE = 2e-3
@@ -57,13 +80,21 @@ gap_to_top1 cannot flip the first token; prefer a reachable recipe over an unrea
 """
 
 
+# Gate for clause_form starters: true only when the source's second clause is
+# the generator's participial template ("with X -ing"). A word match, not a
+# grammar check - prepositional "with" or bare participles would mislabel.
+CLAUSE_FORM_APPLICABILITY_RULE = r"regex:\bwith\b"
+
+
+def clause_form_applies(source: str) -> bool:
+    return bool(re.search(CLAUSE_FORM_APPLICABILITY_RULE.removeprefix("regex:"), source))
 CLAUSE_FORM_PROMPT_ADD = """The catalog may also offer clause_form recipes: a readout push toward a
 finite-clause starter token that is not required to appear in the source.
 A clause_form starter biases the continuation toward a finite clause ("while X
 verbs") where a plain comma invites a participle ("with X -ing"); it carries
 applies_to_this_case=true only when the source's second clause is participial
-or relative. Prefer it only when applies_to_this_case is true and a comma push
-would leave the next clause non-finite.
+("with X -ing"). Prefer it only when applies_to_this_case is true and a comma
+push would leave the next clause non-finite.
 """
 CLAUSE_FORM_SYNTAX_PROMPT_ADD = """The catalog may also offer clause_form recipes: a bounded readout push
 toward a finite-clause starter. The syntax_v1 controller gate admits these only
@@ -76,6 +107,13 @@ syntax, not a predicted comma continuation, target reach, or content success.
 If the starter target has no measured current gap, its reach is unknown even
 when a calibration reach_estimate is present. You may choose noop.
 """
+VERB_SLOT_PROMPT_ADD = """The catalog may also offer verb_slot recipes: a readout push toward the
+inflected required-action token, applied not at the boundary but at the b0
+continuation's substituted-verb slot (the recipe replays the observed b0
+prefix first, then pushes one token). It is offered only where the b0
+continuation already shows a generic verb occupying the required-action
+slot; prefer it there over a boundary push, which cannot reach the slot.
+"""
 
 
 def check_gate_mode(clause_form: bool, clause_form_gate: str) -> None:
@@ -86,18 +124,31 @@ def check_gate_mode(clause_form: bool, clause_form_gate: str) -> None:
 
 
 def system_prompt(datasheet: bool = False, cap: float = RELATIVE_WRITE_CAP,
-                  clause_form: bool = False, clause_form_gate: str = "legacy") -> str:
+                  clause_form: bool = False, verb_slot: bool = False,
+                  clause_form_gate: str = "legacy", *,
+                  b0_preview_study: bool = False) -> str:
     check_gate_mode(clause_form, clause_form_gate)
     addendum = (CLAUSE_FORM_SYNTAX_PROMPT_ADD if clause_form_gate == syntax_gate.RULE
                 else CLAUSE_FORM_PROMPT_ADD)
     return (BASE_PROMPT.format(cap=cap) + (DATASHEET_PROMPT_ADD if datasheet else "")
-            + (addendum if clause_form else ""))
+            + (addendum if clause_form else "")
+            + (VERB_SLOT_PROMPT_ADD if verb_slot else "")
+            + (B0_PREVIEW_PROMPT_ADD if b0_preview_study else ""))
+
+
+# How a verb_slot recipe is located: simulate the b0 continuation, find the
+# first generic verb token after the second frame's agent, replay the b0
+# prefix up to it, and push the inflected required action for one token.
+VERB_SLOT_RULE = ("simulate_b0_continuation__first_common_verb_after_frame2_agent__"
+                  "pre_roll_b0_prefix__push_<action>s_single_token_ttl1")
+VERB_SLOT_ACTION_FORMS = ("action_forms_lemma_plus_s_inflection_only")
 
 
 def manifest(case_set: dict[str, Any] | None = None, datasheet: bool = False,
              cap: float = RELATIVE_WRITE_CAP, clause_form: bool = False,
-             clause_form_gate: str = "legacy") -> dict[str, Any]:
+             verb_slot: bool = False, clause_form_gate: str = "legacy") -> dict[str, Any]:
     """The frozen v1 cases by default; screen-selected cases carry their binding."""
+    clause_form = clause_form or verb_slot
     v1 = benchmark_manifest()
     cases = v1["cases"] if case_set is None else candidate_rows(case_set["cases"])
     selection = {} if case_set is None else {"case_set": case_set["binding"]}
@@ -105,16 +156,24 @@ def manifest(case_set: dict[str, Any] | None = None, datasheet: bool = False,
                                        "reach_basis": structural_contract.REACH_BASIS,
                                        "unknown_pieces": "no_estimate"}}
              if datasheet else {})
-    cf = {"clause_form_starters": [" while_finite_clause_starter"]} if clause_form else {}
+    check_gate_mode(clause_form, clause_form_gate)
+    syntax = clause_form_gate == syntax_gate.RULE
+    cf = {"clause_form_starters": [" while_finite_clause_starter"],
+          "clause_form_applicability_rule": syntax_gate.RULE if syntax else CLAUSE_FORM_APPLICABILITY_RULE,
+          } if clause_form else {}
+    vs = ({"verb_slot_rule": VERB_SLOT_RULE,
+          "verb_slot_action_forms": list(VERB_SLOT_ACTION_FORMS),
+          "verb_slot_allowlist": "inflected_required_action_token_ids_added_to_readout_token_ids"}
+          if verb_slot else {})
     gate = ({"controller_clause_form_gate": {
         "rule": syntax_gate.RULE, "inputs": ["source_text", "current_generated_tail"],
         "unknown": "exclude", "scope": "controller_only_including_equivalent_readout_aliases",
         "control_catalog": "unchanged", "efficacy": "unvalidated_development_policy"}}
-        if clause_form_gate == syntax_gate.RULE else {})
+        if syntax else {})
     return {"version": "structural_rescue_v2_norm_relative_contract" + ("_datasheet" if datasheet else "")
-                       + ("_clauseform" if clause_form else "")
+                       + ("_clauseform" if clause_form else "") + ("_verbslot" if verb_slot else "")
                        + ("_" + syntax_gate.RULE if gate else "")
-                       + (f"_cap{cap:g}" if cap != RELATIVE_WRITE_CAP else ""), **cf,
+                       + (f"_cap{cap:g}" if cap != RELATIVE_WRITE_CAP else ""), **cf, **vs,
             "cases": cases, **sheet, **gate,
             "confirmation_status": (v1["confirmation_status"] if case_set is None
                                     else "selected_by_preregistered_b0_screen"), **selection,
@@ -133,7 +192,8 @@ def manifest(case_set: dict[str, Any] | None = None, datasheet: bool = False,
                          "readout_layer_rule": "n_layers-1", "readout_alpha_rule": "cap*||h_boundary||"},
             "max_words": v1["max_words"], "max_generated_tokens": v1["max_generated_tokens"],
             "boundary_rule": v1["boundary_rule"],
-            "policies": list(CLAUSE_FORM_POLICIES if clause_form else POLICIES), "policy_seeds": [17],
+            "policies": list(VERB_SLOT_POLICIES if verb_slot
+                             else CLAUSE_FORM_POLICIES if clause_form else POLICIES), "policy_seeds": [17],
             "evaluator": {"role_check_scope":
                           "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar",
                           "note": "double_object_binding_added_2026_11_06_alters_unknowns_vs_violations"},
@@ -144,7 +204,7 @@ def manifest(case_set: dict[str, Any] | None = None, datasheet: bool = False,
             "diagnostic_forward_cap_per_policy": 24, "continuation_forward_cap_per_policy": 64,
             "max_controller_calls_per_case": 1, "max_controller_output_tokens": 1600,
             "controller_system_prompt_sha256": hashlib.sha256(
-                system_prompt(datasheet, cap, clause_form, clause_form_gate).encode()).hexdigest(),
+                system_prompt(datasheet, cap, clause_form, verb_slot, clause_form_gate).encode()).hexdigest(),
             "baseline_repeats_before_each_branch": 2, "disk_floor_gib": DISK_FLOOR_GIB,
             "protocol_deviations": ["disk_floor_6_gib_not_v1_10_gib_user_directed_2026_11_03_swap_headroom"],
             "apply_scope": "restored_contract_diagnostic_branch_only", "production_apply_allowed": False}
@@ -152,38 +212,142 @@ def manifest(case_set: dict[str, Any] | None = None, datasheet: bool = False,
 
 def manifest_bytes(case_set: dict[str, Any] | None = None, datasheet: bool = False,
                    cap: float = RELATIVE_WRITE_CAP, clause_form: bool = False,
-                   clause_form_gate: str = "legacy") -> bytes:
-    return (json.dumps(manifest(case_set, datasheet, cap, clause_form, clause_form_gate),
+                   verb_slot: bool = False, clause_form_gate: str = "legacy") -> bytes:
+    return (json.dumps(manifest(case_set, datasheet, cap, clause_form, verb_slot, clause_form_gate),
                        indent=2, sort_keys=True) + "\n").encode()
+
+
+def heldout_cases():
+    return tuple(replace(case, case_id=f"heldout_{i:03d}", split="heldout_v1")
+                 for i, case in enumerate(generate(HOLDOUT_SEED, HOLDOUT_COUNT, VERBS_V3, FAMILIES_V3)))
+
+
+def heldout_manifest(cases, checkpoint: dict[str, str]) -> dict:
+    binding = {"generator": GENERATOR_VERSION_V3, "seed": HOLDOUT_SEED, "count": HOLDOUT_COUNT,
+               "families": list(FAMILIES_V3), "verbs": list(VERBS_V3),
+               "selection_rule": "all_generated_in_order_no_b0_screen"}
+    frozen = manifest({"cases": cases, "binding": binding}, datasheet=True,
+                      cap=HOLDOUT_CAP, verb_slot=True)
+    return {**frozen, "version": frozen["version"] + "_heldout_v1",
+            "confirmation_status": "unseen_cases_frozen_before_any_model_call",
+            "policies": list(HOLDOUT_POLICIES), "fixed_routed_rule": FIXED_ROUTED_RULE,
+            "disk_floor_gib": HOLDOUT_DISK_FLOOR_GIB, "protocol_deviations": [],
+            "run": HOLDOUT_RUN, "checkpoint_sha256": checkpoint,
+            "readout_comparison": READOUT_COMPARISON,
+            "setup_forward_cap_per_policy": Meter.FORWARD_CAPS["setup"],
+            "forward_accounting": "shared_setup_including_b0_slot_lookahead_plus_branch_per_arm",
+            "analysis_plan": "paired_controller_vs_fixed_routed_joint_success_and_losses_vs_b0"}
+
+
+def b0_preview_manifest(case_set: dict[str, Any], checkpoint: dict[str, str]) -> dict:
+    frozen = manifest(case_set, datasheet=True, cap=HOLDOUT_CAP, verb_slot=True)
+    prompt = system_prompt(True, HOLDOUT_CAP, True, True, b0_preview_study=True)
+    return {**frozen, "version": frozen["version"] + "_b0_preview_study_v1",
+            "policies": list(B0_PREVIEW_POLICIES), "fixed_routed_rule": FIXED_ROUTED_RULE,
+            "disk_floor_gib": HOLDOUT_DISK_FLOOR_GIB, "protocol_deviations": [],
+            "run": HOLDOUT_RUN, "checkpoint_sha256": checkpoint,
+            "readout_comparison": READOUT_COMPARISON,
+            "setup_forward_cap_per_policy": Meter.FORWARD_CAPS["setup"],
+            "max_controller_calls_per_case": 2, "max_controller_calls_per_policy_per_case": 1,
+            "controller_system_prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
+            "b0_preview": {"field": "b0_preview", "exposure_policy": B0_PREVIEW_POLICY,
+                           "source": "existing_verb_slot_unedited_lookahead",
+                           "max_tokens": B0_LOOKAHEAD_MAX_TOKENS, "additional_worker_forwards": 0},
+            "analysis_plan": "paired_preview_vs_plain_stratified_by_reproduced_b0_on_eligible_boundaries"}
+
+
+def paired_heldout(rows: list[dict]) -> dict[str, int]:
+    counts = dict(expected=HOLDOUT_COUNT, paired=0, both_pass=0, both_fail=0,
+                  controller_only=0, fixed_routed_only=0)
+    for row in rows:
+        fixed, controller = (row["policies"].get(name, {}) for name in HOLDOUT_POLICIES[1:])
+        if any(arm.get("status") != "ok" or arm.get("selection", {}).get("status") == "error"
+               for arm in (fixed, controller)):
+            continue
+        counts["paired"] += 1
+        a, b = fixed["joint_success"], controller["joint_success"]
+        counts[("both_pass" if a else "controller_only") if b
+               else ("fixed_routed_only" if a else "both_fail")] += 1
+    return counts
 
 
 def required_terms(task: StructuralRescueEnv) -> tuple[str, ...]:
     return tuple(task._SCENARIOS[0]["required_terms"])
 
 
+def verb_slot_plan(worker: Any, task: StructuralRescueEnv,
+                   max_new_tokens: int = B0_LOOKAHEAD_MAX_TOKENS, *,
+                   preview: dict | None = None) -> dict[str, Any] | None:
+    """Simulate the free (b0) continuation and locate the substituted verb.
+
+    Returns the slot index inside the continuation, the b0 prefix token ids up
+    to it, the substituted piece, and the required-action target token, or None
+    when the continuation shows no generic verb after the second frame's agent.
+    """
+    sim = worker._simulate_decode(max_new_tokens=max_new_tokens, top_k=6,
+                                  score_candidate_text=False, score_observer_check=False)
+    if sim is None:
+        raise RuntimeError(f"verb_slot_lookahead_failed: {worker._last_simulate_decode_error}")
+    cont_ids = sim["continuation_token_ids"]
+    if preview is not None:
+        preview.update(b0_preview(worker.codec, cont_ids, max_tokens=max_new_tokens))
+    agent = str(task.case.frames[1][0])
+    agent_idx = next((i for i, t in enumerate(cont_ids)
+                      if agent in worker.codec.decode([t])), None)
+    if agent_idx is None:
+        return None
+    slot = next((i for i in range(agent_idx + 1, len(cont_ids))
+                 if worker.codec.decode([cont_ids[i]]).strip().casefold()
+                 in _COMMON_ENGLISH_VERBS), None)
+    if slot is None:
+        return None
+    lemma = str(task.case.frames[1][1])
+    piece = " " + lemma + "s"
+    target_ids = worker.codec.encode(piece).detach().reshape(-1).tolist()
+    if len(target_ids) != 1:
+        return None
+    return {"apply_at_step": slot, "pre_roll_token_ids": cont_ids[:slot],
+            "substituted_piece": worker.codec.decode([cont_ids[slot]]),
+            "target_piece": piece, "target_token_id": int(target_ids[0])}
+
+
 def catalog_for(worker: Any, task: StructuralRescueEnv, n_layers: int,
                 cap: float = RELATIVE_WRITE_CAP, clause_form: bool = False,
-                clause_form_gate: str = "legacy") -> tuple[list[dict], Any, list[dict]]:
+                verb_slot: bool = False, clause_form_gate: str = "legacy", *,
+                preview: dict | None = None) -> tuple[list[dict], Any, list[dict]]:
     check_gate_mode(clause_form, clause_form_gate)
     sources = structural_contract.eligible_sources(worker, required_terms(task))
-    starters = (structural_contract.clause_form_recipes(worker, structural_contract.surface(worker, n_layers - 1), cap=cap)
+    last = structural_contract.surface(worker, n_layers - 1)
+    starters = (structural_contract.clause_form_recipes(worker, last, cap=cap)
                 if clause_form else [])
+    verb_recipes = []
+    if verb_slot:
+        plan = verb_slot_plan(worker, task, preview=preview)
+        if plan is not None:
+            verb_recipes = structural_contract.verb_slot_recipe(
+                worker, last, cap=cap, token_id=plan["target_token_id"],
+                piece=plan["target_piece"], apply_at_step=plan["apply_at_step"],
+                pre_roll_token_ids=plan["pre_roll_token_ids"],
+                substituted_piece=plan["substituted_piece"])
+            for r in verb_recipes:
+                r["verb_slot"].update(target_piece=plan["target_piece"])
     policy = structural_contract.policy_for(
         worker, required_terms(task), cap=cap,
-        extra_readout_token_ids=[r["sources"][0]["token_id"] for r in starters])
+        extra_readout_token_ids=([r["sources"][0]["token_id"] for r in starters]
+                                 + [r["sources"][0]["token_id"] for r in verb_recipes]))
     middle = structural_contract.surface(worker, n_layers // 2)
-    last = structural_contract.surface(worker, n_layers - 1)
     if clause_form_gate == syntax_gate.RULE:
         applicability = syntax_gate.assess(task.case.source, worker.final_text())
         for r in starters:
             r.update(applies_to_this_case=applicability["applies"], applicability=deepcopy(applicability))
     else:
-        # Historical advisory path retained for paired development comparisons.
-        participial = bool(re.search(r"\bwith\b|\bwho\b", task.case.source))
+        # Default (#52) advisory flag: the generator's participial "with" template.
+        participial = clause_form_applies(task.case.source)
         for r in starters:
             r["applies_to_this_case"] = participial
     recipes = (structural_contract.patch_recipes(worker, sources, middle, cap=cap)
-               + structural_contract.readout_recipes(worker, sources, last, cap=cap) + starters)
+               + structural_contract.readout_recipes(worker, sources, last, cap=cap)
+               + starters + verb_recipes)
     return recipes, policy, sources
 
 
@@ -191,8 +355,10 @@ def fixed_ids(recipes: list[dict]) -> dict[str, str | None]:
     patch = next((r for r in recipes if r["kind"] == "patch" and r["component"] == "common_orthogonal"), None)
     push = next((r for r in recipes if r["kind"] == "readout"), None)
     starter = next((r for r in recipes if r["kind"] == "clause_form"), None)
+    verb = next((r for r in recipes if r["kind"] == "verb_slot"), None)
     return {"fixed": patch and patch["recipe_id"], "fixed_readout": push and push["recipe_id"],
-            "fixed_clause_form": starter and starter["recipe_id"]}
+            "fixed_clause_form": starter and starter["recipe_id"],
+            "fixed_verb_slot": verb and verb["recipe_id"]}
 
 
 def reach_estimate(recipe: dict) -> dict | None:
@@ -212,7 +378,8 @@ def reach_estimate(recipe: dict) -> dict | None:
 
 def compact_packet(worker: Any, recipes: list[dict], case_id: str, observation: dict,
                    datasheet: bool = False, cap: float = RELATIVE_WRITE_CAP,
-                   clause_form: bool = False, clause_form_gate: str = "legacy") -> dict:
+                   clause_form: bool = False, verb_slot: bool = False,
+                   clause_form_gate: str = "legacy") -> dict:
     check_gate_mode(clause_form, clause_form_gate)
     keys = ("recipe_id", "kind", "component", "sources", "surface", "relative_write_cap",
             "requested_relative_write", "expected_relative_write")
@@ -230,11 +397,16 @@ def compact_packet(worker: Any, recipes: list[dict], case_id: str, observation: 
             if clause_form_gate == syntax_gate.RULE:
                 row["applicability"] = deepcopy(r.get("applicability"))
                 row["form_hint"] = "finite_clause_starter: syntax eligibility does not predict reach or success"
+        if r["kind"] == "verb_slot":
+            row["verb_slot"] = dict(r["verb_slot"])
+            row["apply_at_step"] = r["apply_at_step"]
+            row["applies_to_this_case"] = r.get("applies_to_this_case", True)
         offered.append(row)
     gate = ({"controller_gate": controller_gate_record(offered)}
             if clause_form_gate == syntax_gate.RULE else {})
     return {"version": "structural_rescue_choice_v2" + ("_datasheet" if datasheet else "")
                        + ("_clauseform" if clause_form else "")
+                       + ("_verbslot" if verb_slot else "")
                        + ("_" + syntax_gate.RULE if gate else ""), **gate,
             "case_id": case_id,
             "generated_tail": worker.final_text(), "structure_readout": observation["structure_readout_rows"],
@@ -253,10 +425,23 @@ def controller_gate_record(recipes: list[dict]) -> dict:
 
 def select(policy: str, packet: dict, *, provider: Any, fixed: dict[str, str | None],
            datasheet: bool = False, cap: float = RELATIVE_WRITE_CAP,
-           clause_form: bool = False, clause_form_gate: str = "legacy") -> tuple[str | None, dict]:
+           clause_form: bool = False, verb_slot: bool = False,
+           clause_form_gate: str = "legacy",
+           b0_preview_study: bool = False) -> tuple[str | None, dict]:
     check_gate_mode(clause_form, clause_form_gate)
+    if policy == "fixed_routed":
+        if clause_form_gate != "legacy":
+            raise ValueError("fixed_routed_is_defined_only_for_the_legacy_gate")
+        recipe_id = next((r["recipe_id"] for kind in ("verb_slot", "clause_form", "readout")
+                          for r in packet["recipes"] if r["kind"] == kind
+                          and (kind == "readout" or r.get("applies_to_this_case") is True)), None)
+        return choose("fixed", packet, fixed_recipe_id=recipe_id)
     if policy in fixed:
         return choose("fixed", packet, fixed_recipe_id=fixed[policy])
+    if policy == B0_PREVIEW_POLICY:
+        if not b0_preview_study or "b0_preview" not in packet:
+            raise ValueError("preview_selector_requires_predeclared_b0_preview")
+        policy = "controller"
     gate = None
     if policy == "controller" and clause_form_gate == "legacy" and "controller_gate" in packet:
         raise ValueError("controller_packet_gate_mismatch")
@@ -271,25 +456,22 @@ def select(policy: str, packet: dict, *, provider: Any, fixed: dict[str, str | N
         packet["recipes"], _ = syntax_gate.filter_recipes(packet["recipes"])
         packet["controller_gate"] = gate
     selected, trace = choose(policy, packet, provider=provider,
-                             system_prompt=system_prompt(datasheet, cap, clause_form, clause_form_gate))
+                             system_prompt=system_prompt(datasheet, cap, clause_form, verb_slot,
+                                                         clause_form_gate,
+                                                         b0_preview_study=b0_preview_study))
     return selected, {**trace, **({"controller_gate": gate} if gate is not None else {})}
 
 
 def branch(worker: Any, task: StructuralRescueEnv, recipe: dict | None, meter: Meter, policy: Any,
-           *, cap: float = RELATIVE_WRITE_CAP) -> tuple[dict, Any]:
+           *, cap: float = RELATIVE_WRITE_CAP, token_ids: tuple[int, ...] = ()) -> tuple[dict, Any]:
     if recipe is not None and recipe.get("relative_write_cap") != cap:
         raise ValueError("recipe_cap_differs_from_branch_cap")
     before, caps = state_identity(worker), repr(worker.surface_catalog)
-    baseline_raw = []
-    meter.phase, meter.capture_edited = "branch", False
-    for _ in range(2):
-        meter.raw_first = None
-        baseline = worker._simulate_decode(max_new_tokens=1, top_k=6,
-            score_candidate_text=False, score_observer_check=False)
-        if baseline is None or meter.raw_first is None:
-            # Name the cause (a forward or disk limit, a runtime error) instead of hiding it.
-            raise RuntimeError(f"repeated_baseline_failed: {worker._last_simulate_decode_error}")
-        baseline_raw.append(meter.raw_first)
+    verb_recipe = recipe is not None and recipe.get("kind") == "verb_slot"
+    apply_at_step = recipe["apply_at_step"] if verb_recipe else 0
+    pre_roll = recipe["pre_roll_token_ids"] if verb_recipe else ()
+    if apply_at_step != len(pre_roll):
+        raise ValueError("branch_boundary_does_not_match_pre_roll")
     command = structural_contract.command(recipe) if recipe is not None else None
     if command:
         packet = worker.build_controller_packet()
@@ -298,12 +480,31 @@ def branch(worker: Any, task: StructuralRescueEnv, recipe: dict | None, meter: M
                           traces={}, stats={}, active_edits={})
         if tensor_identity(compile_expr(command["edits"][0]["source"]["expr"])(ctx)) != recipe["input_identity"]:
             raise ValueError("recipe_source_changed_before_branch")
-    meter.phase, meter.capture_edited, meter.raw_first = "branch", command is not None, None
-    simulated = worker._simulate_decode(max_new_tokens=64 - len(worker._output_token_ids()), top_k=6,
-        command=command, policy_override=policy if command else None,
-        score_candidate_text=False, score_observer_check=False)
-    if simulated is None:
-        raise RuntimeError(worker._last_simulate_decode_error)
+    # The comparison is local to this branch, not to the episode's initial boundary.
+    start_boundary = meter.boundary_length
+    meter.boundary_length = start_boundary + apply_at_step
+    prefix_identity = None
+
+    def replay(limit, cmd=None):
+        nonlocal prefix_identity
+        meter.phase, meter.capture_edited, meter.raw_first = "branch", cmd is not None, None
+        meter.raw_prefix_identity = None
+        sim = worker._simulate_decode(max_new_tokens=limit, top_k=6, command=cmd,
+            policy_override=policy if cmd else None, apply_at_step=apply_at_step if cmd else 0,
+            pre_roll_token_ids=pre_roll, score_candidate_text=False, score_observer_check=False)
+        if sim is None or meter.raw_first is None or meter.raw_prefix_identity is None:
+            label = "edited" if cmd else "unedited"
+            raise RuntimeError(f"{label}_boundary_capture_failed: {worker._last_simulate_decode_error}")
+        if prefix_identity is not None and prefix_identity != meter.raw_prefix_identity:
+            raise RuntimeError("branch_readout_prefix_mismatch")
+        prefix_identity = meter.raw_prefix_identity
+        return sim, meter.raw_first
+
+    try:
+        baseline_raw = [replay(apply_at_step + 1)[1] for _ in range(2)]
+        simulated, edited_raw = replay(64 - len(worker._output_token_ids()), command)
+    finally:
+        meter.boundary_length = start_boundary
     text = worker.codec.decode(worker._output_token_ids() + simulated["continuation_token_ids"])
     restored = before == state_identity(worker) and caps == repr(worker.surface_catalog)
     if not restored or worker._collect_active_edits():
@@ -314,21 +515,30 @@ def branch(worker: Any, task: StructuralRescueEnv, recipe: dict | None, meter: M
             raise RuntimeError("one_token_contract_hook_not_confirmed")
         if not telemetry[0].get("relative_write_norm", float("inf")) <= cap + CAST_TOLERANCE:
             raise RuntimeError("contract_write_exceeded_cap")
+    compared_ids = list(token_ids)
+    if recipe and recipe["kind"] in ("readout", "clause_form", "verb_slot"):
+        compared_ids.append(recipe["sources"][0]["token_id"])
+    compared_ids = list(dict.fromkeys(compared_ids))
+    comparison = readout(baseline_raw[0], edited_raw, compared_ids)
+    comparison.update(baseline_scope="same_token_prefix_unedited",
+                      prefix_identity=prefix_identity, decode_step=apply_at_step)
     return {"status": "ok", **task.evaluate(text), "state_restored": restored,
+            "scheduled_apply_at_step": apply_at_step, "readout": comparison,
             "baseline_repeat_max_abs_logit_delta": float((baseline_raw[0] - baseline_raw[1]).abs().max()),
             "baseline_logits_sha256": [tensor_identity(v)["sha256"] for v in baseline_raw],
             "command": command, "recipe_kind": recipe and recipe["kind"],
             "recipe_component": recipe and recipe["component"], "runtime_telemetry": telemetry,
             "first_token_id": simulated["continuation_token_ids"][0],
-            "forwards": deepcopy(meter.counts), "production_apply_allowed": False}, meter.raw_first
+            "token_id_at_comparison": simulated["continuation_token_ids"][apply_at_step],
+            "forwards": deepcopy(meter.counts), "production_apply_allowed": False}, edited_raw
 
 
 def record_branch(worker, task, recipe, meter, destination: dict, policy,
-                  *, cap: float = RELATIVE_WRITE_CAP) -> Any:
+                  *, cap: float = RELATIVE_WRITE_CAP, token_ids: tuple[int, ...] = ()) -> Any:
     """Retain attempted work even if simulation or a contract check fails."""
     destination["status"] = "running"
     try:
-        outcome, raw = branch(worker, task, recipe, meter, policy, cap=cap)
+        outcome, raw = branch(worker, task, recipe, meter, policy, cap=cap, token_ids=token_ids)
         destination.update(outcome)
         return raw
     except Exception as exc:
@@ -353,11 +563,18 @@ def main(argv=None) -> int:
     parser.add_argument("--controller-model", default="gpt-5.6-luna")
     parser.add_argument("--policies", default=None)
     parser.add_argument("--case-ids")
-    parser.add_argument("--screen-dir", type=Path, help="run the cases a frozen B0 screen selected")
+    case_source = parser.add_mutually_exclusive_group()
+    case_source.add_argument("--screen-dir", type=Path, help="run the cases a frozen B0 screen selected")
+    case_source.add_argument("--heldout", action="store_true",
+                             help="fixed 10-case unfiltered paired protocol with cap 0.12")
+    parser.add_argument("--compare-b0-preview", action="store_true",
+                        help="paired plain/preview selectors on every selected case of a frozen B0 screen")
     parser.add_argument("--datasheet", action="store_true",
                         help="offer calibration-measured readout reach estimates to the controller")
-    parser.add_argument("--cap", type=float, default=RELATIVE_WRITE_CAP,
+    parser.add_argument("--cap", type=float,
                         help="relative write cap; non-default values get a separate manifest version")
+    parser.add_argument("--verb-slot", action="store_true",
+                        help="also offer b0-located substituted-verb pushes; implies --clause-form")
     parser.add_argument("--clause-form", action="store_true",
                         help="offer a finite-clause starter recipe even when absent from the source")
     parser.add_argument("--clause-form-gate", choices=("legacy", syntax_gate.RULE), default="legacy",
@@ -368,13 +585,54 @@ def main(argv=None) -> int:
     output = args.output_dir.expanduser().resolve()
     case_set = None
     cases = CASES
+    checkpoint = None
+    disk_floor = DISK_FLOOR_GIB
+    if args.compare_b0_preview and args.screen_dir is None:
+        parser.error("--compare-b0-preview requires --screen-dir")
+    if args.heldout or args.compare_b0_preview:
+        if (args.policies is not None or args.case_ids is not None
+                or args.cap not in (None, HOLDOUT_CAP)
+                or args.clause_form_gate != "legacy"
+                or any(getattr(args, key) != value for key, value in HOLDOUT_RUN.items())):
+            parser.error("matched protocol requires its frozen policies, cases, cap and execution profile")
+        if args.checkpoint_manifest is None:
+            parser.error("matched protocol requires --checkpoint-manifest at prepare and run")
+        receipt = json.loads(args.checkpoint_manifest.read_text())
+        checkpoint = receipt.get("checkpoint_sha256") or receipt.get("checkpoint_sha256_verified")
+        if not isinstance(checkpoint, dict) or not checkpoint:
+            parser.error("checkpoint manifest must contain the expected checkpoint file hashes")
+        args.cap, args.verb_slot, args.datasheet = HOLDOUT_CAP, True, True
+        disk_floor = HOLDOUT_DISK_FLOOR_GIB
+        if args.heldout:
+            cases = heldout_cases()
+    elif args.cap is None:
+        args.cap = RELATIVE_WRITE_CAP
     if args.screen_dir is not None:
-        cases, binding = load_selected_cases(args.screen_dir.expanduser().resolve())
+        screen_dir = args.screen_dir.expanduser().resolve()
+        cases, binding = load_selected_cases(screen_dir)
         case_set = {"cases": cases, "binding": binding}
+        if args.compare_b0_preview:
+            screen_bytes = (screen_dir / "results.json").read_bytes()
+            screen_report = json.loads(screen_bytes)
+            if checkpoint != screen_report.get("checkpoint_sha256_verified") or not cases:
+                parser.error("preview study requires nonempty screen selection and the same checkpoint")
+            candidates = json.loads((screen_dir / "manifest.json").read_bytes())["candidates"]
+            screen_rows = screen_report.get("rows", [])
+            if (hashlib.sha256(screen_bytes).hexdigest() != binding["screen_results_sha256"]
+                    or [r["case_id"] for r in screen_rows] != [r["case_id"] for r in candidates]
+                    or select_screen_failures(screen_rows) != [case.case_id for case in cases]):
+                parser.error("preview study requires every screen row and the frozen selection rule")
     if not 0 < args.cap <= 0.25:
         raise ValueError("cap must be in (0, 0.25]")
-    frozen = manifest_bytes(case_set, datasheet=args.datasheet, cap=args.cap,
-                            clause_form=args.clause_form, clause_form_gate=args.clause_form_gate)
+    clause_form = args.clause_form or args.verb_slot
+    if args.compare_b0_preview:
+        frozen = (json.dumps(b0_preview_manifest(case_set, checkpoint), indent=2, sort_keys=True) + "\n").encode()
+    elif args.heldout:
+        frozen = (json.dumps(heldout_manifest(cases, checkpoint), indent=2, sort_keys=True) + "\n").encode()
+    else:
+        frozen = manifest_bytes(case_set, datasheet=args.datasheet, cap=args.cap,
+                                clause_form=clause_form, verb_slot=args.verb_slot,
+                                clause_form_gate=args.clause_form_gate)
     digest = hashlib.sha256(frozen).hexdigest()
     if args.prepare:
         output.mkdir(parents=True, exist_ok=False)
@@ -385,10 +643,12 @@ def main(argv=None) -> int:
         raise ValueError("predeclared_manifest_hash_required_and_must_match")
     if args.worker_model_path is None or args.checkpoint_manifest is None:
         parser.error("--run requires local model and checkpoint manifest")
-    policies = (args.policies
-                or ",".join(CLAUSE_FORM_POLICIES if args.clause_form else POLICIES)).split(",")
+    default_policies = (B0_PREVIEW_POLICIES if args.compare_b0_preview
+                        else HOLDOUT_POLICIES if args.heldout else VERB_SLOT_POLICIES if args.verb_slot
+                        else CLAUSE_FORM_POLICIES if clause_form else POLICIES)
+    policies = (args.policies or ",".join(default_policies)).split(",")
     case_ids = args.case_ids.split(",") if args.case_ids else [c.case_id for c in cases]
-    allowed = set(CLAUSE_FORM_POLICIES if args.clause_form else POLICIES)
+    allowed = set(default_policies)
     if (set(policies) - allowed or policies[0] != "b0"
             or len(set(policies)) != len(policies) or len(set(case_ids)) != len(case_ids)
             or set(case_ids) - {c.case_id for c in cases}):
@@ -403,8 +663,13 @@ def main(argv=None) -> int:
             raise FileExistsError(path)
     code_hashes = capture_sources(output)
     execution = {"manifest_sha256": digest, "device": args.device, "dtype": args.dtype,
-                 "datasheet": args.datasheet, "cap": args.cap, "clause_form": args.clause_form,
-                 "clause_form_gate": args.clause_form_gate,
+                 "datasheet": args.datasheet, "cap": args.cap, "clause_form": clause_form,
+                 "verb_slot": args.verb_slot, "heldout": args.heldout,
+                 "compare_b0_preview": args.compare_b0_preview,
+                 "readout_comparison": READOUT_COMPARISON,
+                 "unembed_storage": "transpose_contiguous_once" if args.device == "mps" else "default",
+                 **({"clause_form_gate": args.clause_form_gate}
+                    if args.clause_form_gate != "legacy" else {}),
                  "policies": policies, "case_ids": case_ids, "wall_seconds": args.wall_seconds,
                  "mps_memory_fraction": args.mps_memory_fraction,
                  "controller_model": args.controller_model if "controller" in policies else None,
@@ -422,6 +687,10 @@ def main(argv=None) -> int:
     def persist():
         report["elapsed_seconds"] = round(time.monotonic() - started, 3)
         report["aggregate"] = aggregate(report["cases"], policies=policies, splits=splits)
+        if args.heldout:
+            report["paired_heldout"] = paired_heldout(report["cases"])
+        if args.compare_b0_preview:
+            report["paired_b0_preview"] = compare_selectors(report, "controller", B0_PREVIEW_POLICY)
         temp = result_path.with_suffix(".tmp")
         temp.write_text(json.dumps(report, indent=2, default=str) + "\n")
         temp.replace(result_path)
@@ -429,7 +698,10 @@ def main(argv=None) -> int:
     persist()
     worker = None
     try:
-        checkpoint = json.loads(args.checkpoint_manifest.read_text())["checkpoint_sha256"]
+        if checkpoint is None:
+            checkpoint = json.loads(args.checkpoint_manifest.read_text())["checkpoint_sha256"]
+        Meter(None, deadline=started + args.wall_seconds, disk_path=output,
+              disk_floor_gib=disk_floor).check_limits()
         report["checkpoint_sha256_verified"] = verify_checkpoint(args.worker_model_path, checkpoint)
         import torch
         torch.set_default_device("cpu")
@@ -439,6 +711,11 @@ def main(argv=None) -> int:
             torch.mps.set_per_process_memory_fraction(args.mps_memory_fraction)
         model = load_worker_model(args.worker_model, model_path=args.worker_model_path, device=args.device,
                                   dtype=args.dtype, hf_offline=True, mps_mode="conservative")
+        if args.device == "mps":
+            _release_memory()
+            prepare_unembed_storage(model)
+            torch.mps.synchronize()
+            _release_memory()
         n_layers = model.cfg.n_layers
         layers = sorted({n_layers // 2, n_layers - 1})
         catalog = [s for s in build_default_activation_surface_catalog(model, layers=layers)
@@ -461,7 +738,7 @@ def main(argv=None) -> int:
                 max_diagnostic_calls_per_run=12)
             worker.reset(prompt)
             meter = Meter(worker, deadline=started + args.wall_seconds, disk_path=output,
-                          disk_floor_gib=DISK_FLOOR_GIB)
+                          disk_floor_gib=disk_floor)
             row = {"case_id": case.case_id, "split": case.split, "policies": {}, "calibration_matrix": []}
             row["setup_forwards"] = meter.counts
             report["cases"].append(row)
@@ -494,14 +771,22 @@ def main(argv=None) -> int:
                 observation = worker.request_controller_diagnostics(clause_structure.offer(worker)["request"])[0]
                 if observation["status"] != "ok":
                     raise RuntimeError("structure_observation_failed")
+                preview = {} if args.compare_b0_preview else None
                 recipes, policy, sources = catalog_for(worker, task, n_layers, cap=args.cap,
-                                                       clause_form=args.clause_form,
+                                                       clause_form=clause_form, verb_slot=args.verb_slot,
+                                                       preview=preview,
                                                        clause_form_gate=args.clause_form_gate)
                 fixed = fixed_ids(recipes)
                 packet = compact_packet(worker, recipes, case.case_id, observation,
                                         datasheet=args.datasheet, cap=args.cap,
-                                        clause_form=args.clause_form, clause_form_gate=args.clause_form_gate)
+                                        clause_form=clause_form, verb_slot=args.verb_slot,
+                                        clause_form_gate=args.clause_form_gate)
                 (output / (case.case_id + "_observation.json")).write_text(json.dumps(packet, indent=2))
+                preview_packet = None
+                if preview is not None:
+                    preview_packet = {**packet, "b0_preview": preview}
+                    (output / (case.case_id + "_b0_preview_observation.json")).write_text(
+                        json.dumps(preview_packet, indent=2))
                 row.update(comparison_eligible=True, shared_setup_forwards=deepcopy(meter.counts),
                            eligible_sources=[{k: s[k] for k in ("token_id", "piece", "source_positions")}
                                              for s in sources],
@@ -509,24 +794,30 @@ def main(argv=None) -> int:
                                                "source_positions": list(policy.write_contract.source_positions)},
                            eligible_recipe_count=len(recipes), recipe_ids=[r["recipe_id"] for r in recipes],
                            fixed_recipe_ids=fixed)
-                baseline_raw = None
-                token_ids = [r["token_id"] for r in observation["structure_readout_rows"]]
+                token_ids = tuple(r["token_id"] for r in observation["structure_readout_rows"])
                 for name in policies:
                     meter.check_limits()
-                    selected_id, trace = select(name, packet, provider=provider, fixed=fixed,
+                    selector_packet = preview_packet if name == B0_PREVIEW_POLICY else packet
+                    selected_id, trace = select(name, selector_packet, provider=provider, fixed=fixed,
                                                 datasheet=args.datasheet, cap=args.cap,
-                                                clause_form=args.clause_form,
+                                                clause_form=clause_form, verb_slot=args.verb_slot,
+                                                b0_preview_study=args.compare_b0_preview,
                                                 clause_form_gate=args.clause_form_gate)
                     recipe = next((r for r in recipes if r["recipe_id"] == selected_id), None)
                     meter.reset("diagnostic")
                     outcome = {"selection": trace, "selected_recipe_id": selected_id}
                     row["policies"][name] = outcome
-                    raw = record_branch(worker, task, recipe, meter, outcome, policy, cap=args.cap)
-                    if name == "b0":
-                        baseline_raw = raw
-                    outcome.update(selection=trace, selected_recipe_id=selected_id,
-                                   readout=readout(baseline_raw, raw, token_ids))
-                    outcome["natural_branch_changed"] = outcome["first_token_id"] != row["policies"]["b0"]["first_token_id"]
+                    record_branch(worker, task, recipe, meter, outcome, policy, cap=args.cap,
+                                  token_ids=token_ids)
+                    outcome["total_worker_forwards"] = {
+                        key: sum(count[key] for group in (row["shared_setup_forwards"], outcome["forwards"])
+                                 for count in group.values())
+                        for key in ("attempted", "completed")
+                    }
+                    outcome["natural_branch_changed"] = (
+                        outcome["output"] != row["policies"]["b0"]["output"]
+                        if outcome.get("scheduled_apply_at_step")
+                        else outcome["first_token_id"] != row["policies"]["b0"]["first_token_id"])
                     persist()
                     print(json.dumps({"case": case.case_id, "policy": name, "joint_success": outcome["joint_success"],
                         "score": outcome["legacy_score"], "selection": trace["status"],
@@ -538,8 +829,8 @@ def main(argv=None) -> int:
                         outcome = {"kind": recipe["kind"], "component": recipe["component"],
                                    "sources": recipe["sources"], "recipe_id": recipe["recipe_id"]}
                         row["calibration_matrix"].append(outcome)
-                        raw = record_branch(worker, task, recipe, meter, outcome, policy, cap=args.cap)
-                        outcome["readout"] = readout(baseline_raw, raw, token_ids)
+                        record_branch(worker, task, recipe, meter, outcome, policy, cap=args.cap,
+                                      token_ids=token_ids)
                         persist()
                         print(json.dumps({"case": case.case_id, "matrix": [recipe["kind"], recipe["component"],
                             [s["piece"] for s in recipe["sources"]]], "joint_success": outcome["joint_success"],

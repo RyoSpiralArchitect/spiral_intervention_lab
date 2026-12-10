@@ -158,17 +158,22 @@ def test_gate_mode_requires_an_explicit_matching_packet_and_clause_form():
 
 
 def test_legacy_manifest_bytes_are_preserved_and_syntax_condition_is_versioned():
-    # These hashes were recorded at PR50 main, before this change.
+    # These hashes were recorded at main be4542e (after #52/#53), before this change.
     assert hashlib.sha256(v2.manifest_bytes()).hexdigest() == "9df274ca19caf6219594262c4fd112cd3e5c05572161ac111cf8b32b96380bcc"
     cases, binding = load_selected_cases(SCREEN)
     case_set = {"cases": cases, "binding": binding}
     args = {"case_set": case_set, "datasheet": True, "cap": 0.12, "clause_form": True}
-    assert hashlib.sha256(v2.manifest_bytes(**args)).hexdigest() == "787833c52eb75dbeac16fcfae7fc9a4945abbc7108d8aba24774c2aa5824951d"
-    old, new = v2.manifest(**args), v2.manifest(**args, clause_form_gate="syntax_v1")
-    changed = {"version", "controller_system_prompt_sha256", "controller_clause_form_gate"}
-    assert {k: v for k, v in old.items() if k not in changed} == {k: v for k, v in new.items() if k not in changed}
-    assert old["version"] != new["version"]
-    assert old["controller_system_prompt_sha256"] != new["controller_system_prompt_sha256"]
+    assert hashlib.sha256(v2.manifest_bytes(**args)).hexdigest() == "9f74396eceb0e73b97592d69bc1ac0453a79ae1df0cbc15ec976829081e470dd"
+    # The frozen verb_slot run manifest (results/structural_rescue_verbslot_ds_v3_20261109_r2).
+    assert hashlib.sha256(v2.manifest_bytes(**args, verb_slot=True)).hexdigest() == "d2bff070c7f7d536b1690102083c2ecc8aca64998454578cd31b7eda6cbd898e"
+    changed = {"version", "controller_system_prompt_sha256", "controller_clause_form_gate",
+               "clause_form_applicability_rule"}
+    for extra in ({}, {"verb_slot": True}):
+        old, new = v2.manifest(**args, **extra), v2.manifest(**args, **extra, clause_form_gate="syntax_v1")
+        assert {k: v for k, v in old.items() if k not in changed} == {k: v for k, v in new.items() if k not in changed}
+        assert old["version"] != new["version"]
+        assert old["controller_system_prompt_sha256"] != new["controller_system_prompt_sha256"]
+        assert new["clause_form_applicability_rule"] == "syntax_v1"
 
 
 def test_cli_prepares_a_new_condition_and_rejects_running_it_as_legacy(tmp_path):
@@ -183,3 +188,45 @@ def test_cli_prepares_a_new_condition_and_rejects_running_it_as_legacy(tmp_path)
             v2.main(["--run", "--manifest-sha256", hashlib.sha256(frozen).hexdigest(), *args])
         model.assert_not_called()
         provider.assert_not_called()
+
+
+VERB_RECORDS = ROOT / "results/structural_rescue_verbslot_ds_v3_20261109_r2"
+
+
+@pytest.mark.parametrize("case_id", ["gen_039", "gen_074"])
+def test_syntax_gate_excludes_the_relative_starter_but_keeps_the_verb_slot_offer(case_id):
+    saved = json.loads((VERB_RECORDS / f"{case_id}_observation.json").read_text())
+    row = next(c for c in json.loads((VERB_RECORDS / "manifest.json").read_text())["cases"]
+               if c["case_id"] == case_id)
+    task = SimpleNamespace(case=SimpleNamespace(source=row["source"]), _SCENARIOS=[{"required_terms": ()}])
+    worker = SimpleNamespace(final_text=lambda: saved["generated_tail"])
+    recipes = deepcopy(saved["recipes"])
+    verb = [r for r in recipes if r["kind"] == "verb_slot"]
+    plan = {"target_token_id": verb[0]["sources"][0]["token_id"], "target_piece": verb[0]["sources"][0]["piece"],
+            "apply_at_step": verb[0]["apply_at_step"], "pre_roll_token_ids": [], "substituted_piece": " finishes"}
+    with patch.object(v2.structural_contract, "eligible_sources", return_value=[]), \
+         patch.object(v2.structural_contract, "policy_for", return_value="policy"), \
+         patch.object(v2.structural_contract, "surface", return_value={}), \
+         patch.object(v2.structural_contract, "patch_recipes",
+                      return_value=[r for r in recipes if r["kind"] == "patch"]), \
+         patch.object(v2.structural_contract, "readout_recipes",
+                      return_value=[r for r in recipes if r["kind"] == "readout"]), \
+         patch.object(v2.structural_contract, "clause_form_recipes",
+                      return_value=[r for r in recipes if r["kind"] == "clause_form"]), \
+         patch.object(v2, "verb_slot_plan", return_value=plan), \
+         patch.object(v2.structural_contract, "verb_slot_recipe", return_value=deepcopy(verb)):
+        catalog, _, _ = v2.catalog_for(worker, task, 28, cap=0.12, clause_form=True, verb_slot=True,
+                                       clause_form_gate="syntax_v1")
+    packet = v2.compact_packet(worker, catalog, "arbitrary_case_id",
+        {"structure_readout_rows": saved["structure_readout"]}, datasheet=True, cap=0.12,
+        clause_form=True, verb_slot=True, clause_form_gate="syntax_v1")
+    fixed = v2.fixed_ids(catalog)
+    offered = packet["controller_gate"]["offered_recipe_ids"]
+    assert packet["version"].endswith("_verbslot_syntax_v1")
+    assert fixed["fixed_verb_slot"] in offered and fixed["fixed_clause_form"] not in offered
+    for pick, status in ((fixed["fixed_verb_slot"], "selected"), (fixed["fixed_clause_form"], "error")):
+        provider = provider_for(pick)
+        selected, trace = v2.select("controller", packet, provider=provider, fixed=fixed, datasheet=True,
+                                    cap=0.12, clause_form=True, verb_slot=True, clause_form_gate="syntax_v1")
+        assert trace["status"] == status and selected == (pick if status == "selected" else None)
+        assert provider.complete.call_args[0][0].system_prompt.endswith(v2.VERB_SLOT_PROMPT_ADD)
