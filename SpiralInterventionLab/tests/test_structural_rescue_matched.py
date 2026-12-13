@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 import hashlib
 import json
 from pathlib import Path
@@ -68,6 +69,25 @@ def test_audit_rejects_unbound_rows(tmp_path, tamper):
         audit.rescore(tmp_path)
 
 
+@pytest.mark.parametrize("failure", ["selection", "branch", "restoration"])
+def test_audit_rejects_invalid_arms_even_with_a_passing_output(tmp_path, failure):
+    origin = ROOT / "structural_rescue_heldout_v1_retry2"
+    results = json.loads((origin / "results.json").read_bytes())
+    row = next(row for row in results["cases"] if row["comparison_eligible"])
+    arm = row["policies"]["controller"]
+    assert arm["joint_success"] and results["status"] == "complete"
+    if failure == "selection":
+        arm["selection"]["status"] = "error"
+    elif failure == "branch":
+        arm["status"] = "error"
+    else:
+        arm["state_restored"] = False
+    (tmp_path / "manifest.json").write_bytes((origin / "manifest.json").read_bytes())
+    (tmp_path / "results.json").write_text(json.dumps(results))
+    with pytest.raises(ValueError, match=f"{row['case_id']}:controller"):
+        audit.rescore(tmp_path)
+
+
 def test_fresh_cohort_has_no_historical_prompt_collisions():
     new = {r["prompt_sha256"] for r in candidate_rows(matched.cases())}
     assert len(new) == matched.COUNT
@@ -118,7 +138,8 @@ def test_structure_catalog_never_reads_frame_or_future(monkeypatch):
     assert set(policy.write_contract.readout_token_ids) == {2, 3}
 
 
-def test_b1_real_worker_branch_reads_hint_then_restores_prefix(tmp_path, monkeypatch):
+@pytest.mark.parametrize("corrupt_restore", [False, True])
+def test_b1_success_requires_restoring_original_prefix(tmp_path, monkeypatch, corrupt_restore):
     worker = contract_worker()
     worker.stop_checker = lambda text: len(text) > 4
     before = bench.state_identity(worker)
@@ -127,10 +148,32 @@ def test_b1_real_worker_branch_reads_hint_then_restores_prefix(tmp_path, monkeyp
     meter.boundary_length = worker._current_token_tensor().shape[-1]
     meter.reset("diagnostic")
     task = SimpleNamespace(evaluate=lambda text: {"output": text})
-    with meter.install(), matched.hint_context(worker, meter, "Keep clauses parallel."):
-        result, _ = bench.branch(worker, task, None, meter, None)
-        assert result["readout"]["prefix_identity"]["shape"][-1] == meter.boundary_length
-        assert result["state_restored"] and not result["command"]
+    result = {"selection": {"status": "selected"}}
+    original_hint_context = matched.hint_context
+
+    @contextmanager
+    def instrumented_hint(*args):
+        with original_hint_context(*args):
+            yield
+            assert result["status"] == "running"
+        if corrupt_restore:
+            worker.append_prompt_hint("stray tokens")
+
+    monkeypatch.setattr(matched, "hint_context", instrumented_hint)
+    with meter.install():
+        if corrupt_restore:
+            with pytest.raises(RuntimeError, match="b1_failed_to_restore_original_prefix"):
+                bench.record_branch(worker, task, None, meter, result, None, prompt_hint="Keep clauses parallel.")
+            assert result["status"] == "error" and not result["state_restored"]
+            assert result["forwards"] == meter.counts and result["forwards"]
+            assert "joint_success" not in result
+            ok = {"status": "ok", "selection": {"status": "noop"}, "joint_success": True}
+            row = {"policies": {"b0": ok, "controller": ok, "b1": result}}
+            assert matched.paired([row])["b1"]["incomplete"] == 1
+            return
+        bench.record_branch(worker, task, None, meter, result, None, prompt_hint="Keep clauses parallel.")
+    assert result["readout"]["prefix_identity"]["shape"][-1] > meter.boundary_length
+    assert result["status"] == "ok" and result["state_restored"] and not result["command"]
     assert bench.state_identity(worker) == before
 
 
@@ -147,6 +190,9 @@ def test_paired_separates_rescue_preservation_absence_and_error():
     assert summary["fixed_routed"]["b0_pass:comparator_only_pass"] == 1
     assert summary["b1"]["b0_fail:both_pass"] == 1
     assert summary["b1"]["incomplete"] == summary["b1"]["no_boundary"] == 1
+    invalid = row(True, True, True, True)
+    invalid["policies"]["b1"]["state_restored"] = False
+    assert matched.paired([invalid])["b1"]["incomplete"] == 1
 
 
 def test_recorded_partial_attempt_has_one_valid_b1_pair_and_no_rescue_opportunities():

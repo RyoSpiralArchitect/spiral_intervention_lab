@@ -8,7 +8,6 @@ Freeze with --prepare, then execute with --run and the printed manifest hash.
 from __future__ import annotations
 
 import argparse
-from contextlib import nullcontext
 from copy import deepcopy
 from dataclasses import replace
 from datetime import datetime, timezone
@@ -541,11 +540,20 @@ def branch(worker: Any, task: StructuralRescueEnv, recipe: dict | None, meter: M
 
 
 def record_branch(worker, task, recipe, meter, destination: dict, policy,
-                  *, cap: float = RELATIVE_WRITE_CAP, token_ids: tuple[int, ...] = ()) -> Any:
+                  *, cap: float = RELATIVE_WRITE_CAP, token_ids: tuple[int, ...] = (),
+                  prompt_hint: str | None = None) -> Any:
     """Retain attempted work even if simulation or a contract check fails."""
     destination["status"] = "running"
     try:
-        outcome, raw = branch(worker, task, recipe, meter, policy, cap=cap, token_ids=token_ids)
+        if prompt_hint is not None:
+            destination["prompt_hint"] = prompt_hint
+            prefix_before = state_identity(worker)
+        with matched.hint_context(worker, meter, prompt_hint):
+            outcome, raw = branch(worker, task, recipe, meter, policy, cap=cap, token_ids=token_ids)
+        # branch() only verifies the prefix it saw, which may still include B1 advice.
+        if prompt_hint is not None and state_identity(worker) != prefix_before:
+            destination["state_restored"] = False
+            raise RuntimeError("b1_failed_to_restore_original_prefix")
         destination.update(outcome)
         return raw
     except Exception as exc:
@@ -830,7 +838,7 @@ def main(argv=None) -> int:
                 for name in policies:
                     meter.check_limits()
                     selector_packet = preview_packet if name == B0_PREVIEW_POLICY else packet
-                    hint = ""
+                    hint = None
                     if name == "b1":
                         hint, trace = matched.advice(selector_packet, provider)
                         selected_id = None
@@ -847,14 +855,8 @@ def main(argv=None) -> int:
                     if args.structure_only:
                         outcome["observation_sha256"] = hashlib.sha256(
                             json.dumps(selector_packet, sort_keys=True).encode()).hexdigest()
-                    if name == "b1":
-                        outcome["prompt_hint"] = hint
-                        prefix_before = state_identity(worker)
-                    with matched.hint_context(worker, meter, hint) if hint else nullcontext():
-                        record_branch(worker, task, recipe, meter, outcome, policy, cap=args.cap,
-                                      token_ids=token_ids)
-                    if name == "b1" and state_identity(worker) != prefix_before:
-                        raise RuntimeError("b1_failed_to_restore_original_prefix")
+                    record_branch(worker, task, recipe, meter, outcome, policy, cap=args.cap,
+                                  token_ids=token_ids, prompt_hint=hint)
                     outcome["total_worker_forwards"] = {
                         key: sum(count[key] for group in (row["shared_setup_forwards"], outcome["forwards"])
                                  for count in group.values())
