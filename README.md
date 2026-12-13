@@ -41,6 +41,10 @@ The repo has now moved beyond the initial v0 scaffold. It includes the intervent
 
 Key current notes:
 
+- [Versioned rescore and structure-only comparison](docs/structural_rescue_surface_v2.md)
+  Of ten historical controller rescues in the selected 12-case cohort, four
+  survive corrected surface scoring. Two pushed expected verbs; two used
+  structural tokens. The fresh four-arm comparison is a separate protocol.
 - [`docs/structural_rescue_aligned_holdout.md`](docs/structural_rescue_aligned_holdout.md)
   Matched-position readout and paired selector evidence. The unfiltered
   10-case pilot scored B0 10/10, fixed routing 9/10, and Luna 10/10.

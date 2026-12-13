@@ -1,0 +1,102 @@
+{
+  "status": "error",
+  "created_at_utc": "2026-12-01T13:05:40.810911+00:00",
+  "manifest_sha256": "7e88641b1d0e97010787fc3a3038dc416c84a44519f3b481e60faf2cca864cf7",
+  "checkpoint_sha256_verified": null,
+  "device": "mps",
+  "dtype": "float16",
+  "surface_catalog": [],
+  "policies_requested": [
+    "b0",
+    "fixed_routed",
+    "controller",
+    "b1"
+  ],
+  "case_ids_requested": [
+    "structure_000",
+    "structure_001",
+    "structure_002",
+    "structure_003",
+    "structure_004",
+    "structure_005",
+    "structure_006",
+    "structure_007",
+    "structure_008",
+    "structure_009",
+    "structure_010",
+    "structure_011"
+  ],
+  "cases": [],
+  "scope": "restored_contract_branch_pilot_not_production_or_population_efficacy",
+  "production_apply_allowed": false,
+  "elapsed_seconds": 0.001,
+  "aggregate": {
+    "structure_only": {
+      "b0": {
+        "completed_pairs": 0,
+        "eligible_pairs": 0,
+        "unavailable_boundary_cases": 0,
+        "joint_successes": 0,
+        "wins_vs_b0": 0,
+        "losses_vs_b0": 0,
+        "output_changes": 0,
+        "applied_diagnostic_edits": 0,
+        "unknown_roles": 0,
+        "selection_errors": 0
+      },
+      "fixed_routed": {
+        "completed_pairs": 0,
+        "eligible_pairs": 0,
+        "unavailable_boundary_cases": 0,
+        "joint_successes": 0,
+        "wins_vs_b0": 0,
+        "losses_vs_b0": 0,
+        "output_changes": 0,
+        "applied_diagnostic_edits": 0,
+        "unknown_roles": 0,
+        "selection_errors": 0
+      },
+      "controller": {
+        "completed_pairs": 0,
+        "eligible_pairs": 0,
+        "unavailable_boundary_cases": 0,
+        "joint_successes": 0,
+        "wins_vs_b0": 0,
+        "losses_vs_b0": 0,
+        "output_changes": 0,
+        "applied_diagnostic_edits": 0,
+        "unknown_roles": 0,
+        "selection_errors": 0
+      },
+      "b1": {
+        "completed_pairs": 0,
+        "eligible_pairs": 0,
+        "unavailable_boundary_cases": 0,
+        "joint_successes": 0,
+        "wins_vs_b0": 0,
+        "losses_vs_b0": 0,
+        "output_changes": 0,
+        "applied_diagnostic_edits": 0,
+        "unknown_roles": 0,
+        "selection_errors": 0
+      }
+    }
+  },
+  "paired_structure_only": {
+    "fixed_routed": {
+      "expected": 12,
+      "unstarted": 12
+    },
+    "b1": {
+      "expected": 12,
+      "unstarted": 12
+    }
+  },
+  "provider_calls_recorded": 0,
+  "preflight": {
+    "free_bytes": 8334372864,
+    "required_bytes": 10737418240
+  },
+  "error_type": "ForwardLimit",
+  "error": "disk_below_predeclared_10_gib_floor"
+}

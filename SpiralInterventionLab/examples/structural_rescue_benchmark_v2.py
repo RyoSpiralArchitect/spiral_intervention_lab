@@ -15,6 +15,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 import time
 from typing import Any
 
@@ -25,6 +26,8 @@ from ..runtime.policy import validate_command_against_packet
 from ..runtime.response_probe import state_identity, tensor_identity
 from ..tasks.structural_rescue import (
     CASES, StructuralRescueEnv, _COMMON_ENGLISH_VERBS, benchmark_manifest)
+from ..tasks.structural_rescue_eval import SurfaceV2Env
+from . import structural_rescue_matched as matched
 from ..tasks.structural_rescue_generator import (
     FAMILIES_V3, GENERATOR_VERSION_V3, VERBS_V3, candidate_rows, generate,
 )
@@ -314,9 +317,12 @@ def verb_slot_plan(worker: Any, task: StructuralRescueEnv,
 def catalog_for(worker: Any, task: StructuralRescueEnv, n_layers: int,
                 cap: float = RELATIVE_WRITE_CAP, clause_form: bool = False,
                 verb_slot: bool = False, clause_form_gate: str = "legacy", *,
-                preview: dict | None = None) -> tuple[list[dict], Any, list[dict]]:
+                preview: dict | None = None, structure_only: bool = False) -> tuple[list[dict], Any, list[dict]]:
     check_gate_mode(clause_form, clause_form_gate)
-    sources = structural_contract.eligible_sources(worker, required_terms(task))
+    if structure_only and (verb_slot or preview is not None):
+        raise ValueError("structure_only_excludes_verb_slot_and_future_preview")
+    protected = ("before",) if structure_only else required_terms(task)
+    sources = structural_contract.eligible_sources(worker, protected)
     last = structural_contract.surface(worker, n_layers - 1)
     starters = (structural_contract.clause_form_recipes(worker, last, cap=cap)
                 if clause_form else [])
@@ -332,7 +338,7 @@ def catalog_for(worker: Any, task: StructuralRescueEnv, n_layers: int,
             for r in verb_recipes:
                 r["verb_slot"].update(target_piece=plan["target_piece"])
     policy = structural_contract.policy_for(
-        worker, required_terms(task), cap=cap,
+        worker, protected, cap=cap,
         extra_readout_token_ids=([r["sources"][0]["token_id"] for r in starters]
                                  + [r["sources"][0]["token_id"] for r in verb_recipes]))
     middle = structural_contract.surface(worker, n_layers // 2)
@@ -534,11 +540,20 @@ def branch(worker: Any, task: StructuralRescueEnv, recipe: dict | None, meter: M
 
 
 def record_branch(worker, task, recipe, meter, destination: dict, policy,
-                  *, cap: float = RELATIVE_WRITE_CAP, token_ids: tuple[int, ...] = ()) -> Any:
+                  *, cap: float = RELATIVE_WRITE_CAP, token_ids: tuple[int, ...] = (),
+                  prompt_hint: str | None = None) -> Any:
     """Retain attempted work even if simulation or a contract check fails."""
     destination["status"] = "running"
     try:
-        outcome, raw = branch(worker, task, recipe, meter, policy, cap=cap, token_ids=token_ids)
+        if prompt_hint is not None:
+            destination["prompt_hint"] = prompt_hint
+            prefix_before = state_identity(worker)
+        with matched.hint_context(worker, meter, prompt_hint):
+            outcome, raw = branch(worker, task, recipe, meter, policy, cap=cap, token_ids=token_ids)
+        # branch() only verifies the prefix it saw, which may still include B1 advice.
+        if prompt_hint is not None and state_identity(worker) != prefix_before:
+            destination["state_restored"] = False
+            raise RuntimeError("b1_failed_to_restore_original_prefix")
         destination.update(outcome)
         return raw
     except Exception as exc:
@@ -567,6 +582,8 @@ def main(argv=None) -> int:
     case_source.add_argument("--screen-dir", type=Path, help="run the cases a frozen B0 screen selected")
     case_source.add_argument("--heldout", action="store_true",
                              help="fixed 10-case unfiltered paired protocol with cap 0.12")
+    case_source.add_argument("--structure-only", action="store_true",
+                             help="fresh four-arm cohort; no expected verb, B0 preview or screening")
     parser.add_argument("--compare-b0-preview", action="store_true",
                         help="paired plain/preview selectors on every selected case of a frozen B0 screen")
     parser.add_argument("--datasheet", action="store_true",
@@ -589,7 +606,9 @@ def main(argv=None) -> int:
     disk_floor = DISK_FLOOR_GIB
     if args.compare_b0_preview and args.screen_dir is None:
         parser.error("--compare-b0-preview requires --screen-dir")
-    if args.heldout or args.compare_b0_preview:
+    if args.structure_only and args.verb_slot:
+        parser.error("structure-only excludes the verb-slot positive control")
+    if args.structure_only or args.heldout or args.compare_b0_preview:
         if (args.policies is not None or args.case_ids is not None
                 or args.cap not in (None, HOLDOUT_CAP)
                 or args.clause_form_gate != "legacy"
@@ -601,10 +620,12 @@ def main(argv=None) -> int:
         checkpoint = receipt.get("checkpoint_sha256") or receipt.get("checkpoint_sha256_verified")
         if not isinstance(checkpoint, dict) or not checkpoint:
             parser.error("checkpoint manifest must contain the expected checkpoint file hashes")
-        args.cap, args.verb_slot, args.datasheet = HOLDOUT_CAP, True, True
+        args.cap, args.verb_slot, args.datasheet = HOLDOUT_CAP, not args.structure_only, True
         disk_floor = HOLDOUT_DISK_FLOOR_GIB
         if args.heldout:
             cases = heldout_cases()
+        elif args.structure_only:
+            cases, args.clause_form = matched.cases(), True
     elif args.cap is None:
         args.cap = RELATIVE_WRITE_CAP
     if args.screen_dir is not None:
@@ -625,7 +646,17 @@ def main(argv=None) -> int:
     if not 0 < args.cap <= 0.25:
         raise ValueError("cap must be in (0, 0.25]")
     clause_form = args.clause_form or args.verb_slot
-    if args.compare_b0_preview:
+    if args.structure_only:
+        contract = manifest(datasheet=True, cap=args.cap, clause_form=True)["contract"]
+        contract["protected_rule"] = "always_block_before_no_task_annotations"
+        spec = matched.manifest(checkpoint, HOLDOUT_RUN, system_prompt(True, args.cap, True),
+                                contract, Meter.FORWARD_CAPS)
+        pkg = Path(__file__).resolve().parents[1]
+        spec["implementation_sha256"] = {
+            path.relative_to(pkg).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in sorted(pkg.rglob("*.py")) if "tests" not in path.relative_to(pkg).parts}
+        frozen = (json.dumps(spec, indent=2, sort_keys=True) + "\n").encode()
+    elif args.compare_b0_preview:
         frozen = (json.dumps(b0_preview_manifest(case_set, checkpoint), indent=2, sort_keys=True) + "\n").encode()
     elif args.heldout:
         frozen = (json.dumps(heldout_manifest(cases, checkpoint), indent=2, sort_keys=True) + "\n").encode()
@@ -643,7 +674,7 @@ def main(argv=None) -> int:
         raise ValueError("predeclared_manifest_hash_required_and_must_match")
     if args.worker_model_path is None or args.checkpoint_manifest is None:
         parser.error("--run requires local model and checkpoint manifest")
-    default_policies = (B0_PREVIEW_POLICIES if args.compare_b0_preview
+    default_policies = (matched.ARMS if args.structure_only else B0_PREVIEW_POLICIES if args.compare_b0_preview
                         else HOLDOUT_POLICIES if args.heldout else VERB_SLOT_POLICIES if args.verb_slot
                         else CLAUSE_FORM_POLICIES if clause_form else POLICIES)
     policies = (args.policies or ",".join(default_policies)).split(",")
@@ -687,6 +718,11 @@ def main(argv=None) -> int:
     def persist():
         report["elapsed_seconds"] = round(time.monotonic() - started, 3)
         report["aggregate"] = aggregate(report["cases"], policies=policies, splits=splits)
+        if args.structure_only:
+            report["paired_structure_only"] = matched.paired(report["cases"])
+            report["provider_calls_recorded"] = sum(
+                arm.get("selection", {}).get("provider_calls", 0)
+                for row in report["cases"] for arm in row["policies"].values())
         if args.heldout:
             report["paired_heldout"] = paired_heldout(report["cases"])
         if args.compare_b0_preview:
@@ -700,6 +736,9 @@ def main(argv=None) -> int:
     try:
         if checkpoint is None:
             checkpoint = json.loads(args.checkpoint_manifest.read_text())["checkpoint_sha256"]
+        if args.structure_only:
+            report["preflight"] = {"free_bytes": shutil.disk_usage(output).free,
+                                   "required_bytes": disk_floor * 2**30}
         Meter(None, deadline=started + args.wall_seconds, disk_path=output,
               disk_floor_gib=disk_floor).check_limits()
         report["checkpoint_sha256_verified"] = verify_checkpoint(args.worker_model_path, checkpoint)
@@ -731,7 +770,7 @@ def main(argv=None) -> int:
         for case in cases:
             if case.case_id not in case_ids:
                 continue
-            task = StructuralRescueEnv(case)
+            task = SurfaceV2Env(case) if args.structure_only else StructuralRescueEnv(case)
             prompt = task.reset(0)
             worker = build_hooked_transformer_worker_runtime(model, task, seed=0, surface_catalog=catalog,
                 clause_structure_diagnostics=True, clause_structure_operator_diagnostics=True,
@@ -743,12 +782,13 @@ def main(argv=None) -> int:
             row["setup_forwards"] = meter.counts
             report["cases"].append(row)
             with meter.install():
-                recipient = case.frames[0][3]
+                boundary_pattern = (matched.BOUNDARY if args.structure_only else
+                                    re.compile(r"\bto\s+" + re.escape(case.frames[0][3]) + r"$"))
                 while not worker.done() and len(worker._output_token_ids()) < 32:
                     worker.step()
-                    if re.search(r"\bto\s+" + re.escape(recipient) + r"$", worker.final_text()):
+                    if boundary_pattern.search(worker.final_text()):
                         break
-                boundary = bool(re.search(r"\bto\s+" + re.escape(recipient) + r"$", worker.final_text())) and not worker.done()
+                boundary = bool(boundary_pattern.search(worker.final_text())) and not worker.done()
                 row.update(prefix=worker.final_text(), boundary_found=boundary,
                            setup_forwards=meter.counts, tokens_identity=tensor_identity(worker._current_token_tensor()))
                 if not boundary:
@@ -774,7 +814,7 @@ def main(argv=None) -> int:
                 preview = {} if args.compare_b0_preview else None
                 recipes, policy, sources = catalog_for(worker, task, n_layers, cap=args.cap,
                                                        clause_form=clause_form, verb_slot=args.verb_slot,
-                                                       preview=preview,
+                                                       preview=preview, structure_only=args.structure_only,
                                                        clause_form_gate=args.clause_form_gate)
                 fixed = fixed_ids(recipes)
                 packet = compact_packet(worker, recipes, case.case_id, observation,
@@ -798,17 +838,25 @@ def main(argv=None) -> int:
                 for name in policies:
                     meter.check_limits()
                     selector_packet = preview_packet if name == B0_PREVIEW_POLICY else packet
-                    selected_id, trace = select(name, selector_packet, provider=provider, fixed=fixed,
-                                                datasheet=args.datasheet, cap=args.cap,
-                                                clause_form=clause_form, verb_slot=args.verb_slot,
-                                                b0_preview_study=args.compare_b0_preview,
-                                                clause_form_gate=args.clause_form_gate)
+                    hint = None
+                    if name == "b1":
+                        hint, trace = matched.advice(selector_packet, provider)
+                        selected_id = None
+                    else:
+                        selected_id, trace = select(name, selector_packet, provider=provider, fixed=fixed,
+                                                    datasheet=args.datasheet, cap=args.cap,
+                                                    clause_form=clause_form, verb_slot=args.verb_slot,
+                                                    b0_preview_study=args.compare_b0_preview,
+                                                    clause_form_gate=args.clause_form_gate)
                     recipe = next((r for r in recipes if r["recipe_id"] == selected_id), None)
                     meter.reset("diagnostic")
                     outcome = {"selection": trace, "selected_recipe_id": selected_id}
                     row["policies"][name] = outcome
+                    if args.structure_only:
+                        outcome["observation_sha256"] = hashlib.sha256(
+                            json.dumps(selector_packet, sort_keys=True).encode()).hexdigest()
                     record_branch(worker, task, recipe, meter, outcome, policy, cap=args.cap,
-                                  token_ids=token_ids)
+                                  token_ids=token_ids, prompt_hint=hint)
                     outcome["total_worker_forwards"] = {
                         key: sum(count[key] for group in (row["shared_setup_forwards"], outcome["forwards"])
                                  for count in group.values())
