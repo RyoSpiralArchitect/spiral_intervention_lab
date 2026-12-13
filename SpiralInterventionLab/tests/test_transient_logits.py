@@ -101,6 +101,27 @@ def test_scoring_pre_roll_and_active_hooks_keep_full_cache(worker):
         assert state.hooks["observe"].ttl_steps == 1
 
 
+def test_recovery_and_transient_b1_paths_match_without_combining_cache_modes(worker, tmp_path, monkeypatch):
+    monkeypatch.setattr("shutil.disk_usage", lambda _: SimpleNamespace(free=20 * 2**30))
+    before = bench.state_identity(worker)
+    task = SimpleNamespace(evaluate=lambda text: {"output": text})
+    results = []
+    for recovery in (False, True):
+        meter = bench.Meter(worker, deadline=time.monotonic()+10, disk_path=tmp_path)
+        meter.boundary_length = 4
+        meter.skip_tail_cache = recovery
+        arm = {}
+        with meter.install(), patch.object(worker.runtime_state.model, "run_with_cache",
+                                          wraps=worker.runtime_state.model.run_with_cache) as forward:
+            bench.record_branch(worker, task, None, meter, arm, None, prompt_hint="Keep clauses parallel.")
+        filters = [call.kwargs.get("names_filter") for call in forward.call_args_list]
+        assert filters == ([None] * 3 + [[]] * 3 if recovery else [[]] * 6)
+        assert bench.state_identity(worker) == before and arm["state_restored"]
+        results.append(arm)
+    for field in ("baseline_logits_sha256", "continuation_token_ids", "output", "forwards"):
+        assert results[0][field] == results[1][field]
+
+
 def test_metered_b1_branch_returns_no_hint_and_charges_every_forward(worker, tmp_path, monkeypatch):
     before = bench.state_identity(worker)
     meter = bench.Meter(worker, deadline=time.monotonic()+10, disk_path=tmp_path)

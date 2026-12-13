@@ -2,7 +2,8 @@
 
 Same cases, boundary rule and restored diagnostic branches as v1. Absolute caps
 are replaced, for declared edits only, by the opt-in contract: one edit, one
-token, at most r of the edited residual norm, structural source tokens only.
+token, at most r of the edited residual norm. The matched structure-only
+catalog never includes the privileged verb-slot positive control.
 Freeze with --prepare, then execute with --run and the printed manifest hash.
 """
 from __future__ import annotations
@@ -22,7 +23,7 @@ from typing import Any
 from ..controllers.factory import create_controller_provider
 from ..runtime import clause_form_gate as syntax_gate, clause_specificity, clause_structure, structural_contract
 from ..runtime.compiler import StepContext, compile_expr
-from ..runtime.policy import validate_command_against_packet
+from ..runtime.policy import HarnessPolicy, WriteContract, validate_command_against_packet
 from ..runtime.response_probe import state_identity, tensor_identity
 from ..tasks.structural_rescue import (
     CASES, StructuralRescueEnv, _COMMON_ENGLISH_VERBS, benchmark_manifest)
@@ -145,11 +146,13 @@ def system_prompt(datasheet: bool = False, cap: float = RELATIVE_WRITE_CAP,
 VERB_SLOT_RULE = ("simulate_b0_continuation__first_common_verb_after_frame2_agent__"
                   "pre_roll_b0_prefix__push_<action>s_single_token_ttl1")
 VERB_SLOT_ACTION_FORMS = ("action_forms_lemma_plus_s_inflection_only")
+SPAN_LOCATOR = "whole_agent_adjacent_single_verb_v2"
 
 
 def manifest(case_set: dict[str, Any] | None = None, datasheet: bool = False,
              cap: float = RELATIVE_WRITE_CAP, clause_form: bool = False,
-             verb_slot: bool = False, clause_form_gate: str = "legacy") -> dict[str, Any]:
+             verb_slot: bool = False, clause_form_gate: str = "legacy", *,
+             legacy_verb_slot: bool = False) -> dict[str, Any]:
     """The frozen v1 cases by default; screen-selected cases carry their binding."""
     clause_form = clause_form or verb_slot
     v1 = benchmark_manifest()
@@ -168,6 +171,9 @@ def manifest(case_set: dict[str, Any] | None = None, datasheet: bool = False,
           "verb_slot_action_forms": list(VERB_SLOT_ACTION_FORMS),
           "verb_slot_allowlist": "inflected_required_action_token_ids_added_to_readout_token_ids"}
           if verb_slot else {})
+    if verb_slot and not legacy_verb_slot:
+        vs.update(verb_slot_locator=SPAN_LOCATOR,
+                  verb_slot_action_forms=[VERB_SLOT_ACTION_FORMS])
     gate = ({"controller_clause_form_gate": {
         "rule": syntax_gate.RULE, "inputs": ["source_text", "current_generated_tail"],
         "unknown": "exclude", "scope": "controller_only_including_equivalent_readout_aliases",
@@ -215,8 +221,10 @@ def manifest(case_set: dict[str, Any] | None = None, datasheet: bool = False,
 
 def manifest_bytes(case_set: dict[str, Any] | None = None, datasheet: bool = False,
                    cap: float = RELATIVE_WRITE_CAP, clause_form: bool = False,
-                   verb_slot: bool = False, clause_form_gate: str = "legacy") -> bytes:
-    return (json.dumps(manifest(case_set, datasheet, cap, clause_form, verb_slot, clause_form_gate),
+                   verb_slot: bool = False, clause_form_gate: str = "legacy", *,
+                   legacy_verb_slot: bool = False) -> bytes:
+    return (json.dumps(manifest(case_set, datasheet, cap, clause_form, verb_slot, clause_form_gate,
+                                legacy_verb_slot=legacy_verb_slot),
                        indent=2, sort_keys=True) + "\n").encode()
 
 
@@ -225,12 +233,12 @@ def heldout_cases():
                  for i, case in enumerate(generate(HOLDOUT_SEED, HOLDOUT_COUNT, VERBS_V3, FAMILIES_V3)))
 
 
-def heldout_manifest(cases, checkpoint: dict[str, str]) -> dict:
+def heldout_manifest(cases, checkpoint: dict[str, str], *, legacy_verb_slot: bool = False) -> dict:
     binding = {"generator": GENERATOR_VERSION_V3, "seed": HOLDOUT_SEED, "count": HOLDOUT_COUNT,
                "families": list(FAMILIES_V3), "verbs": list(VERBS_V3),
                "selection_rule": "all_generated_in_order_no_b0_screen"}
     frozen = manifest({"cases": cases, "binding": binding}, datasheet=True,
-                      cap=HOLDOUT_CAP, verb_slot=True)
+                      cap=HOLDOUT_CAP, verb_slot=True, legacy_verb_slot=legacy_verb_slot)
     return {**frozen, "version": frozen["version"] + "_heldout_v1",
             "confirmation_status": "unseen_cases_frozen_before_any_model_call",
             "policies": list(HOLDOUT_POLICIES), "fixed_routed_rule": FIXED_ROUTED_RULE,
@@ -242,8 +250,10 @@ def heldout_manifest(cases, checkpoint: dict[str, str]) -> dict:
             "analysis_plan": "paired_controller_vs_fixed_routed_joint_success_and_losses_vs_b0"}
 
 
-def b0_preview_manifest(case_set: dict[str, Any], checkpoint: dict[str, str]) -> dict:
-    frozen = manifest(case_set, datasheet=True, cap=HOLDOUT_CAP, verb_slot=True)
+def b0_preview_manifest(case_set: dict[str, Any], checkpoint: dict[str, str], *,
+                        legacy_verb_slot: bool = False) -> dict:
+    frozen = manifest(case_set, datasheet=True, cap=HOLDOUT_CAP, verb_slot=True,
+                      legacy_verb_slot=legacy_verb_slot)
     prompt = system_prompt(True, HOLDOUT_CAP, True, True, b0_preview_study=True)
     return {**frozen, "version": frozen["version"] + "_b0_preview_study_v1",
             "policies": list(B0_PREVIEW_POLICIES), "fixed_routed_rule": FIXED_ROUTED_RULE,
@@ -278,9 +288,37 @@ def required_terms(task: StructuralRescueEnv) -> tuple[str, ...]:
     return tuple(task._SCENARIOS[0]["required_terms"])
 
 
+def locate_verb_slot(codec, cont_ids, agent: str, *, legacy: bool = False) -> int | None:
+    """Locate in decoded text, then map back to the original pre-roll, never a retokenization."""
+    if legacy:
+        idx = next((i for i, t in enumerate(cont_ids) if agent in codec.decode([t])), None)
+        if idx is None:
+            return None
+        return next((i for i in range(idx + 1, len(cont_ids))
+                     if codec.decode([cont_ids[i]]).strip().casefold() in _COMMON_ENGLISH_VERBS), None)
+
+    text = codec.decode(cont_ids)
+    names = list(re.finditer(r"(?<![\w'\u2019-])" + re.escape(agent) + r"(?![\w'\u2019-])", text))
+    if len(names) != 1:
+        return None
+    # A generic verb elsewhere in the sentence is not a substitution by this agent.
+    end = names[0].end()
+    verb = re.match(r"\s+([A-Za-z]+)(?![\w'\u2019-])", text[end:])
+    if not verb or verb[1].casefold() not in _COMMON_ENGLISH_VERBS:
+        return None
+    for i, tid in enumerate(cont_ids):
+        if codec.decode([tid]).strip() != verb[1]:
+            continue
+        left, right = codec.decode(cont_ids[:i]), codec.decode(cont_ids[:i + 1])
+        if (end <= len(left) <= end + verb.start(1) and text.startswith(left)
+                and right == text[:end + verb.end(1)]):
+            return i
+    return None
+
+
 def verb_slot_plan(worker: Any, task: StructuralRescueEnv,
                    max_new_tokens: int = B0_LOOKAHEAD_MAX_TOKENS, *,
-                   preview: dict | None = None) -> dict[str, Any] | None:
+                   preview: dict | None = None, legacy_verb_slot: bool = False) -> dict[str, Any] | None:
     """Simulate the free (b0) continuation and locate the substituted verb.
 
     Returns the slot index inside the continuation, the b0 prefix token ids up
@@ -294,30 +332,39 @@ def verb_slot_plan(worker: Any, task: StructuralRescueEnv,
     cont_ids = sim["continuation_token_ids"]
     if preview is not None:
         preview.update(b0_preview(worker.codec, cont_ids, max_tokens=max_new_tokens))
-    agent = str(task.case.frames[1][0])
-    agent_idx = next((i for i, t in enumerate(cont_ids)
-                      if agent in worker.codec.decode([t])), None)
-    if agent_idx is None:
-        return None
-    slot = next((i for i in range(agent_idx + 1, len(cont_ids))
-                 if worker.codec.decode([cont_ids[i]]).strip().casefold()
-                 in _COMMON_ENGLISH_VERBS), None)
+    return plan_from_ids(worker.codec, cont_ids, task.case.frames[1], legacy=legacy_verb_slot)
+
+
+def plan_from_ids(codec, cont_ids, frame, *, legacy=False):
+    slot = locate_verb_slot(codec, cont_ids, str(frame[0]), legacy=legacy)
     if slot is None:
         return None
-    lemma = str(task.case.frames[1][1])
-    piece = " " + lemma + "s"
-    target_ids = worker.codec.encode(piece).detach().reshape(-1).tolist()
+    piece = " " + str(frame[1]) + "s"
+    target_ids = codec.encode(piece).detach().reshape(-1).tolist()
     if len(target_ids) != 1:
         return None
     return {"apply_at_step": slot, "pre_roll_token_ids": cont_ids[:slot],
-            "substituted_piece": worker.codec.decode([cont_ids[slot]]),
+            "substituted_piece": codec.decode([cont_ids[slot]]),
             "target_piece": piece, "target_token_id": int(target_ids[0])}
+
+
+def verb_recipes_for(worker, last, cap, plan):
+    if plan is None:
+        return []
+    recipes = structural_contract.verb_slot_recipe(
+        worker, last, cap=cap, token_id=plan["target_token_id"], piece=plan["target_piece"],
+        apply_at_step=plan["apply_at_step"], pre_roll_token_ids=plan["pre_roll_token_ids"],
+        substituted_piece=plan["substituted_piece"])
+    for recipe in recipes:
+        recipe["verb_slot"].update(target_piece=plan["target_piece"])
+    return recipes
 
 
 def catalog_for(worker: Any, task: StructuralRescueEnv, n_layers: int,
                 cap: float = RELATIVE_WRITE_CAP, clause_form: bool = False,
                 verb_slot: bool = False, clause_form_gate: str = "legacy", *,
-                preview: dict | None = None, structure_only: bool = False) -> tuple[list[dict], Any, list[dict]]:
+                preview: dict | None = None, legacy_verb_slot: bool = False,
+                structure_only: bool = False) -> tuple[list[dict], Any, list[dict]]:
     check_gate_mode(clause_form, clause_form_gate)
     if structure_only and (verb_slot or preview is not None):
         raise ValueError("structure_only_excludes_verb_slot_and_future_preview")
@@ -328,15 +375,8 @@ def catalog_for(worker: Any, task: StructuralRescueEnv, n_layers: int,
                 if clause_form else [])
     verb_recipes = []
     if verb_slot:
-        plan = verb_slot_plan(worker, task, preview=preview)
-        if plan is not None:
-            verb_recipes = structural_contract.verb_slot_recipe(
-                worker, last, cap=cap, token_id=plan["target_token_id"],
-                piece=plan["target_piece"], apply_at_step=plan["apply_at_step"],
-                pre_roll_token_ids=plan["pre_roll_token_ids"],
-                substituted_piece=plan["substituted_piece"])
-            for r in verb_recipes:
-                r["verb_slot"].update(target_piece=plan["target_piece"])
+        plan = verb_slot_plan(worker, task, preview=preview, legacy_verb_slot=legacy_verb_slot)
+        verb_recipes = verb_recipes_for(worker, last, cap, plan)
     policy = structural_contract.policy_for(
         worker, protected, cap=cap,
         extra_readout_token_ids=([r["sources"][0]["token_id"] for r in starters]
@@ -495,10 +535,12 @@ def branch(worker: Any, task: StructuralRescueEnv, recipe: dict | None, meter: M
         nonlocal prefix_identity
         meter.phase, meter.capture_edited, meter.raw_first = "branch", cmd is not None, None
         meter.raw_prefix_identity = None
+        # Recovery keeps the original boundary cache and filters the tail only.
+        # Transient forwards bypass that cache and reject extra filter arguments.
         sim = worker._simulate_decode(max_new_tokens=limit, top_k=6, command=cmd,
             policy_override=policy if cmd else None, apply_at_step=apply_at_step if cmd else 0,
             pre_roll_token_ids=pre_roll, score_candidate_text=False, score_observer_check=False,
-            transient_logits=cmd is None and not pre_roll)
+            transient_logits=cmd is None and not pre_roll and not meter.skip_tail_cache)
         if sim is None or meter.raw_first is None or meter.raw_prefix_identity is None:
             label = "edited" if cmd else "unedited"
             raise RuntimeError(f"{label}_boundary_capture_failed: {worker._last_simulate_decode_error}")
@@ -535,6 +577,7 @@ def branch(worker: Any, task: StructuralRescueEnv, recipe: dict | None, meter: M
             "baseline_logits_sha256": [tensor_identity(v)["sha256"] for v in baseline_raw],
             "command": command, "recipe_kind": recipe and recipe["kind"],
             "recipe_component": recipe and recipe["component"], "runtime_telemetry": telemetry,
+            "continuation_token_ids": simulated["continuation_token_ids"],
             "first_token_id": simulated["continuation_token_ids"][0],
             "token_id_at_comparison": simulated["continuation_token_ids"][apply_at_step],
             "forwards": deepcopy(meter.counts), "production_apply_allowed": False}, edited_raw
@@ -563,6 +606,42 @@ def record_branch(worker, task, recipe, meter, destination: dict, policy,
         raise
 
 
+def record_verb_control(worker, task, n_layers, meter, row):
+    """Use an independent B0 trajectory. Nothing here is sent to a selector."""
+    arms = row["policies"]
+    row.update(comparison_eligible=True, shared_setup_forwards=deepcopy(meter.counts))
+    meter.reset("diagnostic")
+    arms["b0"] = {"selection": {"status": "noop", "provider_calls": 0}}
+    record_branch(worker, task, None, meter, arms["b0"], None, cap=HOLDOUT_CAP)
+    ids = arms["b0"]["continuation_token_ids"][:B0_LOOKAHEAD_MAX_TOKENS]
+    frame = task.case.frames[1]
+    plan = plan_from_ids(worker.codec, ids, frame)
+    row["verb_slot_audit"] = {"observed_tokens": len(ids), "plan": plan,
+                              "legacy_plan": plan_from_ids(worker.codec, ids, frame, legacy=True)}
+    if plan is None:
+        arms["fixed_verb_slot"] = {**arms["b0"], "forwards": {}, "reused_baseline": True,
+                                   "selection": {"status": "fixed_recipe_unavailable", "provider_calls": 0}}
+        return
+    last = structural_contract.surface(worker, n_layers - 1)
+    recipe, = verb_recipes_for(worker, last, HOLDOUT_CAP, plan)
+    policy = HarnessPolicy(write_contract=WriteContract(
+        relative_write_cap=HOLDOUT_CAP, readout_token_ids=(plan["target_token_id"],)))
+    row["contract_allowlist"] = {"readout_token_ids": [plan["target_token_id"]], "source_positions": []}
+    meter.reset("diagnostic")
+    outcome = {"selection": {"status": "selected", "provider_calls": 0},
+               "selected_recipe_id": recipe["recipe_id"]}
+    arms["fixed_verb_slot"] = outcome
+    record_branch(worker, task, recipe, meter, outcome, policy, cap=HOLDOUT_CAP)
+    offset = plan["apply_at_step"]
+    if (outcome["continuation_token_ids"][:offset] != ids[:offset]
+            or outcome["readout"]["fixed_baseline_winner"] != ids[offset]
+            or outcome["scheduled_apply_at_step"] != offset):
+        outcome["status"] = "error"
+        raise RuntimeError("verb_control_baseline_mismatch")
+    outcome["target_reached"] = outcome["token_id_at_comparison"] == plan["target_token_id"]
+    outcome["natural_branch_changed"] = outcome["output"] != arms["b0"]["output"]
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -570,6 +649,8 @@ def main(argv=None) -> int:
     mode.add_argument("--prepare", action="store_true")
     mode.add_argument("--run", action="store_true")
     parser.add_argument("--manifest-sha256")
+    parser.add_argument("--recover-first-b1", type=Path,
+                        help="prior structure-only OOM directory (repair only), or verified repair (continue)")
     parser.add_argument("--worker-model-path", type=Path)
     parser.add_argument("--checkpoint-manifest", type=Path)
     parser.add_argument("--worker-model", default="meta-llama/Llama-3.2-3B-Instruct")
@@ -585,6 +666,8 @@ def main(argv=None) -> int:
                              help="fixed 10-case unfiltered paired protocol with cap 0.12")
     case_source.add_argument("--structure-only", action="store_true",
                              help="fresh four-arm cohort; no expected verb, B0 preview or screening")
+    case_source.add_argument("--matched-verb-control", action="store_true",
+                             help="separate privileged B0 versus fixed verb-slot control; no provider")
     parser.add_argument("--compare-b0-preview", action="store_true",
                         help="paired plain/preview selectors on every selected case of a frozen B0 screen")
     parser.add_argument("--datasheet", action="store_true",
@@ -593,6 +676,8 @@ def main(argv=None) -> int:
                         help="relative write cap; non-default values get a separate manifest version")
     parser.add_argument("--verb-slot", action="store_true",
                         help="also offer b0-located substituted-verb pushes; implies --clause-form")
+    parser.add_argument("--legacy-verb-slot", action="store_true",
+                        help="reproduce historical single-piece agent search and manifests")
     parser.add_argument("--clause-form", action="store_true",
                         help="offer a finite-clause starter recipe even when absent from the source")
     parser.add_argument("--clause-form-gate", choices=("legacy", syntax_gate.RULE), default="legacy",
@@ -607,9 +692,13 @@ def main(argv=None) -> int:
     disk_floor = DISK_FLOOR_GIB
     if args.compare_b0_preview and args.screen_dir is None:
         parser.error("--compare-b0-preview requires --screen-dir")
-    if args.structure_only and args.verb_slot:
-        parser.error("structure-only excludes the verb-slot positive control")
-    if args.structure_only or args.heldout or args.compare_b0_preview:
+    paired_cohort = args.structure_only or args.matched_verb_control
+    recovery, prior = None, None
+    if args.recover_first_b1 and not args.structure_only:
+        parser.error("--recover-first-b1 requires --structure-only")
+    if paired_cohort and (args.verb_slot or args.legacy_verb_slot or args.clause_form or args.datasheet):
+        parser.error("matched cohort fixes its own catalog and locator")
+    if paired_cohort or args.heldout or args.compare_b0_preview:
         if (args.policies is not None or args.case_ids is not None
                 or args.cap not in (None, HOLDOUT_CAP)
                 or args.clause_form_gate != "legacy"
@@ -625,8 +714,8 @@ def main(argv=None) -> int:
         disk_floor = HOLDOUT_DISK_FLOOR_GIB
         if args.heldout:
             cases = heldout_cases()
-        elif args.structure_only:
-            cases, args.clause_form = matched.cases(), True
+        elif paired_cohort:
+            cases, args.clause_form, args.datasheet = matched.cases(), args.structure_only, args.structure_only
     elif args.cap is None:
         args.cap = RELATIVE_WRITE_CAP
     if args.screen_dir is not None:
@@ -646,25 +735,40 @@ def main(argv=None) -> int:
                 parser.error("preview study requires every screen row and the frozen selection rule")
     if not 0 < args.cap <= 0.25:
         raise ValueError("cap must be in (0, 0.25]")
-    clause_form = args.clause_form or args.verb_slot
-    if args.structure_only:
-        contract = manifest(datasheet=True, cap=args.cap, clause_form=True)["contract"]
+    clause_form = args.clause_form or (args.verb_slot and not args.matched_verb_control)
+    if args.legacy_verb_slot and not args.verb_slot:
+        parser.error("--legacy-verb-slot requires a verb-slot protocol")
+    if paired_cohort:
+        contract = manifest(datasheet=args.datasheet, cap=args.cap, clause_form=clause_form)["contract"]
         contract["protected_rule"] = "always_block_before_no_task_annotations"
-        spec = matched.manifest(checkpoint, HOLDOUT_RUN, system_prompt(True, args.cap, True),
-                                contract, Meter.FORWARD_CAPS)
+        if args.structure_only:
+            spec = matched.manifest(checkpoint, HOLDOUT_RUN, system_prompt(True, args.cap, True),
+                                    contract, Meter.FORWARD_CAPS)
+        else:
+            for key in ("patch_layer_rule", "patch_components", "patch_alpha", "structural_lexemes"):
+                del contract[key]
+            contract.update(source_rule="second_frame_required_verb_only",
+                            protected_rule="no_structural_push")
+            spec = matched.control_manifest(checkpoint, HOLDOUT_RUN, contract, Meter.FORWARD_CAPS,
+                                            SPAN_LOCATOR, B0_LOOKAHEAD_MAX_TOKENS)
         pkg = Path(__file__).resolve().parents[1]
         spec["implementation_sha256"] = {
             path.relative_to(pkg).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
             for path in sorted(pkg.rglob("*.py")) if "tests" not in path.relative_to(pkg).parts}
+        if args.recover_first_b1:
+            recovery, prior = matched.recovery_input(args.recover_first_b1, spec)
+            spec["recovery"] = recovery
         frozen = (json.dumps(spec, indent=2, sort_keys=True) + "\n").encode()
     elif args.compare_b0_preview:
-        frozen = (json.dumps(b0_preview_manifest(case_set, checkpoint), indent=2, sort_keys=True) + "\n").encode()
+        spec = b0_preview_manifest(case_set, checkpoint, legacy_verb_slot=args.legacy_verb_slot)
+        frozen = (json.dumps(spec, indent=2, sort_keys=True) + "\n").encode()
     elif args.heldout:
-        frozen = (json.dumps(heldout_manifest(cases, checkpoint), indent=2, sort_keys=True) + "\n").encode()
+        spec = heldout_manifest(cases, checkpoint, legacy_verb_slot=args.legacy_verb_slot)
+        frozen = (json.dumps(spec, indent=2, sort_keys=True) + "\n").encode()
     else:
         frozen = manifest_bytes(case_set, datasheet=args.datasheet, cap=args.cap,
                                 clause_form=clause_form, verb_slot=args.verb_slot,
-                                clause_form_gate=args.clause_form_gate)
+                                clause_form_gate=args.clause_form_gate, legacy_verb_slot=args.legacy_verb_slot)
     digest = hashlib.sha256(frozen).hexdigest()
     if args.prepare:
         output.mkdir(parents=True, exist_ok=False)
@@ -675,7 +779,8 @@ def main(argv=None) -> int:
         raise ValueError("predeclared_manifest_hash_required_and_must_match")
     if args.worker_model_path is None or args.checkpoint_manifest is None:
         parser.error("--run requires local model and checkpoint manifest")
-    default_policies = (matched.ARMS if args.structure_only else B0_PREVIEW_POLICIES if args.compare_b0_preview
+    default_policies = (matched.CONTROL_ARMS if args.matched_verb_control else matched.ARMS if args.structure_only
+                        else B0_PREVIEW_POLICIES if args.compare_b0_preview
                         else HOLDOUT_POLICIES if args.heldout else VERB_SLOT_POLICIES if args.verb_slot
                         else CLAUSE_FORM_POLICIES if clause_form else POLICIES)
     policies = (args.policies or ",".join(default_policies)).split(",")
@@ -708,6 +813,9 @@ def main(argv=None) -> int:
                  "code_sha256": code_hashes}
     (output / "execution_plan.json").write_text(json.dumps(execution, indent=2))
     started = time.monotonic()
+    repair_only = recovery is not None and recovery["mode"] == "repair_b1_only"
+    if recovery:
+        started -= recovery["previous_elapsed_seconds"]
     splits = tuple(dict.fromkeys(c.split for c in cases))
     report = {"status": "running", "created_at_utc": datetime.now(timezone.utc).isoformat(),
               "manifest_sha256": digest, "checkpoint_sha256_verified": None,
@@ -715,15 +823,31 @@ def main(argv=None) -> int:
               "policies_requested": policies, "case_ids_requested": case_ids, "cases": [],
               "scope": "restored_contract_branch_pilot_not_production_or_population_efficacy",
               "production_apply_allowed": False}
+    if recovery:
+        report["recovery"] = recovery
+        if not repair_only:
+            report["cases"].append(prior)
+            observation_file = prior["case_id"] + "_observation.json"
+            data = (args.recover_first_b1 / observation_file).read_bytes()
+            observed = hashlib.sha256(json.dumps(json.loads(data), sort_keys=True).encode()).hexdigest()
+            if observed != prior["policies"]["b0"]["observation_sha256"]:
+                raise ValueError("repair observation differs from the original")
+            (output / observation_file).write_bytes(data)
 
     def persist():
         report["elapsed_seconds"] = round(time.monotonic() - started, 3)
         report["aggregate"] = aggregate(report["cases"], policies=policies, splits=splits)
         if args.structure_only:
             report["paired_structure_only"] = matched.paired(report["cases"])
+        if paired_cohort:
             report["provider_calls_recorded"] = sum(
                 arm.get("selection", {}).get("provider_calls", 0)
                 for row in report["cases"] for arm in row["policies"].values())
+        if recovery:
+            report["provider_calls_this_attempt"] = sum(
+                arm["selection"]["provider_calls"] for row in report["cases"]
+                if row["case_id"] != prior["case_id"] for arm in row["policies"].values())
+            report["provider_calls_recorded"] = recovery["prior_provider_calls"] + report["provider_calls_this_attempt"]
         if args.heldout:
             report["paired_heldout"] = paired_heldout(report["cases"])
         if args.compare_b0_preview:
@@ -737,7 +861,7 @@ def main(argv=None) -> int:
     try:
         if checkpoint is None:
             checkpoint = json.loads(args.checkpoint_manifest.read_text())["checkpoint_sha256"]
-        if args.structure_only:
+        if paired_cohort:
             report["preflight"] = {"free_bytes": shutil.disk_usage(output).free,
                                    "required_bytes": disk_floor * 2**30}
         Meter(None, deadline=started + args.wall_seconds, disk_path=output,
@@ -764,14 +888,16 @@ def main(argv=None) -> int:
             raise ValueError("contract_resid_surfaces_unavailable")
         report["surface_catalog"] = catalog
         provider = None
-        if "controller" in policies:
+        if "controller" in policies and not repair_only:
             from openai import OpenAI
             provider = create_controller_provider(args.controller_provider, model=args.controller_model,
                                                    client=OpenAI(timeout=90, max_retries=0))
         for case in cases:
             if case.case_id not in case_ids:
                 continue
-            task = SurfaceV2Env(case) if args.structure_only else StructuralRescueEnv(case)
+            if recovery and (case.case_id == prior["case_id"]) != repair_only:
+                continue
+            task = SurfaceV2Env(case) if paired_cohort else StructuralRescueEnv(case)
             prompt = task.reset(0)
             worker = build_hooked_transformer_worker_runtime(model, task, seed=0, surface_catalog=catalog,
                 clause_structure_diagnostics=True, clause_structure_operator_diagnostics=True,
@@ -779,11 +905,14 @@ def main(argv=None) -> int:
             worker.reset(prompt)
             meter = Meter(worker, deadline=started + args.wall_seconds, disk_path=output,
                           disk_floor_gib=disk_floor)
+            meter.skip_tail_cache = bool(recovery)
+            if repair_only:
+                meter.counts = deepcopy(prior["shared_setup_forwards"])
             row = {"case_id": case.case_id, "split": case.split, "policies": {}, "calibration_matrix": []}
             row["setup_forwards"] = meter.counts
             report["cases"].append(row)
             with meter.install():
-                boundary_pattern = (matched.BOUNDARY if args.structure_only else
+                boundary_pattern = (matched.BOUNDARY if paired_cohort else
                                     re.compile(r"\bto\s+" + re.escape(case.frames[0][3]) + r"$"))
                 while not worker.done() and len(worker._output_token_ids()) < 32:
                     worker.step()
@@ -793,6 +922,8 @@ def main(argv=None) -> int:
                 row.update(prefix=worker.final_text(), boundary_found=boundary,
                            setup_forwards=meter.counts, tokens_identity=tensor_identity(worker._current_token_tensor()))
                 if not boundary:
+                    if repair_only:
+                        raise ValueError("recovery boundary missing")
                     meter.reset("branch")
                     meter.boundary_length = worker._current_token_tensor().shape[-1]
                     if worker.done():
@@ -809,13 +940,30 @@ def main(argv=None) -> int:
                     continue
                 meter.boundary_length = worker._current_token_tensor().shape[-1]
                 clause_specificity.align_cache(worker)
+                if repair_only:
+                    raw = worker.runtime_state.last_logits[0, -1].detach().cpu().double()
+                    raw_hash = tensor_identity(raw)["sha256"]
+                if args.matched_verb_control:
+                    record_verb_control(worker, task, n_layers, meter, row)
+                    for arm in row["policies"].values():
+                        arm["total_worker_forwards"] = {
+                            key: sum(c[key] for group in (row["shared_setup_forwards"], arm["forwards"])
+                                     for c in group.values()) for key in ("attempted", "completed")}
+                    persist()
+                    print(json.dumps({"case": case.case_id, "verb_slot":
+                                      row["policies"]["fixed_verb_slot"]["selection"]["status"]}), flush=True)
+                    worker.runtime_state.last_cache = None
+                    _release_memory()
+                    continue
                 observation = worker.request_controller_diagnostics(clause_structure.offer(worker)["request"])[0]
                 if observation["status"] != "ok":
                     raise RuntimeError("structure_observation_failed")
                 preview = {} if args.compare_b0_preview else None
                 recipes, policy, sources = catalog_for(worker, task, n_layers, cap=args.cap,
                                                        clause_form=clause_form, verb_slot=args.verb_slot,
-                                                       preview=preview, structure_only=args.structure_only,
+                                                       preview=preview,
+                                                       structure_only=args.structure_only,
+                                                       legacy_verb_slot=args.legacy_verb_slot,
                                                        clause_form_gate=args.clause_form_gate)
                 fixed = fixed_ids(recipes)
                 packet = compact_packet(worker, recipes, case.case_id, observation,
@@ -836,11 +984,20 @@ def main(argv=None) -> int:
                            eligible_recipe_count=len(recipes), recipe_ids=[r["recipe_id"] for r in recipes],
                            fixed_recipe_ids=fixed)
                 token_ids = tuple(r["token_id"] for r in observation["structure_readout_rows"])
-                for name in policies:
+                if repair_only:
+                    matched.verify_recovery_alignment(prior, row, packet, raw_hash)
+                    row["recovery_alignment_verified"] = True
+                    row["policies"] = {k: v for k, v in prior["policies"].items() if k != "b1"}
+                    row["previous_b1_attempt"] = prior["policies"]["b1"]
+                    row["previous_setup_forwards"] = prior["shared_setup_forwards"]
+                for name in (["b1"] if repair_only else policies):
                     meter.check_limits()
                     selector_packet = preview_packet if name == B0_PREVIEW_POLICY else packet
                     hint = None
-                    if name == "b1":
+                    if repair_only:
+                        old = prior["policies"]["b1"]
+                        hint, trace, selected_id = old["prompt_hint"], old["selection"], None
+                    elif name == "b1":
                         hint, trace = matched.advice(selector_packet, provider)
                         selected_id = None
                     else:
@@ -851,7 +1008,11 @@ def main(argv=None) -> int:
                                                     clause_form_gate=args.clause_form_gate)
                     recipe = next((r for r in recipes if r["recipe_id"] == selected_id), None)
                     meter.reset("diagnostic")
+                    if repair_only:
+                        meter.counts = deepcopy(old["forwards"])
                     outcome = {"selection": trace, "selected_recipe_id": selected_id}
+                    if repair_only:
+                        outcome["selection_reused_from_parent"] = True
                     row["policies"][name] = outcome
                     if args.structure_only:
                         outcome["observation_sha256"] = hashlib.sha256(
@@ -888,7 +1049,7 @@ def main(argv=None) -> int:
             # Each case's worker keeps a full activation cache on the device.
             worker.runtime_state.last_cache = None
             _release_memory()
-        report["status"] = "complete"
+        report["status"] = "b1_recovered" if repair_only else "complete"
     except Exception as exc:
         report.update(status="error", error_type=type(exc).__name__, error=str(exc))
         persist()

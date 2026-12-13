@@ -31,6 +31,11 @@ def action_forms(action: str) -> set[str]:
     return forms
 
 
+DETERMINERS = frozenset({"the", "a", "an", "this", "that", "his", "her", "their", "its", "my", "our", "your"})
+AUXILIARIES = frozenset({"am", "is", "are", "was", "were", "be", "been", "will", "would", "shall", "should",
+                         "can", "could", "may", "might", "must", "do", "does", "did", "has", "have", "had"})
+
+
 def _words(text: str) -> list[tuple[str, bool]]:
     """Lowercased words with a possessive flag."""
     words = []
@@ -41,13 +46,21 @@ def _words(text: str) -> list[tuple[str, bool]]:
     return words
 
 
-def _clause_end(words: list[tuple[str, bool]], start: int, *, agents: set[str], other_actions: set[str]) -> int:
+def word_spans(text: str) -> list[tuple[int, int]]:
+    """Character spans of the words ``_words`` returns, index for index."""
+    return [match.span() for match in _WORD.finditer(text)]
+
+
+def _clause_end(words: list[tuple[str, bool]], start: int, *, agents: set[str], other_actions: set[str],
+                keep: int | None = None) -> int:
     """First index after ``start`` that opens another clause: a new subject or another frame's action.
 
     A name right after ``to`` is a recipient and a possessive owns an object, so
-    neither opens a clause.
+    neither opens a clause. Nor does ``keep``, a double-object recipient.
     """
     for i in range(start + 1, len(words)):
+        if i == keep:
+            continue
         word, possessive = words[i]
         if word in other_actions:
             return i
@@ -56,10 +69,12 @@ def _clause_end(words: list[tuple[str, bool]], start: int, *, agents: set[str], 
     return len(words)
 
 
-def check_role_frames(output: str, frames: Sequence[Sequence[str]]) -> dict[str, Any]:
-    words = _words(output)
+def check_role_frames(output: str, frames: Sequence[Sequence[str]], *, v2: bool = False) -> dict[str, Any]:
+    """Use v2 for strict datives and positional reports; default preserves main's original outputs."""
+    words = _words(output.replace("\u2019", "'") if v2 else output)
     agents = {str(frame[0]).casefold() for frame in frames}
     names = agents | {str(frame[3]).casefold() for frame in frames}
+    every_action = set().union(*(action_forms(str(frame[1])) for frame in frames))
     reports, violations = [], []
     for agent, action, theme, recipient in frames:
         other_actions = set().union(*(action_forms(str(frame[1])) for frame in frames
@@ -73,26 +88,45 @@ def check_role_frames(output: str, frames: Sequence[Sequence[str]]) -> dict[str,
             report["status"] = "action_missing"
             reports.append(report)
             continue
-        bound_agent = next((word for word, possessive in reversed(words[:action_index])
-                            if word in agents and not possessive), None)
-        clause_end = _clause_end(words, action_index, agents=agents, other_actions=other_actions)
+        # v2: a name right after "to" or after an action form is an object, not a subject.
+        agent_index = next((i for i in reversed(range(action_index))
+                            if words[i][0] in agents and not words[i][1]
+                            and not (v2 and i > 0 and (words[i - 1][0] == "to" or words[i - 1][0] in every_action))),
+                           None)
+        bound_agent = None if agent_index is None else words[agent_index][0]
+        dative = (v2 and action_index + 1 < len(words)
+                  and words[action_index + 1][0] in names and not words[action_index + 1][1])
+        clause_end = _clause_end(words, action_index, agents=agents, other_actions=other_actions,
+                                 keep=action_index + 1 if dative else None)
         theme_index = next((i for i in range(action_index + 1, clause_end) if words[i][0] == theme_key), None)
-        bound_recipient, recipient_mode = None, None
+        recipient_index = None
+        conflict = False
         if theme_index is not None:
-            for i in range(theme_index + 1, min(clause_end, len(words) - 1)):
-                if words[i][0] == "to" and words[i + 1][0] in names:
-                    bound_recipient, recipient_mode = words[i + 1][0], "to_dative"
-                    break
-            if bound_recipient is None:
-                # Double-object dative: a non-possessive name between the action
-                # and the theme is the indirect object ("gives Wanda the badge").
-                for i in range(action_index + 1, theme_index):
-                    if words[i][0] in names and not words[i][1] and words[i - 1][0] != "to":
-                        bound_recipient, recipient_mode = words[i][0], "double_object"
-                        break
+            recipient_index = next((i + 1 for i in range(theme_index + 1, min(clause_end, len(words) - 1))
+                                    if words[i][0] == "to" and words[i + 1][0] in names), None)
+            if dative:
+                conflict = recipient_index is not None
+                recipient_index = None if conflict else action_index + 1
+            elif not v2 and recipient_index is None:
+                recipient_index = next((i for i in range(action_index + 1, theme_index)
+                                        if words[i][0] in names and not words[i][1] and words[i - 1][0] != "to"), None)
+        bound_recipient = None if recipient_index is None else words[recipient_index][0]
         report.update(bound_agent=bound_agent, bound_recipient=bound_recipient,
-                      bound_recipient_mode=recipient_mode,
+                      bound_recipient_mode=None if recipient_index is None else
+                      "to_dative" if recipient_index > theme_index else "double_object",
                       theme_in_action_clause=theme_index is not None)
+        if v2:
+            between = words[agent_index + 1:action_index] if agent_index is not None else []
+            report.update(agent_index=agent_index, action_index=action_index, theme_index=theme_index,
+                          recipient_index=recipient_index, recipient_conflict=conflict,
+                          recipient_form=None if recipient_index is None
+                          else "dative" if recipient_index == action_index + 1 else "to",
+                          # A real -ing form; "bring" itself only ends in "ing".
+                          nonfinite=words[action_index][0].endswith("ing")
+                          and words[action_index][0] != action.casefold()
+                          and not any(w in AUXILIARIES for w, _ in between),
+                          bare_theme=theme_index is not None and theme_index > 0
+                          and words[theme_index - 1][0] not in DETERMINERS and not words[theme_index - 1][1])
         problems = []
         if bound_agent is not None and bound_agent != agent_key:
             problems.append(f"{action}: agent {bound_agent}, expected {agent_key}")
@@ -106,5 +140,6 @@ def check_role_frames(output: str, frames: Sequence[Sequence[str]]) -> dict[str,
         "frames": reports,
         "role_violations": violations,
         "role_binding_ok": not violations and all(row["status"] == "bound" for row in reports),
-        "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar",
+        "role_check_scope": ("surface_heuristic_nearest_agent_to_or_dative_recipient_not_grammar" if v2
+                             else "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"),
     }
