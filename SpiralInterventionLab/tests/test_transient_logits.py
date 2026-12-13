@@ -13,6 +13,7 @@ from SpiralInterventionLab.runtime.adapter import HookedTransformerAdapter
 from SpiralInterventionLab.runtime.codecs import CharacterCodec
 from SpiralInterventionLab.runtime.tlens_runtime import HookedTransformerRuntimeState
 from SpiralInterventionLab.runtime.worker import HookedTransformerWorkerRuntime
+from scripts import replay_structure_b1_cache as replay_script
 
 
 @pytest.fixture
@@ -113,6 +114,23 @@ def test_metered_b1_branch_returns_no_hint_and_charges_every_forward(worker, tmp
     assert before == bench.state_identity(worker)
     assert outcome["forwards"] == {"diagnostic": {"attempted": 3, "completed": 3},
                                    "continuation": {"attempted": 3, "completed": 3}}
+
+
+@pytest.mark.parametrize("stage", ["b1", "reference"])
+def test_hint_identity_detects_shared_wrapper_drift_and_keeps_first_input(stage, monkeypatch):
+    tokens = torch.tensor([[1, 2, 3]], device="cpu")
+    drift = torch.tensor([[1, 2, 4]], device="cpu")
+    expected = bench.tensor_identity(tokens)
+    monkeypatch.setattr(replay_script, "HINTED_PREFIX", expected)
+    identities = {}
+    with pytest.raises(ValueError, match="different hinted prefix"):
+        replay_script.check_hinted_input(stage, drift, identities)
+    assert identities[stage] == bench.tensor_identity(drift)
+    identities = {}
+    replay_script.check_hinted_input("b0", drift, identities)
+    replay_script.check_hinted_input(stage, tokens, identities)
+    replay_script.check_hinted_input(stage, torch.cat([tokens, drift], dim=1), identities)
+    assert identities == {stage: expected}
 
 
 def test_offline_replay_is_bound_to_unfinished_case_not_a_replacement():

@@ -8,7 +8,7 @@ used the stored validated hint, zero provider calls and no new cases.
 The local Llama-3.2-3B-Instruct worker reproduced the recorded 117-token
 prefix, greedy B0 text and both B0 logits hashes. The wrapped hint added
 22 tokens. The unedited simulation completed all seven continuation
-forwards, including length 146 where the original attempt stopped.
+forwards, including length 146, the estimated length at the original failure.
 All three stages restored the original context. The 34 metered forwards
 were 20 shared setup, 3 B0, 10 B1 and 1 full-cache reference.
 
@@ -28,6 +28,20 @@ prove a unique OOM cause, peak savings, CPU agreement or a speedup.
 
 The worker generated `[Writing advice: Use a finite.` after the prefix.
 The format imitation problem remains. No score is backfilled.
+
+## Input identity for subsequent replays
+
+The interrupted run and the [first replay at b6caff7](https://github.com/RyoSpiralArchitect/spiral_intervention_lab/tree/b6caff7131117b518c0057163b89675b251eeca7)
+did not store the hinted input hash for structure_002. Neither receipt
+has been modified. A tokenizer-only reconstruction used the checkpoint's
+verified `tokenizer.json`, separately encoding the prompt, generated prefix
+and `\n[Writing advice: <stored hint>]\n` without special tokens. The
+concatenated IDs (little-endian int64) reproduced the recorded 104-token
+and 123-token hashes for structure_000 and the 117-token pre-hint hash for
+structure_002. The **reconstructed**, not originally observed, 139-token
+SHA-256 is `f9013bfbafd108361cd26410cbd1e03d4fa7dde756441bfc90ae5538df25e600`.
+New replays record the first actual input of both B1 and the full-cache
+reference in `hinted_inputs` and stop before inference on a mismatch.
 
 ## Reproduce separately
 

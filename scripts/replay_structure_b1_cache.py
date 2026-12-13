@@ -18,11 +18,22 @@ from SpiralInterventionLab.examples.rescore_structural_rescue import task_from
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = ROOT / "results/structural_rescue_matched_v1_20261213_attempt2"
 RECEIPT = "901726ecbb58f049517fd315981e02c1251ca603f0914e2e15764f06f7b9f5b0"
+# Reconstructed from the verified prefix and archived hint format, not an
+# observed hash from the interrupted run. See the offline replay report.
+HINTED_PREFIX = {"shape": [1, 139], "dtype": "torch.int64",
+                 "sha256": "f9013bfbafd108361cd26410cbd1e03d4fa7dde756441bfc90ae5538df25e600"}
 WALL_SECONDS = 900
 
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check_hinted_input(stage, tokens, identities):
+    if stage in ("b1", "reference") and stage not in identities:
+        identities[stage] = bench.tensor_identity(tokens)
+        if identities[stage] != HINTED_PREFIX:
+            raise ValueError(f"{stage}: different hinted prefix")
 
 
 def inputs():
@@ -74,6 +85,7 @@ def run(args, report, persist, deadline):
     stage = "setup"
 
     def sample(tokens, **kwargs):
+        check_hinted_input(stage, tokens, report["hinted_inputs"])
         result = original(tokens, **kwargs)
         torch.mps.synchronize()
         report["samples"].append({"stage": stage, "tokens": tokens.shape[-1],
@@ -145,7 +157,7 @@ def main():
     report = {"status": "running", "scope": "offline_memory_diagnostic_not_efficacy",
               "case_id": "structure_002", "source_sha256": RECEIPT, "provider_calls": 0,
               "torch": str(torch.__version__), "wall_seconds": WALL_SECONDS,
-              "samples": [], "forwards": {}, "restored": [],
+              "samples": [], "forwards": {}, "restored": [], "hinted_inputs": {},
               "code_sha256": {str(p.relative_to(ROOT)): sha(p) for p in (
                   Path(__file__).resolve(), Path(bench.__file__).resolve(),
                   ROOT / "SpiralInterventionLab/runtime/worker.py",
