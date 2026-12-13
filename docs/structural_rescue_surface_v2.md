@@ -12,6 +12,9 @@ The [offline audit](../results/structural_rescue_rescore_v2_20261201.json)
 retains original case membership, both pass flags, output text, missing terms,
 intervention type and hashes of the source manifest, prompt and results.
 These are the same outputs, **not** new generations.
+The audit rejects an entire input cohort on a failed branch, failed
+restoration or selection error, even if its fallback output would pass.
+An explicit no-op or a documented no-boundary fallback is not an error.
 
 | Frozen cohort | B0 recorded -> v2 | Controller recorded -> v2 | Interpretation |
 | --- | ---: | ---: | --- |

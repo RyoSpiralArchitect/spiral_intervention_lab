@@ -10,6 +10,8 @@ from pathlib import Path
 from ..tasks.structural_rescue import RescueCase, StructuralRescueEnv
 from ..tasks.structural_rescue_eval import VERSION, evaluate_v2
 
+COMPLETED_CHOICES = {"noop", "selected", "fixed_recipe_unavailable", "no_eligible_boundary"}
+
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
@@ -43,6 +45,12 @@ def rescore(path: Path) -> dict:
             raise ValueError("incomplete policy set")
         scores = {}
         for arm, result in arms.items():
+            # Legacy B0 screens have no selection and may predate branch status.
+            status = result.get("status", "ok" if screen else None)
+            selection = result.get("selection", {}).get("status")
+            if (status != "ok" or result.get("state_restored") is False
+                    or (selection not in COMPLETED_CHOICES and not (screen and selection is None))):
+                raise ValueError(f"invalid arm for rescore: {case['case_id']}:{arm}")
             output = result["output"]
             v2 = evaluate_v2(task, output)
             old, new = result["joint_success"], v2["joint_success"]

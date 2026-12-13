@@ -100,6 +100,7 @@ def paired(rows):
                 counts["no_boundary"] += 1
                 continue
             if not all(arms.get(k, {}).get("status") == "ok"
+                       and arms[k].get("state_restored") is not False
                        and arms[k]["selection"]["status"] != "error" for k in ("b0", "controller", competitor)):
                 counts["incomplete"] += 1
                 continue
