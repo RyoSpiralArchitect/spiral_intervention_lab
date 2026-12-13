@@ -10,7 +10,9 @@ import torch
 from SpiralInterventionLab.runtime.adapter import BoundSurface, HookedTransformerAdapter, ModelAdapter
 from SpiralInterventionLab.runtime.baselines import activation_only_policy, run_b0, run_b1, run_c1, run_minimal_baseline_suite
 from SpiralInterventionLab.runtime.codecs import CharacterCodec
-from SpiralInterventionLab.runtime.compiler import StepContext, _readout_matrix, compile_command, compile_expr
+from SpiralInterventionLab.runtime.compiler import (
+    StepContext, _readout_matrix, _readout_vectors, compile_command, compile_expr,
+)
 from SpiralInterventionLab.runtime.edit_budget import (
     PRODUCTION_TRIAL_FOLLOWUP_EDIT_BUDGET_POOL,
     prepare_direction,
@@ -970,6 +972,23 @@ class TestCompiler(unittest.TestCase):
                     actual = compile_expr(expr)(ctx)
                     self.assertEqual(actual.dtype, torch.float32)
                     self.assertTrue(torch.equal(actual, target - 0.25 * negative))
+
+    def test_prepared_unembed_gathers_rows_from_existing_storage(self):
+        weights = torch.arange(24, dtype=torch.float16, device="cpu").reshape(8, 3)
+        ids = (1, 6, 1)
+        original = torch.Tensor.index_select
+        accesses = set()
+
+        def record(tensor, dim, index):
+            accesses.add((tensor.data_ptr(), tensor.is_contiguous(), dim))
+            return original(tensor, dim, index)
+
+        with patch.object(torch.Tensor, "index_select", record):
+            vectors = _readout_vectors(weights.T, ids)
+        self.assertEqual(accesses, {(weights.data_ptr(), True, 0)})
+        self.assertTrue(torch.equal(vectors, weights[list(ids)]))
+        self.assertTrue(vectors.is_contiguous())
+        self.assertEqual(vectors.dtype, weights.dtype)
 
     def test_readout_direction_rejects_unsafe_payloads(self):
         command = _resid_command()
