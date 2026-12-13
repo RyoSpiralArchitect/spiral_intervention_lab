@@ -100,6 +100,7 @@ class Meter:
         self.raw_first: Any = None
         self.raw_prefix_identity: dict | None = None
         self.capture_edited = False
+        self.skip_tail_cache = False
 
     def reset(self, phase: str) -> None:
         self.phase, self.counts, self.raw_first = phase, {}, None
@@ -128,6 +129,11 @@ class Meter:
                 raise ForwardLimit(phase + "_forward_budget_exhausted")
             count["attempted"] += 1
             active = bool(self.worker._collect_active_edits())
+            # Only after the measured token. The pre-roll, activation source,
+            # alignment, hook and raw boundary capture still use full caches.
+            if (self.skip_tail_cache and self.phase == "branch" and not active
+                    and tokens.shape[-1] > self.boundary_length):
+                kwargs.setdefault("names_filter", [])
             value = original(tokens, *args, **kwargs)
             count["completed"] += 1
             if (self.phase == "branch" and active == self.capture_edited

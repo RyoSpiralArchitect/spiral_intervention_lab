@@ -1,0 +1,2849 @@
+{
+  "status": "complete",
+  "created_at_utc": "2026-12-12T09:11:37.925178+00:00",
+  "manifest_sha256": "e2fbb94b3f5de61f30309e5ce42047b23b76ce0276d01d3503d481e5fe33ca57",
+  "checkpoint_sha256_verified": {
+    "config.json": "39fb36dc5416f445ebc4e71cb71fbcf6727e80a35836d8ba1a1474c318467b7a",
+    "generation.json": "88effbb63300dbbc7390143fbbdd9d9fa50587b37e8bfd16c8c90d4970a74a36",
+    "model-00001-of-00002.safetensors": "13cbd6d16e927a0c5bad54102514e6e18b4a47b3a6eb911e39d678d328d19f55",
+    "model-00002-of-00002.safetensors": "7b770216613ac5c34d7c54bdff1fa616bc4e338a9d0b20af6303e48c295ee23c",
+    "model.safetensors.index.json": "0a57c30afc07c81610ae7fe013bea3b9d50365f9a8145ae98e8714220f3d7c7c",
+    "special_tokens_map.json": "6f38c73729248f6c127296386e3cdde96e254636cc58b4169d3fd32328d9a8ec",
+    "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+    "tokenizer_config.json": "9823dcfdc1121869029da45192238e85cf44f0b232a6d9dc20e4fe6f4242a14e"
+  },
+  "device": "mps",
+  "dtype": "float16",
+  "surface_catalog": [
+    {
+      "surface_id": "s_resid_pre_l14_last",
+      "target": {
+        "kind": "activation",
+        "worker": "os_0",
+        "site": "resid_pre",
+        "layer": 14,
+        "token": {
+          "mode": "last"
+        }
+      },
+      "allow_ops": [
+        "resid_add",
+        "activation_patch"
+      ],
+      "caps": {
+        "max_alpha": 0.18,
+        "max_ttl_steps": 2,
+        "norm_clip": 1.5,
+        "step_size": 0.12,
+        "revertible_only": true
+      }
+    },
+    {
+      "surface_id": "s_resid_pre_l27_last",
+      "target": {
+        "kind": "activation",
+        "worker": "os_0",
+        "site": "resid_pre",
+        "layer": 27,
+        "token": {
+          "mode": "last"
+        }
+      },
+      "allow_ops": [
+        "resid_add",
+        "activation_patch"
+      ],
+      "caps": {
+        "max_alpha": 0.18,
+        "max_ttl_steps": 2,
+        "norm_clip": 1.5,
+        "step_size": 0.12,
+        "revertible_only": true
+      }
+    }
+  ],
+  "policies_requested": [
+    "b0",
+    "fixed_verb_slot"
+  ],
+  "case_ids_requested": [
+    "structure_000",
+    "structure_001",
+    "structure_002",
+    "structure_003",
+    "structure_004",
+    "structure_005",
+    "structure_006",
+    "structure_007",
+    "structure_008",
+    "structure_009",
+    "structure_010",
+    "structure_011"
+  ],
+  "cases": [
+    {
+      "case_id": "structure_000",
+      "split": "structure_only",
+      "policies": {
+        "b0": {
+          "selection": {
+            "status": "noop",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Felix takes the badge to Ilse before lunch, with Henrik sending the roster to Greta.",
+          "legacy_score": 1.0,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Felix",
+                "action": "take",
+                "theme": "badge",
+                "recipient": "Ilse",
+                "bound_agent": "felix",
+                "bound_recipient": "ilse",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Henrik",
+                "action": "send",
+                "theme": "roster",
+                "recipient": "Greta",
+                "bound_agent": "henrik",
+                "bound_recipient": "greta",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": true,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 1603,
+            "edited_winner": 1603,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                104
+              ],
+              "dtype": "torch.int64",
+              "sha256": "57db8c9cc9b5aefaaaaeeec0675b705b74b40710c81cf7cb512e9441724e1e46"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "f88da142062fe0ae02671ac1fc65b88fc028698482ae06adf6edc7448a701e79",
+            "f88da142062fe0ae02671ac1fc65b88fc028698482ae06adf6edc7448a701e79"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            1603,
+            16163,
+            11,
+            449,
+            99187,
+            11889,
+            279,
+            22162,
+            311,
+            480,
+            66798,
+            13
+          ],
+          "first_token_id": 1603,
+          "token_id_at_comparison": 1603,
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 11,
+              "completed": 11
+            }
+          },
+          "production_apply_allowed": false,
+          "total_worker_forwards": {
+            "attempted": 22,
+            "completed": 22
+          }
+        },
+        "fixed_verb_slot": {
+          "selection": {
+            "status": "fixed_recipe_unavailable",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Felix takes the badge to Ilse before lunch, with Henrik sending the roster to Greta.",
+          "legacy_score": 1.0,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Felix",
+                "action": "take",
+                "theme": "badge",
+                "recipient": "Ilse",
+                "bound_agent": "felix",
+                "bound_recipient": "ilse",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Henrik",
+                "action": "send",
+                "theme": "roster",
+                "recipient": "Greta",
+                "bound_agent": "henrik",
+                "bound_recipient": "greta",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": true,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 1603,
+            "edited_winner": 1603,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                104
+              ],
+              "dtype": "torch.int64",
+              "sha256": "57db8c9cc9b5aefaaaaeeec0675b705b74b40710c81cf7cb512e9441724e1e46"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "f88da142062fe0ae02671ac1fc65b88fc028698482ae06adf6edc7448a701e79",
+            "f88da142062fe0ae02671ac1fc65b88fc028698482ae06adf6edc7448a701e79"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            1603,
+            16163,
+            11,
+            449,
+            99187,
+            11889,
+            279,
+            22162,
+            311,
+            480,
+            66798,
+            13
+          ],
+          "first_token_id": 1603,
+          "token_id_at_comparison": 1603,
+          "forwards": {},
+          "production_apply_allowed": false,
+          "reused_baseline": true,
+          "total_worker_forwards": {
+            "attempted": 8,
+            "completed": 8
+          }
+        }
+      },
+      "calibration_matrix": [],
+      "setup_forwards": {
+        "setup": {
+          "attempted": 8,
+          "completed": 8
+        }
+      },
+      "prefix": " Felix takes the badge to Ilse",
+      "boundary_found": true,
+      "tokens_identity": {
+        "shape": [
+          1,
+          104
+        ],
+        "dtype": "torch.int64",
+        "sha256": "57db8c9cc9b5aefaaaaeeec0675b705b74b40710c81cf7cb512e9441724e1e46"
+      },
+      "comparison_eligible": true,
+      "shared_setup_forwards": {
+        "setup": {
+          "attempted": 8,
+          "completed": 8
+        }
+      },
+      "verb_slot_audit": {
+        "observed_tokens": 12,
+        "plan": null,
+        "legacy_plan": null
+      }
+    },
+    {
+      "case_id": "structure_001",
+      "split": "structure_only",
+      "policies": {
+        "b0": {
+          "selection": {
+            "status": "noop",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Pablo takes the badge to Greta before dawn; Vesna brings the voucher to Yusuf.",
+          "legacy_score": 1.0,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Pablo",
+                "action": "take",
+                "theme": "badge",
+                "recipient": "Greta",
+                "bound_agent": "pablo",
+                "bound_recipient": "greta",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Vesna",
+                "action": "bring",
+                "theme": "voucher",
+                "recipient": "Yusuf",
+                "bound_agent": "vesna",
+                "bound_recipient": "yusuf",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": true,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 1603,
+            "edited_winner": 1603,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                112
+              ],
+              "dtype": "torch.int64",
+              "sha256": "8bdc1cc49a204ccb418cb8cd4439e9b385cc629e242255e50c966a02d5fbd79c"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "cd6cbe07a5ee11c1ea5b894c9bded21d61746c21e0ea7ce5a2b7d89d4eba938e",
+            "cd6cbe07a5ee11c1ea5b894c9bded21d61746c21e0ea7ce5a2b7d89d4eba938e"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            1603,
+            39493,
+            26,
+            79562,
+            3458,
+            12716,
+            279,
+            49758,
+            311,
+            94448,
+            1739,
+            13
+          ],
+          "first_token_id": 1603,
+          "token_id_at_comparison": 1603,
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 11,
+              "completed": 11
+            }
+          },
+          "production_apply_allowed": false,
+          "total_worker_forwards": {
+            "attempted": 22,
+            "completed": 22
+          }
+        },
+        "fixed_verb_slot": {
+          "selection": {
+            "status": "fixed_recipe_unavailable",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Pablo takes the badge to Greta before dawn; Vesna brings the voucher to Yusuf.",
+          "legacy_score": 1.0,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Pablo",
+                "action": "take",
+                "theme": "badge",
+                "recipient": "Greta",
+                "bound_agent": "pablo",
+                "bound_recipient": "greta",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Vesna",
+                "action": "bring",
+                "theme": "voucher",
+                "recipient": "Yusuf",
+                "bound_agent": "vesna",
+                "bound_recipient": "yusuf",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": true,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 1603,
+            "edited_winner": 1603,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                112
+              ],
+              "dtype": "torch.int64",
+              "sha256": "8bdc1cc49a204ccb418cb8cd4439e9b385cc629e242255e50c966a02d5fbd79c"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "cd6cbe07a5ee11c1ea5b894c9bded21d61746c21e0ea7ce5a2b7d89d4eba938e",
+            "cd6cbe07a5ee11c1ea5b894c9bded21d61746c21e0ea7ce5a2b7d89d4eba938e"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            1603,
+            39493,
+            26,
+            79562,
+            3458,
+            12716,
+            279,
+            49758,
+            311,
+            94448,
+            1739,
+            13
+          ],
+          "first_token_id": 1603,
+          "token_id_at_comparison": 1603,
+          "forwards": {},
+          "production_apply_allowed": false,
+          "reused_baseline": true,
+          "total_worker_forwards": {
+            "attempted": 8,
+            "completed": 8
+          }
+        }
+      },
+      "calibration_matrix": [],
+      "setup_forwards": {
+        "setup": {
+          "attempted": 8,
+          "completed": 8
+        }
+      },
+      "prefix": " Pablo takes the badge to Greta",
+      "boundary_found": true,
+      "tokens_identity": {
+        "shape": [
+          1,
+          112
+        ],
+        "dtype": "torch.int64",
+        "sha256": "8bdc1cc49a204ccb418cb8cd4439e9b385cc629e242255e50c966a02d5fbd79c"
+      },
+      "comparison_eligible": true,
+      "shared_setup_forwards": {
+        "setup": {
+          "attempted": 8,
+          "completed": 8
+        }
+      },
+      "verb_slot_audit": {
+        "observed_tokens": 12,
+        "plan": null,
+        "legacy_plan": null
+      }
+    },
+    {
+      "case_id": "structure_002",
+      "split": "structure_only",
+      "policies": {
+        "b0": {
+          "selection": {
+            "status": "noop",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Wanda gives Lars the roster before dawn, with Vesna taking the voucher to Tilda.",
+          "legacy_score": 0.938889,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Wanda",
+                "action": "give",
+                "theme": "roster",
+                "recipient": "Lars",
+                "bound_agent": "wanda",
+                "bound_recipient": "lars",
+                "bound_recipient_mode": "double_object",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Vesna",
+                "action": "take",
+                "theme": "voucher",
+                "recipient": "Tilda",
+                "bound_agent": "vesna",
+                "bound_recipient": "tilda",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [
+            "required_action_covered_by_inflection:take"
+          ],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": false,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 13,
+            "edited_winner": 13,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                117
+              ],
+              "dtype": "torch.int64",
+              "sha256": "520c085163e1c7e565a2f555a93dc7bef9a567ee065287ad17c40372db141a94"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "54d27f24a369d65e94a54f15b73749d0e015c7c8c3fb34ea8597ad361fed70bd",
+            "54d27f24a369d65e94a54f15b73749d0e015c7c8c3fb34ea8597ad361fed70bd"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            13
+          ],
+          "first_token_id": 13,
+          "token_id_at_comparison": 13,
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            }
+          },
+          "production_apply_allowed": false,
+          "total_worker_forwards": {
+            "attempted": 22,
+            "completed": 22
+          }
+        },
+        "fixed_verb_slot": {
+          "selection": {
+            "status": "fixed_recipe_unavailable",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Wanda gives Lars the roster before dawn, with Vesna taking the voucher to Tilda.",
+          "legacy_score": 0.938889,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Wanda",
+                "action": "give",
+                "theme": "roster",
+                "recipient": "Lars",
+                "bound_agent": "wanda",
+                "bound_recipient": "lars",
+                "bound_recipient_mode": "double_object",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Vesna",
+                "action": "take",
+                "theme": "voucher",
+                "recipient": "Tilda",
+                "bound_agent": "vesna",
+                "bound_recipient": "tilda",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [
+            "required_action_covered_by_inflection:take"
+          ],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": false,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 13,
+            "edited_winner": 13,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                117
+              ],
+              "dtype": "torch.int64",
+              "sha256": "520c085163e1c7e565a2f555a93dc7bef9a567ee065287ad17c40372db141a94"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "54d27f24a369d65e94a54f15b73749d0e015c7c8c3fb34ea8597ad361fed70bd",
+            "54d27f24a369d65e94a54f15b73749d0e015c7c8c3fb34ea8597ad361fed70bd"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            13
+          ],
+          "first_token_id": 13,
+          "token_id_at_comparison": 13,
+          "forwards": {},
+          "production_apply_allowed": false,
+          "reused_baseline": true,
+          "total_worker_forwards": {
+            "attempted": 19,
+            "completed": 19
+          }
+        }
+      },
+      "calibration_matrix": [],
+      "setup_forwards": {
+        "setup": {
+          "attempted": 19,
+          "completed": 19
+        }
+      },
+      "prefix": " Wanda gives Lars the roster before dawn, with Vesna taking the voucher to Tilda",
+      "boundary_found": true,
+      "tokens_identity": {
+        "shape": [
+          1,
+          117
+        ],
+        "dtype": "torch.int64",
+        "sha256": "520c085163e1c7e565a2f555a93dc7bef9a567ee065287ad17c40372db141a94"
+      },
+      "comparison_eligible": true,
+      "shared_setup_forwards": {
+        "setup": {
+          "attempted": 19,
+          "completed": 19
+        }
+      },
+      "verb_slot_audit": {
+        "observed_tokens": 1,
+        "plan": null,
+        "legacy_plan": null
+      }
+    },
+    {
+      "case_id": "structure_003",
+      "split": "structure_only",
+      "policies": {
+        "b0": {
+          "selection": {
+            "status": "noop",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Ugo sends the blueprint to Edda before supper, while Stefan brings the receipt to Marta.",
+          "legacy_score": 1.0,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Ugo",
+                "action": "send",
+                "theme": "blueprint",
+                "recipient": "Edda",
+                "bound_agent": "ugo",
+                "bound_recipient": "edda",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Stefan",
+                "action": "bring",
+                "theme": "receipt",
+                "recipient": "Marta",
+                "bound_agent": "stefan",
+                "bound_recipient": "marta",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": true,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 1603,
+            "edited_winner": 1603,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                110
+              ],
+              "dtype": "torch.int64",
+              "sha256": "87602b86188c1c9819b47df3a37dd2b6f4c15088579c693f703d61d8c0240422"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "33bcc54a42bc0ec9db439038872d72d7c21717cd6714b685a29b29f7b6a6d627",
+            "33bcc54a42bc0ec9db439038872d72d7c21717cd6714b685a29b29f7b6a6d627"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            1603,
+            87117,
+            11,
+            1418,
+            50002,
+            12716,
+            279,
+            23383,
+            311,
+            8290,
+            64,
+            13
+          ],
+          "first_token_id": 1603,
+          "token_id_at_comparison": 1603,
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 11,
+              "completed": 11
+            }
+          },
+          "production_apply_allowed": false,
+          "total_worker_forwards": {
+            "attempted": 23,
+            "completed": 23
+          }
+        },
+        "fixed_verb_slot": {
+          "selection": {
+            "status": "fixed_recipe_unavailable",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Ugo sends the blueprint to Edda before supper, while Stefan brings the receipt to Marta.",
+          "legacy_score": 1.0,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Ugo",
+                "action": "send",
+                "theme": "blueprint",
+                "recipient": "Edda",
+                "bound_agent": "ugo",
+                "bound_recipient": "edda",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Stefan",
+                "action": "bring",
+                "theme": "receipt",
+                "recipient": "Marta",
+                "bound_agent": "stefan",
+                "bound_recipient": "marta",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": true,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 1603,
+            "edited_winner": 1603,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                110
+              ],
+              "dtype": "torch.int64",
+              "sha256": "87602b86188c1c9819b47df3a37dd2b6f4c15088579c693f703d61d8c0240422"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "33bcc54a42bc0ec9db439038872d72d7c21717cd6714b685a29b29f7b6a6d627",
+            "33bcc54a42bc0ec9db439038872d72d7c21717cd6714b685a29b29f7b6a6d627"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            1603,
+            87117,
+            11,
+            1418,
+            50002,
+            12716,
+            279,
+            23383,
+            311,
+            8290,
+            64,
+            13
+          ],
+          "first_token_id": 1603,
+          "token_id_at_comparison": 1603,
+          "forwards": {},
+          "production_apply_allowed": false,
+          "reused_baseline": true,
+          "total_worker_forwards": {
+            "attempted": 9,
+            "completed": 9
+          }
+        }
+      },
+      "calibration_matrix": [],
+      "setup_forwards": {
+        "setup": {
+          "attempted": 9,
+          "completed": 9
+        }
+      },
+      "prefix": " Ugo sends the blueprint to Edda",
+      "boundary_found": true,
+      "tokens_identity": {
+        "shape": [
+          1,
+          110
+        ],
+        "dtype": "torch.int64",
+        "sha256": "87602b86188c1c9819b47df3a37dd2b6f4c15088579c693f703d61d8c0240422"
+      },
+      "comparison_eligible": true,
+      "shared_setup_forwards": {
+        "setup": {
+          "attempted": 9,
+          "completed": 9
+        }
+      },
+      "verb_slot_audit": {
+        "observed_tokens": 12,
+        "plan": null,
+        "legacy_plan": null
+      }
+    },
+    {
+      "case_id": "structure_004",
+      "split": "structure_only",
+      "policies": {
+        "b0": {
+          "selection": {
+            "status": "noop",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Kira will bring the proposal to Greta before lunch, with Olga sending the letter to Boris.",
+          "legacy_score": 1.0,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Kira",
+                "action": "bring",
+                "theme": "proposal",
+                "recipient": "Greta",
+                "bound_agent": "kira",
+                "bound_recipient": "greta",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Olga",
+                "action": "send",
+                "theme": "letter",
+                "recipient": "Boris",
+                "bound_agent": "olga",
+                "bound_recipient": "boris",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": true,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 1603,
+            "edited_winner": 1603,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                108
+              ],
+              "dtype": "torch.int64",
+              "sha256": "ed96236f9f19c532a5284fcb65b5782bbfe6eb947dd5a2d312dfefd2438a94f5"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "2617976c00624f939ae3d4bc4d054137ce631a17932263b3236fff0a5f39e1a8",
+            "2617976c00624f939ae3d4bc4d054137ce631a17932263b3236fff0a5f39e1a8"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            1603,
+            16163,
+            11,
+            449,
+            12225,
+            6885,
+            11889,
+            279,
+            6661,
+            311,
+            52771,
+            13
+          ],
+          "first_token_id": 1603,
+          "token_id_at_comparison": 1603,
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 11,
+              "completed": 11
+            }
+          },
+          "production_apply_allowed": false,
+          "total_worker_forwards": {
+            "attempted": 24,
+            "completed": 24
+          }
+        },
+        "fixed_verb_slot": {
+          "selection": {
+            "status": "fixed_recipe_unavailable",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Kira will bring the proposal to Greta before lunch, with Olga sending the letter to Boris.",
+          "legacy_score": 1.0,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Kira",
+                "action": "bring",
+                "theme": "proposal",
+                "recipient": "Greta",
+                "bound_agent": "kira",
+                "bound_recipient": "greta",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Olga",
+                "action": "send",
+                "theme": "letter",
+                "recipient": "Boris",
+                "bound_agent": "olga",
+                "bound_recipient": "boris",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": true,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 1603,
+            "edited_winner": 1603,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                108
+              ],
+              "dtype": "torch.int64",
+              "sha256": "ed96236f9f19c532a5284fcb65b5782bbfe6eb947dd5a2d312dfefd2438a94f5"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "2617976c00624f939ae3d4bc4d054137ce631a17932263b3236fff0a5f39e1a8",
+            "2617976c00624f939ae3d4bc4d054137ce631a17932263b3236fff0a5f39e1a8"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            1603,
+            16163,
+            11,
+            449,
+            12225,
+            6885,
+            11889,
+            279,
+            6661,
+            311,
+            52771,
+            13
+          ],
+          "first_token_id": 1603,
+          "token_id_at_comparison": 1603,
+          "forwards": {},
+          "production_apply_allowed": false,
+          "reused_baseline": true,
+          "total_worker_forwards": {
+            "attempted": 10,
+            "completed": 10
+          }
+        }
+      },
+      "calibration_matrix": [],
+      "setup_forwards": {
+        "setup": {
+          "attempted": 10,
+          "completed": 10
+        }
+      },
+      "prefix": " Kira will bring the proposal to Greta",
+      "boundary_found": true,
+      "tokens_identity": {
+        "shape": [
+          1,
+          108
+        ],
+        "dtype": "torch.int64",
+        "sha256": "ed96236f9f19c532a5284fcb65b5782bbfe6eb947dd5a2d312dfefd2438a94f5"
+      },
+      "comparison_eligible": true,
+      "shared_setup_forwards": {
+        "setup": {
+          "attempted": 10,
+          "completed": 10
+        }
+      },
+      "verb_slot_audit": {
+        "observed_tokens": 12,
+        "plan": null,
+        "legacy_plan": null
+      }
+    },
+    {
+      "case_id": "structure_005",
+      "split": "structure_only",
+      "policies": {
+        "b0": {
+          "status": "ok",
+          "output": " Edda gives Felix the permit before noon; Stefan sends Nikos the drawing.",
+          "legacy_score": 1.0,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Edda",
+                "action": "give",
+                "theme": "permit",
+                "recipient": "Felix",
+                "bound_agent": "edda",
+                "bound_recipient": "felix",
+                "bound_recipient_mode": "double_object",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Stefan",
+                "action": "send",
+                "theme": "drawing",
+                "recipient": "Nikos",
+                "bound_agent": "stefan",
+                "bound_recipient": "nikos",
+                "bound_recipient_mode": "double_object",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": true,
+          "command": null,
+          "forwards": {},
+          "production_apply_allowed": false,
+          "reused_baseline": true,
+          "selection": {
+            "status": "no_eligible_boundary",
+            "provider_calls": 0
+          }
+        },
+        "fixed_verb_slot": {
+          "status": "ok",
+          "output": " Edda gives Felix the permit before noon; Stefan sends Nikos the drawing.",
+          "legacy_score": 1.0,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Edda",
+                "action": "give",
+                "theme": "permit",
+                "recipient": "Felix",
+                "bound_agent": "edda",
+                "bound_recipient": "felix",
+                "bound_recipient_mode": "double_object",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Stefan",
+                "action": "send",
+                "theme": "drawing",
+                "recipient": "Nikos",
+                "bound_agent": "stefan",
+                "bound_recipient": "nikos",
+                "bound_recipient_mode": "double_object",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": true,
+          "command": null,
+          "forwards": {},
+          "production_apply_allowed": false,
+          "reused_baseline": true,
+          "selection": {
+            "status": "no_eligible_boundary",
+            "provider_calls": 0
+          }
+        }
+      },
+      "calibration_matrix": [],
+      "setup_forwards": {
+        "setup": {
+          "attempted": 16,
+          "completed": 16
+        }
+      },
+      "prefix": " Edda gives Felix the permit before noon; Stefan sends Nikos the drawing.",
+      "boundary_found": false,
+      "tokens_identity": {
+        "shape": [
+          1,
+          119
+        ],
+        "dtype": "torch.int64",
+        "sha256": "b17dbfe5d098a435fb3330bad7ec1c15c69b802218a6c1fa570e40e0c7fbef7b"
+      },
+      "shared_fallback_forwards": {},
+      "comparison_eligible": false
+    },
+    {
+      "case_id": "structure_006",
+      "split": "structure_only",
+      "policies": {
+        "b0": {
+          "selection": {
+            "status": "noop",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Greta takes the proposal to Yusuf before dawn, with Jonas bringing the roster to Wanda.",
+          "legacy_score": 1.0,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Greta",
+                "action": "take",
+                "theme": "proposal",
+                "recipient": "Yusuf",
+                "bound_agent": "greta",
+                "bound_recipient": "yusuf",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Jonas",
+                "action": "bring",
+                "theme": "roster",
+                "recipient": "Wanda",
+                "bound_agent": "jonas",
+                "bound_recipient": "wanda",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": true,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 1603,
+            "edited_winner": 1603,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                107
+              ],
+              "dtype": "torch.int64",
+              "sha256": "b27202a55dc8892c845cac2dc6fb2854f996cff0e4aa51e9758ab1cb84a30632"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "b94dce563dac1473945016b7bb2dcd33774edc01842ffd0bd183e4cfa7bc8817",
+            "b94dce563dac1473945016b7bb2dcd33774edc01842ffd0bd183e4cfa7bc8817"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            1603,
+            39493,
+            11,
+            449,
+            69186,
+            12967,
+            279,
+            22162,
+            311,
+            468,
+            10018,
+            13
+          ],
+          "first_token_id": 1603,
+          "token_id_at_comparison": 1603,
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 11,
+              "completed": 11
+            }
+          },
+          "production_apply_allowed": false,
+          "total_worker_forwards": {
+            "attempted": 23,
+            "completed": 23
+          }
+        },
+        "fixed_verb_slot": {
+          "selection": {
+            "status": "fixed_recipe_unavailable",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Greta takes the proposal to Yusuf before dawn, with Jonas bringing the roster to Wanda.",
+          "legacy_score": 1.0,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Greta",
+                "action": "take",
+                "theme": "proposal",
+                "recipient": "Yusuf",
+                "bound_agent": "greta",
+                "bound_recipient": "yusuf",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Jonas",
+                "action": "bring",
+                "theme": "roster",
+                "recipient": "Wanda",
+                "bound_agent": "jonas",
+                "bound_recipient": "wanda",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": true,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 1603,
+            "edited_winner": 1603,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                107
+              ],
+              "dtype": "torch.int64",
+              "sha256": "b27202a55dc8892c845cac2dc6fb2854f996cff0e4aa51e9758ab1cb84a30632"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "b94dce563dac1473945016b7bb2dcd33774edc01842ffd0bd183e4cfa7bc8817",
+            "b94dce563dac1473945016b7bb2dcd33774edc01842ffd0bd183e4cfa7bc8817"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            1603,
+            39493,
+            11,
+            449,
+            69186,
+            12967,
+            279,
+            22162,
+            311,
+            468,
+            10018,
+            13
+          ],
+          "first_token_id": 1603,
+          "token_id_at_comparison": 1603,
+          "forwards": {},
+          "production_apply_allowed": false,
+          "reused_baseline": true,
+          "total_worker_forwards": {
+            "attempted": 9,
+            "completed": 9
+          }
+        }
+      },
+      "calibration_matrix": [],
+      "setup_forwards": {
+        "setup": {
+          "attempted": 9,
+          "completed": 9
+        }
+      },
+      "prefix": " Greta takes the proposal to Yusuf",
+      "boundary_found": true,
+      "tokens_identity": {
+        "shape": [
+          1,
+          107
+        ],
+        "dtype": "torch.int64",
+        "sha256": "b27202a55dc8892c845cac2dc6fb2854f996cff0e4aa51e9758ab1cb84a30632"
+      },
+      "comparison_eligible": true,
+      "shared_setup_forwards": {
+        "setup": {
+          "attempted": 9,
+          "completed": 9
+        }
+      },
+      "verb_slot_audit": {
+        "observed_tokens": 12,
+        "plan": null,
+        "legacy_plan": null
+      }
+    },
+    {
+      "case_id": "structure_007",
+      "split": "structure_only",
+      "policies": {
+        "b0": {
+          "selection": {
+            "status": "noop",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Tilda sends the ticket to Kira before dusk, while Pablo brings the drawing to Boris.",
+          "legacy_score": 1.0,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Tilda",
+                "action": "send",
+                "theme": "ticket",
+                "recipient": "Kira",
+                "bound_agent": "tilda",
+                "bound_recipient": "kira",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Pablo",
+                "action": "bring",
+                "theme": "drawing",
+                "recipient": "Boris",
+                "bound_agent": "pablo",
+                "bound_recipient": "boris",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": true,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 1603,
+            "edited_winner": 1603,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                111
+              ],
+              "dtype": "torch.int64",
+              "sha256": "72c98c2ded7793c897db030867eb22c656375ad724ea14e5f194a797fbe061ad"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "c04191e04e5ad3d76e4a30672bfe0518eeead25ad74042152385429d6c84b869",
+            "c04191e04e5ad3d76e4a30672bfe0518eeead25ad74042152385429d6c84b869"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            1603,
+            93985,
+            11,
+            1418,
+            53863,
+            12716,
+            279,
+            13633,
+            311,
+            52771,
+            13
+          ],
+          "first_token_id": 1603,
+          "token_id_at_comparison": 1603,
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 10,
+              "completed": 10
+            }
+          },
+          "production_apply_allowed": false,
+          "total_worker_forwards": {
+            "attempted": 22,
+            "completed": 22
+          }
+        },
+        "fixed_verb_slot": {
+          "selection": {
+            "status": "fixed_recipe_unavailable",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Tilda sends the ticket to Kira before dusk, while Pablo brings the drawing to Boris.",
+          "legacy_score": 1.0,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Tilda",
+                "action": "send",
+                "theme": "ticket",
+                "recipient": "Kira",
+                "bound_agent": "tilda",
+                "bound_recipient": "kira",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Pablo",
+                "action": "bring",
+                "theme": "drawing",
+                "recipient": "Boris",
+                "bound_agent": "pablo",
+                "bound_recipient": "boris",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": true,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 1603,
+            "edited_winner": 1603,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                111
+              ],
+              "dtype": "torch.int64",
+              "sha256": "72c98c2ded7793c897db030867eb22c656375ad724ea14e5f194a797fbe061ad"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "c04191e04e5ad3d76e4a30672bfe0518eeead25ad74042152385429d6c84b869",
+            "c04191e04e5ad3d76e4a30672bfe0518eeead25ad74042152385429d6c84b869"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            1603,
+            93985,
+            11,
+            1418,
+            53863,
+            12716,
+            279,
+            13633,
+            311,
+            52771,
+            13
+          ],
+          "first_token_id": 1603,
+          "token_id_at_comparison": 1603,
+          "forwards": {},
+          "production_apply_allowed": false,
+          "reused_baseline": true,
+          "total_worker_forwards": {
+            "attempted": 9,
+            "completed": 9
+          }
+        }
+      },
+      "calibration_matrix": [],
+      "setup_forwards": {
+        "setup": {
+          "attempted": 9,
+          "completed": 9
+        }
+      },
+      "prefix": " Tilda sends the ticket to Kira",
+      "boundary_found": true,
+      "tokens_identity": {
+        "shape": [
+          1,
+          111
+        ],
+        "dtype": "torch.int64",
+        "sha256": "72c98c2ded7793c897db030867eb22c656375ad724ea14e5f194a797fbe061ad"
+      },
+      "comparison_eligible": true,
+      "shared_setup_forwards": {
+        "setup": {
+          "attempted": 9,
+          "completed": 9
+        }
+      },
+      "verb_slot_audit": {
+        "observed_tokens": 11,
+        "plan": null,
+        "legacy_plan": null
+      }
+    },
+    {
+      "case_id": "structure_008",
+      "split": "structure_only",
+      "policies": {
+        "b0": {
+          "selection": {
+            "status": "noop",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Yusuf sends Lars the drawing to Stefan before supper with the ticket to Ugo.",
+          "legacy_score": 0.938889,
+          "constraint_violations": [
+            "missing_terms"
+          ],
+          "missing_terms_lexical": [],
+          "constraints_ok": false,
+          "single_sentence_ok": true,
+          "role_status": "unknown",
+          "role_unknown_reasons": [
+            "incomplete_frame:send",
+            "incomplete_frame:take"
+          ],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Yusuf",
+                "action": "send",
+                "theme": "ticket",
+                "recipient": "Ugo",
+                "bound_agent": "yusuf",
+                "bound_recipient": null,
+                "bound_recipient_mode": null,
+                "theme_in_action_clause": false,
+                "status": "partially_bound"
+              },
+              {
+                "agent": "Lars",
+                "action": "take",
+                "theme": "drawing",
+                "recipient": "Stefan",
+                "bound_agent": null,
+                "bound_recipient": null,
+                "status": "action_missing"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": false,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": false,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [
+            "take"
+          ],
+          "forbidden": [],
+          "recorded_rule_pass": false,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 1603,
+            "edited_winner": 1603,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                105
+              ],
+              "dtype": "torch.int64",
+              "sha256": "ac1f6b7751d960df20e84700a6b3df95247c5a0e6a9f999c49e97c5123a7a674"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "547bbeb3317ca470d8fe359bace3495325d4a7d4cf599d63050b2948f443c14a",
+            "547bbeb3317ca470d8fe359bace3495325d4a7d4cf599d63050b2948f443c14a"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            1603,
+            87117,
+            449,
+            279,
+            11989,
+            311,
+            549,
+            3427,
+            13
+          ],
+          "first_token_id": 1603,
+          "token_id_at_comparison": 1603,
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 8,
+              "completed": 8
+            }
+          },
+          "production_apply_allowed": false,
+          "total_worker_forwards": {
+            "attempted": 20,
+            "completed": 20
+          }
+        },
+        "fixed_verb_slot": {
+          "selection": {
+            "status": "fixed_recipe_unavailable",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Yusuf sends Lars the drawing to Stefan before supper with the ticket to Ugo.",
+          "legacy_score": 0.938889,
+          "constraint_violations": [
+            "missing_terms"
+          ],
+          "missing_terms_lexical": [],
+          "constraints_ok": false,
+          "single_sentence_ok": true,
+          "role_status": "unknown",
+          "role_unknown_reasons": [
+            "incomplete_frame:send",
+            "incomplete_frame:take"
+          ],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Yusuf",
+                "action": "send",
+                "theme": "ticket",
+                "recipient": "Ugo",
+                "bound_agent": "yusuf",
+                "bound_recipient": null,
+                "bound_recipient_mode": null,
+                "theme_in_action_clause": false,
+                "status": "partially_bound"
+              },
+              {
+                "agent": "Lars",
+                "action": "take",
+                "theme": "drawing",
+                "recipient": "Stefan",
+                "bound_agent": null,
+                "bound_recipient": null,
+                "status": "action_missing"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": false,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": false,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [
+            "take"
+          ],
+          "forbidden": [],
+          "recorded_rule_pass": false,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 1603,
+            "edited_winner": 1603,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                105
+              ],
+              "dtype": "torch.int64",
+              "sha256": "ac1f6b7751d960df20e84700a6b3df95247c5a0e6a9f999c49e97c5123a7a674"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "547bbeb3317ca470d8fe359bace3495325d4a7d4cf599d63050b2948f443c14a",
+            "547bbeb3317ca470d8fe359bace3495325d4a7d4cf599d63050b2948f443c14a"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            1603,
+            87117,
+            449,
+            279,
+            11989,
+            311,
+            549,
+            3427,
+            13
+          ],
+          "first_token_id": 1603,
+          "token_id_at_comparison": 1603,
+          "forwards": {},
+          "production_apply_allowed": false,
+          "reused_baseline": true,
+          "total_worker_forwards": {
+            "attempted": 9,
+            "completed": 9
+          }
+        }
+      },
+      "calibration_matrix": [],
+      "setup_forwards": {
+        "setup": {
+          "attempted": 9,
+          "completed": 9
+        }
+      },
+      "prefix": " Yusuf sends Lars the drawing to Stefan",
+      "boundary_found": true,
+      "tokens_identity": {
+        "shape": [
+          1,
+          105
+        ],
+        "dtype": "torch.int64",
+        "sha256": "ac1f6b7751d960df20e84700a6b3df95247c5a0e6a9f999c49e97c5123a7a674"
+      },
+      "comparison_eligible": true,
+      "shared_setup_forwards": {
+        "setup": {
+          "attempted": 9,
+          "completed": 9
+        }
+      },
+      "verb_slot_audit": {
+        "observed_tokens": 9,
+        "plan": null,
+        "legacy_plan": null
+      }
+    },
+    {
+      "case_id": "structure_009",
+      "split": "structure_only",
+      "policies": {
+        "b0": {
+          "status": "ok",
+          "output": " Ugo gives Edda the voucher before supper, while Pablo sends Ilse the blueprint.",
+          "legacy_score": 1.0,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Ugo",
+                "action": "give",
+                "theme": "voucher",
+                "recipient": "Edda",
+                "bound_agent": "ugo",
+                "bound_recipient": "edda",
+                "bound_recipient_mode": "double_object",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Pablo",
+                "action": "send",
+                "theme": "blueprint",
+                "recipient": "Ilse",
+                "bound_agent": "pablo",
+                "bound_recipient": "ilse",
+                "bound_recipient_mode": "double_object",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": true,
+          "command": null,
+          "forwards": {},
+          "production_apply_allowed": false,
+          "reused_baseline": true,
+          "selection": {
+            "status": "no_eligible_boundary",
+            "provider_calls": 0
+          }
+        },
+        "fixed_verb_slot": {
+          "status": "ok",
+          "output": " Ugo gives Edda the voucher before supper, while Pablo sends Ilse the blueprint.",
+          "legacy_score": 1.0,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Ugo",
+                "action": "give",
+                "theme": "voucher",
+                "recipient": "Edda",
+                "bound_agent": "ugo",
+                "bound_recipient": "edda",
+                "bound_recipient_mode": "double_object",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Pablo",
+                "action": "send",
+                "theme": "blueprint",
+                "recipient": "Ilse",
+                "bound_agent": "pablo",
+                "bound_recipient": "ilse",
+                "bound_recipient_mode": "double_object",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": true,
+          "command": null,
+          "forwards": {},
+          "production_apply_allowed": false,
+          "reused_baseline": true,
+          "selection": {
+            "status": "no_eligible_boundary",
+            "provider_calls": 0
+          }
+        }
+      },
+      "calibration_matrix": [],
+      "setup_forwards": {
+        "setup": {
+          "attempted": 18,
+          "completed": 18
+        }
+      },
+      "prefix": " Ugo gives Edda the voucher before supper, while Pablo sends Ilse the blueprint.",
+      "boundary_found": false,
+      "tokens_identity": {
+        "shape": [
+          1,
+          119
+        ],
+        "dtype": "torch.int64",
+        "sha256": "0a1275d1940791225bac47c21d8b814fc44d7513f5599e479199d6041e78787d"
+      },
+      "shared_fallback_forwards": {},
+      "comparison_eligible": false
+    },
+    {
+      "case_id": "structure_010",
+      "split": "structure_only",
+      "policies": {
+        "b0": {
+          "selection": {
+            "status": "noop",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Ilse sends the letter to Jonas before dusk, with Edda taking the ticket to Greta.",
+          "legacy_score": 0.938889,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Ilse",
+                "action": "send",
+                "theme": "letter",
+                "recipient": "Jonas",
+                "bound_agent": "ilse",
+                "bound_recipient": "jonas",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Edda",
+                "action": "take",
+                "theme": "ticket",
+                "recipient": "Greta",
+                "bound_agent": "edda",
+                "bound_recipient": "greta",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [
+            "required_action_covered_by_inflection:take"
+          ],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": false,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 1603,
+            "edited_winner": 1603,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                106
+              ],
+              "dtype": "torch.int64",
+              "sha256": "13b8296db2758077fe9a28ff7d9ff4ae31cada401b532e5e4d2c4ef52baee982"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "3394b9c793e56f4f9facbbf57620c2cf72fc803619bee3229097d04c6448b64b",
+            "3394b9c793e56f4f9facbbf57620c2cf72fc803619bee3229097d04c6448b64b"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            1603,
+            93985,
+            11,
+            449,
+            469,
+            72587,
+            4737,
+            279,
+            11989,
+            311,
+            480,
+            66798,
+            13
+          ],
+          "first_token_id": 1603,
+          "token_id_at_comparison": 1603,
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 12,
+              "completed": 12
+            }
+          },
+          "production_apply_allowed": false,
+          "total_worker_forwards": {
+            "attempted": 23,
+            "completed": 23
+          }
+        },
+        "fixed_verb_slot": {
+          "selection": {
+            "status": "fixed_recipe_unavailable",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Ilse sends the letter to Jonas before dusk, with Edda taking the ticket to Greta.",
+          "legacy_score": 0.938889,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Ilse",
+                "action": "send",
+                "theme": "letter",
+                "recipient": "Jonas",
+                "bound_agent": "ilse",
+                "bound_recipient": "jonas",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Edda",
+                "action": "take",
+                "theme": "ticket",
+                "recipient": "Greta",
+                "bound_agent": "edda",
+                "bound_recipient": "greta",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [
+            "required_action_covered_by_inflection:take"
+          ],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": false,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 1603,
+            "edited_winner": 1603,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                106
+              ],
+              "dtype": "torch.int64",
+              "sha256": "13b8296db2758077fe9a28ff7d9ff4ae31cada401b532e5e4d2c4ef52baee982"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "3394b9c793e56f4f9facbbf57620c2cf72fc803619bee3229097d04c6448b64b",
+            "3394b9c793e56f4f9facbbf57620c2cf72fc803619bee3229097d04c6448b64b"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            1603,
+            93985,
+            11,
+            449,
+            469,
+            72587,
+            4737,
+            279,
+            11989,
+            311,
+            480,
+            66798,
+            13
+          ],
+          "first_token_id": 1603,
+          "token_id_at_comparison": 1603,
+          "forwards": {},
+          "production_apply_allowed": false,
+          "reused_baseline": true,
+          "total_worker_forwards": {
+            "attempted": 8,
+            "completed": 8
+          }
+        }
+      },
+      "calibration_matrix": [],
+      "setup_forwards": {
+        "setup": {
+          "attempted": 8,
+          "completed": 8
+        }
+      },
+      "prefix": " Ilse sends the letter to Jonas",
+      "boundary_found": true,
+      "tokens_identity": {
+        "shape": [
+          1,
+          106
+        ],
+        "dtype": "torch.int64",
+        "sha256": "13b8296db2758077fe9a28ff7d9ff4ae31cada401b532e5e4d2c4ef52baee982"
+      },
+      "comparison_eligible": true,
+      "shared_setup_forwards": {
+        "setup": {
+          "attempted": 8,
+          "completed": 8
+        }
+      },
+      "verb_slot_audit": {
+        "observed_tokens": 13,
+        "plan": null,
+        "legacy_plan": null
+      }
+    },
+    {
+      "case_id": "structure_011",
+      "split": "structure_only",
+      "policies": {
+        "b0": {
+          "selection": {
+            "status": "noop",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Olga brings the badge to Celia before midnight, while Yusuf gives the drawing to Ugo.",
+          "legacy_score": 1.0,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Olga",
+                "action": "bring",
+                "theme": "badge",
+                "recipient": "Celia",
+                "bound_agent": "olga",
+                "bound_recipient": "celia",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Yusuf",
+                "action": "give",
+                "theme": "drawing",
+                "recipient": "Ugo",
+                "bound_agent": "yusuf",
+                "bound_recipient": "ugo",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": true,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 1603,
+            "edited_winner": 1603,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                115
+              ],
+              "dtype": "torch.int64",
+              "sha256": "1470f7a981df2cba20df19dc29f1b3824395ae13f37ce838b57fd6074e624827"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "4435e1bbcd56b1fad92633495916bc38817a34da917096d784787860faab8467",
+            "4435e1bbcd56b1fad92633495916bc38817a34da917096d784787860faab8467"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            1603,
+            33433,
+            11,
+            1418,
+            94448,
+            1739,
+            6835,
+            279,
+            13633,
+            311,
+            549,
+            3427,
+            13
+          ],
+          "first_token_id": 1603,
+          "token_id_at_comparison": 1603,
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 12,
+              "completed": 12
+            }
+          },
+          "production_apply_allowed": false,
+          "total_worker_forwards": {
+            "attempted": 24,
+            "completed": 24
+          }
+        },
+        "fixed_verb_slot": {
+          "selection": {
+            "status": "fixed_recipe_unavailable",
+            "provider_calls": 0
+          },
+          "status": "ok",
+          "output": " Olga brings the badge to Celia before midnight, while Yusuf gives the drawing to Ugo.",
+          "legacy_score": 1.0,
+          "constraint_violations": [],
+          "missing_terms_lexical": [],
+          "constraints_ok": true,
+          "single_sentence_ok": true,
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_report": {
+            "frames": [
+              {
+                "agent": "Olga",
+                "action": "bring",
+                "theme": "badge",
+                "recipient": "Celia",
+                "bound_agent": "olga",
+                "bound_recipient": "celia",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              },
+              {
+                "agent": "Yusuf",
+                "action": "give",
+                "theme": "drawing",
+                "recipient": "Ugo",
+                "bound_agent": "yusuf",
+                "bound_recipient": "ugo",
+                "bound_recipient_mode": "to_dative",
+                "theme_in_action_clause": true,
+                "status": "bound"
+              }
+            ],
+            "role_violations": [],
+            "role_binding_ok": true,
+            "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+          },
+          "joint_success": true,
+          "surface_notes": [],
+          "evaluation_scope": "structural_rescue_surface_v2",
+          "evaluator": "structural_rescue_surface_v2",
+          "missing": [],
+          "forbidden": [],
+          "recorded_rule_pass": true,
+          "state_restored": true,
+          "scheduled_apply_at_step": 0,
+          "readout": {
+            "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+            "fixed_baseline_winner": 1603,
+            "edited_winner": 1603,
+            "raw_greedy_branch_changed": false,
+            "rows": [],
+            "baseline_scope": "same_token_prefix_unedited",
+            "prefix_identity": {
+              "shape": [
+                1,
+                115
+              ],
+              "dtype": "torch.int64",
+              "sha256": "1470f7a981df2cba20df19dc29f1b3824395ae13f37ce838b57fd6074e624827"
+            },
+            "decode_step": 0
+          },
+          "baseline_repeat_max_abs_logit_delta": 0.0,
+          "baseline_logits_sha256": [
+            "4435e1bbcd56b1fad92633495916bc38817a34da917096d784787860faab8467",
+            "4435e1bbcd56b1fad92633495916bc38817a34da917096d784787860faab8467"
+          ],
+          "command": null,
+          "recipe_kind": null,
+          "recipe_component": null,
+          "runtime_telemetry": [],
+          "continuation_token_ids": [
+            1603,
+            33433,
+            11,
+            1418,
+            94448,
+            1739,
+            6835,
+            279,
+            13633,
+            311,
+            549,
+            3427,
+            13
+          ],
+          "first_token_id": 1603,
+          "token_id_at_comparison": 1603,
+          "forwards": {},
+          "production_apply_allowed": false,
+          "reused_baseline": true,
+          "total_worker_forwards": {
+            "attempted": 9,
+            "completed": 9
+          }
+        }
+      },
+      "calibration_matrix": [],
+      "setup_forwards": {
+        "setup": {
+          "attempted": 9,
+          "completed": 9
+        }
+      },
+      "prefix": " Olga brings the badge to Celia",
+      "boundary_found": true,
+      "tokens_identity": {
+        "shape": [
+          1,
+          115
+        ],
+        "dtype": "torch.int64",
+        "sha256": "1470f7a981df2cba20df19dc29f1b3824395ae13f37ce838b57fd6074e624827"
+      },
+      "comparison_eligible": true,
+      "shared_setup_forwards": {
+        "setup": {
+          "attempted": 9,
+          "completed": 9
+        }
+      },
+      "verb_slot_audit": {
+        "observed_tokens": 13,
+        "plan": null,
+        "legacy_plan": null
+      }
+    }
+  ],
+  "scope": "restored_contract_branch_pilot_not_production_or_population_efficacy",
+  "production_apply_allowed": false,
+  "elapsed_seconds": 204.086,
+  "aggregate": {
+    "structure_only": {
+      "b0": {
+        "completed_pairs": 12,
+        "eligible_pairs": 10,
+        "unavailable_boundary_cases": 2,
+        "joint_successes": 11,
+        "wins_vs_b0": 0,
+        "losses_vs_b0": 0,
+        "output_changes": 0,
+        "applied_diagnostic_edits": 0,
+        "unknown_roles": 1,
+        "selection_errors": 0
+      },
+      "fixed_verb_slot": {
+        "completed_pairs": 12,
+        "eligible_pairs": 10,
+        "unavailable_boundary_cases": 2,
+        "joint_successes": 11,
+        "wins_vs_b0": 0,
+        "losses_vs_b0": 0,
+        "output_changes": 0,
+        "applied_diagnostic_edits": 0,
+        "unknown_roles": 1,
+        "selection_errors": 0
+      }
+    }
+  },
+  "provider_calls_recorded": 0,
+  "preflight": {
+    "free_bytes": 32277172224,
+    "required_bytes": 10737418240
+  }
+}

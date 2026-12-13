@@ -92,7 +92,7 @@ def test_clause_form_gate_is_recorded_and_matches_only_the_participial_template(
 def test_verb_slot_plan_locates_the_substituted_verb_and_inflected_target():
     import torch
     pieces = {1: " before", 2: " Boris", 3: " finishes", 4: " roster"}
-    codec = SimpleNamespace(decode=lambda ids: pieces.get(ids[0], " ?"),
+    codec = SimpleNamespace(decode=lambda ids: "".join(pieces[i] for i in ids),
                             encode=lambda s: torch.tensor([5097]))
     worker = SimpleNamespace(codec=codec, _simulate_decode=lambda **kw: {
         "continuation_token_ids": [1, 2, 3, 4]})
@@ -103,6 +103,34 @@ def test_verb_slot_plan_locates_the_substituted_verb_and_inflected_target():
     assert plan["substituted_piece"] == " finishes" and plan["target_piece"] == " takes"
     worker._simulate_decode = lambda **kw: {"continuation_token_ids": [1, 2, 4]}
     assert v2.verb_slot_plan(worker, task) is None
+
+
+@pytest.mark.parametrize("agent,parts", [("Boris", [" Boris"]), ("Celia", [" C", "elia"]),
+                                        ("Ugo", [" U", "go"]), ("Ugo", [" U", "g", "o"])])
+def test_slot_follows_the_whole_agent_and_preserves_actual_ids(agent, parts):
+    import torch
+    pieces = [" before", " lunch", ",", " while", *parts, " finishes", " the", " proposal"]
+    ids = list(range(len(pieces)))
+    codec = SimpleNamespace(decode=lambda seq: "".join(pieces[i] for i in seq),
+                            encode=lambda s: torch.tensor([5097] if s == " takes" else [1, 2]))
+    worker = SimpleNamespace(codec=codec, _simulate_decode=Mock(return_value={"continuation_token_ids": ids}))
+    task = SimpleNamespace(case=SimpleNamespace(frames=[(), (agent, "take")]))
+    plan = v2.verb_slot_plan(worker, task)
+    assert plan["pre_roll_token_ids"] == ids[:-3] and plan["apply_at_step"] == 4 + len(parts)
+    assert plan["target_token_id"] == 5097 and plan["substituted_piece"] == " finishes"
+    assert (v2.verb_slot_plan(worker, task, legacy_verb_slot=True) is None) == (len(parts) > 1)
+    task.case.frames[1] = (agent, "bring")
+    assert v2.verb_slot_plan(worker, task) is None
+
+
+@pytest.mark.parametrize("parts", [
+    [" Hugo", " finishes"], [" U", "go", "ne", " finishes"], [" Ugo", "'s", " finishes"],
+    [" Ugo", " gives", " to", " Vera", " finishes"], [" Ugo", " and", " Ugo", " finishes"],
+    [" Ugo", " finish", "es"], [" Ugo", " finish", "ing"], [" Ugo", " before", " lunch"],
+])
+def test_slot_rejects_partial_or_ambiguous_bindings(parts):
+    codec = SimpleNamespace(decode=lambda seq: "".join(parts[i] for i in seq))
+    assert v2.locate_verb_slot(codec, list(range(len(parts))), "Ugo") is None
 
 
 def test_b0_preview_reuses_lookahead_even_without_a_verb_slot_and_excludes_evaluation():
@@ -166,6 +194,8 @@ def test_preview_study_freezes_screen_selection_and_checkpoint(tmp_path):
 def test_verb_slot_manifest_records_the_rule_and_its_own_policy():
     vs = v2.manifest(verb_slot=True)
     assert vs["verb_slot_rule"] == v2.VERB_SLOT_RULE and "fixed_verb_slot" in vs["policies"]
+    assert vs["verb_slot_locator"] == v2.SPAN_LOCATOR
+    assert vs["verb_slot_action_forms"] == [v2.VERB_SLOT_ACTION_FORMS]
     assert vs["version"].endswith("_clauseform_verbslot")
     assert "verb_slot_rule" not in v2.manifest(clause_form=True)
 

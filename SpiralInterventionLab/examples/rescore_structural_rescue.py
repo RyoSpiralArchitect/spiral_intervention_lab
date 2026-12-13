@@ -25,7 +25,15 @@ def task_from(row):
     return task
 
 
-def rescore(path: Path) -> dict:
+def completed_arm(result: dict, *, screen: bool) -> bool:
+    # Legacy B0 screens have no selection and may predate branch status.
+    status = result.get("status", "ok" if screen else None)
+    selection = result.get("selection", {}).get("status")
+    return (status == "ok" and result.get("state_restored") is not False
+            and (selection in COMPLETED_CHOICES or (screen and selection is None)))
+
+
+def load_run(path: Path):
     manifest, results = ((path / name).read_bytes() for name in ("manifest.json", "results.json"))
     m, r = json.loads(manifest), json.loads(results)
     if sha(manifest) != r["manifest_sha256"] or r["status"] != "complete":
@@ -36,6 +44,15 @@ def rescore(path: Path) -> dict:
     if len(set(keys)) != len(keys) or keys != [item["case_id"] for item in observed]:
         raise ValueError("cohort mismatch; never drop or replace cases")
     policies = ["b0"] if screen else r["policies_requested"]
+    if (not screen and m["policies"] != policies) or len(set(policies)) != len(policies):
+        raise ValueError("policies differ from the frozen study")
+    identity = {"run": path.name, "manifest_sha256": sha(manifest), "results_sha256": sha(results)}
+    return identity, m, r, frozen, observed, policies
+
+
+def rescore(path: Path) -> dict:
+    identity, m, _, frozen, observed, policies = load_run(path)
+    screen = "candidates" in m
     counts = {arm: Counter() for arm in policies}
     records = []
     for case, row in zip(frozen, observed, strict=True):
@@ -45,11 +62,7 @@ def rescore(path: Path) -> dict:
             raise ValueError("incomplete policy set")
         scores = {}
         for arm, result in arms.items():
-            # Legacy B0 screens have no selection and may predate branch status.
-            status = result.get("status", "ok" if screen else None)
-            selection = result.get("selection", {}).get("status")
-            if (status != "ok" or result.get("state_restored") is False
-                    or (selection not in COMPLETED_CHOICES and not (screen and selection is None))):
+            if not completed_arm(result, screen=screen):
                 raise ValueError(f"invalid arm for rescore: {case['case_id']}:{arm}")
             output = result["output"]
             v2 = evaluate_v2(task, output)
@@ -66,8 +79,7 @@ def rescore(path: Path) -> dict:
                                                   and not score["v2"]["joint_success"]))
         records.append({"case_id": case["case_id"], "prompt_sha256": case["prompt_sha256"],
                         "boundary_found": row["boundary_found"], "arms": scores})
-    return {"run": path.name, "manifest_sha256": sha(manifest), "results_sha256": sha(results),
-            "summary": counts, "cases": records}
+    return {**identity, "summary": counts, "cases": records}
 
 
 def main(argv=None):

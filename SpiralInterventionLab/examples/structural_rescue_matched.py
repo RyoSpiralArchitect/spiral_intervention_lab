@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections import Counter
 from contextlib import contextmanager
 from dataclasses import replace
+import hashlib
 import json
 import re
 import time
@@ -13,6 +14,7 @@ from ..tasks.structural_rescue_eval import FORMS, VERSION
 from ..tasks.structural_rescue_generator import DEADLINES, NAMES, OBJECTS, VERBS_V3, candidate_rows, generate
 
 ARMS = ("b0", "fixed_routed", "controller", "b1")
+CONTROL_ARMS = ("b0", "fixed_verb_slot")
 SEED, COUNT = 20261201, 12
 FAMILIES = ("participle_second", "relative_agent")
 HINT_PROMPT = ("Give one short English instruction about sentence structure to a writer continuing "
@@ -49,6 +51,21 @@ def manifest(checkpoint, profile, selector_prompt, contract, caps):
             "analysis": "paired_controller_vs_fixed_and_b1_by_b0_pass_fail; no_boundary_separate",
             "scope": "surface_joint_success_small_same_family_pilot_not_general_efficacy",
             "production_apply_allowed": False}
+
+
+def control_manifest(checkpoint, profile, contract, caps, locator, lookahead):
+    """Privileged positive control. Never enter the four-arm selection packet."""
+    return {"version": "matched_verb_control_v1", "evaluator": VERSION,
+            "cases": candidate_rows(cases()), "case_seed": SEED, "families": FAMILIES,
+            "selection": "unfiltered_generated_order_no_b0_screen_no_replacements",
+            "checkpoint_sha256": checkpoint, "run": {**profile, "controller_model": None},
+            "policies": CONTROL_ARMS, "max_total_calls": 0, "production_apply_allowed": False,
+            "boundary_rule": "first_generated_to_plus_any_complete_name_from_public_roster_by_token_32",
+            "contract": contract, "forward_caps": caps, "disk_floor_gib": 10,
+            "max_generated_tokens": 64, "verb_slot_locator": locator, "lookahead_max_tokens": lookahead,
+            "target": "privileged_frame2_action_plus_s_single_token",
+            "unavailable": "reuse_b0_no_edit_no_replacement",
+            "analysis": "same_boundary_and_b0_only_not_controller_performance"}
 
 
 def advice(packet, provider):
@@ -112,3 +129,57 @@ def paired(rows):
             counts[group + ":" + outcome] += 1
         result[competitor] = counts
     return result
+
+
+def recovery_input(path, spec):
+    """Resume only the first-case B1 OOM or its completed, API-free repair."""
+    source = (path / "manifest.json").read_bytes()
+    results = (path / "results.json").read_bytes()
+    parent, report = json.loads(source), json.loads(results)
+    digest = hashlib.sha256(source).hexdigest()
+    previous = parent.pop("recovery", None)
+    old_code = parent.pop("implementation_sha256")
+    current = {k: v for k, v in spec.items() if k != "implementation_sha256"}
+    if (report["manifest_sha256"] != digest or parent != json.loads(json.dumps(current))
+            or report["checkpoint_sha256_verified"] != parent["checkpoint_sha256"]
+            or report["provider_calls_recorded"] != 2 or len(report["cases"]) != 1
+            or report["production_apply_allowed"] is not False):
+        raise ValueError("incompatible recovery study")
+    row = report["cases"][0]
+    arms = row["policies"]
+    if (row["case_id"] != parent["cases"][0]["case_id"] or set(arms) != set(ARMS)
+            or not row["comparison_eligible"] or not row["boundary_found"]
+            or any(arms[k]["status"] != "ok" or not arms[k]["state_restored"] for k in ARMS[:-1])
+            or any(arms[k]["selection"]["status"] != "selected"
+                   or arms[k]["selection"]["provider_calls"] != 1 for k in ("controller", "b1"))
+            or len({arms[k]["observation_sha256"] for k in ARMS}) != 1):
+        raise ValueError("expected three completed arms and both provider choices")
+    b1 = arms["b1"]
+    if previous is None:
+        if (report["status"] != "error" or b1["status"] != "error"
+                or "MPS backend out of memory" not in b1["error"]
+                or json.loads(b1["selection"]["response"])["hint"].strip() != b1["prompt_hint"]
+                or not b1["prompt_hint"]):
+            raise ValueError("only a saved B1 choice interrupted by MPS OOM can be replayed")
+        mode = "repair_b1_only"
+    else:
+        if (previous["mode"] != "repair_b1_only" or report["status"] != "b1_recovered"
+                or old_code != spec["implementation_sha256"] or b1["status"] != "ok"
+                or not b1["state_restored"] or not row["recovery_alignment_verified"]):
+            raise ValueError("verified B1 recovery required before continuing")
+        mode = "continue_after_repair"
+    binding = {"mode": mode, "parent_manifest_sha256": digest,
+               "parent_results_sha256": hashlib.sha256(results).hexdigest(),
+               "prior_provider_calls": 2, "max_new_provider_calls": 0 if previous is None else COUNT * 2 - 2,
+               "cache_policy": "no_activation_copies_after_measured_position",
+               "previous_elapsed_seconds": report["elapsed_seconds"]}
+    return binding, row
+
+
+def verify_recovery_alignment(prior, row, packet, raw_logits_hash):
+    expected = prior["policies"]["b0"]
+    if (any(row[k] != prior[k] for k in ("case_id", "prefix", "tokens_identity", "recipe_ids"))
+            or hashlib.sha256(json.dumps(packet, sort_keys=True).encode()).hexdigest()
+            != expected["observation_sha256"]
+            or expected["baseline_logits_sha256"] != [raw_logits_hash] * 2):
+        raise ValueError("cannot reuse choices across mismatched prefix, observation or B0 logits")

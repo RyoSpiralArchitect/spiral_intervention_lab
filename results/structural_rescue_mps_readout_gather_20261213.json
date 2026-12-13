@@ -1,0 +1,35 @@
+{
+  "scope": "synthetic_fp16_transposed_readout_single_token_no_worker_no_provider",
+  "device": "mps",
+  "layout": "zeros([128256, 3072]).T; token column 11 set to ones",
+  "memory_fraction": 0.7,
+  "probe_sha256": "1a07fed82e96f0132b443358bf45392f59a8be07f9d44e76fb4d520ed79cc09f",
+  "compiler_sha256": "dee6525b5bd40269d51aea682bb25c81d39c19d0125321c282390f67ce9668f7",
+  "commands": [
+    "env PYTHONNOUSERSITE=1 python3 -B -m scripts.probe_readout_gather columns",
+    "env PYTHONNOUSERSITE=1 python3 -B -m scripts.probe_readout_gather compiler"
+  ],
+  "measurements": [
+    {
+      "driver_before_bytes": 798457856,
+      "driver_delta_after_sync_bytes": 788529152,
+      "driver_delta_at_return_bytes": 788529152,
+      "exact": true,
+      "layout": "columns",
+      "live_delta_after_sync_bytes": 6144,
+      "torch": "2.12.1",
+      "weight_bytes": 788004864
+    },
+    {
+      "driver_before_bytes": 798457856,
+      "driver_delta_after_sync_bytes": 0,
+      "driver_delta_at_return_bytes": 0,
+      "exact": true,
+      "layout": "compiler",
+      "live_delta_after_sync_bytes": 6144,
+      "torch": "2.12.1",
+      "weight_bytes": 788004864
+    }
+  ],
+  "limitations": "Driver deltas are not peak memory; no full model replay, no attribution of the OOM to a single operation."
+}

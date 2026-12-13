@@ -165,7 +165,9 @@ def test_legacy_manifest_bytes_are_preserved_and_syntax_condition_is_versioned()
     args = {"case_set": case_set, "datasheet": True, "cap": 0.12, "clause_form": True}
     assert hashlib.sha256(v2.manifest_bytes(**args)).hexdigest() == "9f74396eceb0e73b97592d69bc1ac0453a79ae1df0cbc15ec976829081e470dd"
     # The frozen verb_slot run manifest (results/structural_rescue_verbslot_ds_v3_20261109_r2).
-    assert hashlib.sha256(v2.manifest_bytes(**args, verb_slot=True)).hexdigest() == "d2bff070c7f7d536b1690102083c2ecc8aca64998454578cd31b7eda6cbd898e"
+    old_slots = v2.manifest_bytes(**args, verb_slot=True, legacy_verb_slot=True)
+    assert hashlib.sha256(old_slots).hexdigest() == "d2bff070c7f7d536b1690102083c2ecc8aca64998454578cd31b7eda6cbd898e"
+    assert old_slots != v2.manifest_bytes(**args, verb_slot=True)
     changed = {"version", "controller_system_prompt_sha256", "controller_clause_form_gate",
                "clause_form_applicability_rule"}
     for extra in ({}, {"verb_slot": True}):
