@@ -73,3 +73,39 @@ def test_freeze_and_first_failure_are_not_overwritten(tmp_path, monkeypatch):
     with pytest.raises(FileExistsError):
         study.main(run)
     assert (out / "results.json").read_bytes() == first
+
+
+def test_archived_formats_are_paired_and_rescore_without_model_or_provider():
+    directory = study.replay.ROOT / "results/structure_b1_formats_20261213"
+    manifest = (directory / "manifest.json").read_bytes()
+    plan = json.loads(manifest)
+    receipt = json.loads((directory / "results.json").read_bytes())
+    assert receipt["manifest_sha256"] == hashlib.sha256(manifest).hexdigest()
+    assert receipt["status"] == "complete" and receipt["provider_calls"] == 0
+    assert receipt["checkpoint_sha256_verified"] == plan["checkpoint_sha256"]
+    spec, original = study.replay.source_study()
+    assert plan["source_sha256"] == study.replay.RECEIPT
+    assert plan["replay_sha256"] == study.replay.sha(study.REFERENCE)
+    assert plan["excluded"] == [{"case_id": "structure_001", "reason": "no_validated_hint"}]
+    assert [c["case_id"] for c in plan["cases"]] == ["structure_000", "structure_002"]
+    assert plan["order"] == list(study.FORMATS) and plan["templates"] == study.FORMATS
+    for case, row in zip(plan["cases"], receipt["cases"], strict=True):
+        assert row["case_id"] == case["case_id"] and list(row["arms"]) == plan["order"]
+        source = next(r for r in original["cases"] if r["case_id"] == case["case_id"])
+        assert case["hint"] == source["policies"]["b1"]["prompt_hint"]
+        assert row["setup"]["prefix"] == source["tokens_identity"] == case["inputs"]["b0"]
+        frozen = next(c for c in spec["cases"] if c["case_id"] == case["case_id"])
+        task = study.bench.SurfaceV2Env(study.task_from(frozen).case)
+        task.reset(0)
+        for name, arm in row["arms"].items():
+            assert arm["status"] == "ok" and arm["state_restored"]
+            assert arm["input"] == case["inputs"][name]
+            assert all(v["attempted"] == v["completed"] for v in arm["forwards"].values())
+            checks = study.diagnostics(case["prefix"], case["hint"], arm["output"])
+            checks.update(case["controls"].get(name, {}))
+            assert all(arm[k] == value for k, value in checks.items())
+            score = task.evaluate(arm["output"])
+            for key in ("joint_success", "role_status", "constraint_violations", "missing", "forbidden"):
+                assert score[key] == arm[key]
+        assert len({row["arms"][k]["added_tokens"] for k in ("original", "space", "answer_tag")}) == 1
+    assert study.summarize(receipt["cases"]) == receipt["summary"]
