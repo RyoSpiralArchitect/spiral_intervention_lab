@@ -1,0 +1,362 @@
+{
+  "status": "complete",
+  "scope": "offline_memory_diagnostic_not_efficacy",
+  "case_id": "structure_002",
+  "source_sha256": "901726ecbb58f049517fd315981e02c1251ca603f0914e2e15764f06f7b9f5b0",
+  "provider_calls": 0,
+  "torch": "2.12.1",
+  "wall_seconds": 900,
+  "samples": [
+    {
+      "stage": "setup",
+      "tokens": 99,
+      "transient": false,
+      "allocated_bytes": 8287943168,
+      "driver_bytes": 8501559296,
+      "cache_elements": 188584011
+    },
+    {
+      "stage": "setup",
+      "tokens": 100,
+      "transient": false,
+      "allocated_bytes": 8489713664,
+      "driver_bytes": 9048932352,
+      "cache_elements": 190623300
+    },
+    {
+      "stage": "setup",
+      "tokens": 101,
+      "transient": false,
+      "allocated_bytes": 8532598784,
+      "driver_bytes": 9619374080,
+      "cache_elements": 192665277
+    },
+    {
+      "stage": "setup",
+      "tokens": 102,
+      "transient": false,
+      "allocated_bytes": 8627873792,
+      "driver_bytes": 10164649984,
+      "cache_elements": 194709942
+    },
+    {
+      "stage": "setup",
+      "tokens": 103,
+      "transient": false,
+      "allocated_bytes": 8692244480,
+      "driver_bytes": 11582341120,
+      "cache_elements": 196757295
+    },
+    {
+      "stage": "setup",
+      "tokens": 104,
+      "transient": false,
+      "allocated_bytes": 8778610944,
+      "driver_bytes": 11859197952,
+      "cache_elements": 198807336
+    },
+    {
+      "stage": "setup",
+      "tokens": 105,
+      "transient": false,
+      "allocated_bytes": 8830108416,
+      "driver_bytes": 12152815616,
+      "cache_elements": 200860065
+    },
+    {
+      "stage": "setup",
+      "tokens": 106,
+      "transient": false,
+      "allocated_bytes": 8903470592,
+      "driver_bytes": 12454821888,
+      "cache_elements": 202915482
+    },
+    {
+      "stage": "setup",
+      "tokens": 107,
+      "transient": false,
+      "allocated_bytes": 8946568960,
+      "driver_bytes": 12748439552,
+      "cache_elements": 204973587
+    },
+    {
+      "stage": "setup",
+      "tokens": 108,
+      "transient": false,
+      "allocated_bytes": 9016152320,
+      "driver_bytes": 14291959808,
+      "cache_elements": 207034380
+    },
+    {
+      "stage": "setup",
+      "tokens": 109,
+      "transient": false,
+      "allocated_bytes": 8987995392,
+      "driver_bytes": 11708284928,
+      "cache_elements": 209097861
+    },
+    {
+      "stage": "setup",
+      "tokens": 110,
+      "transient": false,
+      "allocated_bytes": 9079756544,
+      "driver_bytes": 12010291200,
+      "cache_elements": 211164030
+    },
+    {
+      "stage": "setup",
+      "tokens": 111,
+      "transient": false,
+      "allocated_bytes": 9075472896,
+      "driver_bytes": 12303908864,
+      "cache_elements": 213232887
+    },
+    {
+      "stage": "setup",
+      "tokens": 112,
+      "transient": false,
+      "allocated_bytes": 9144498688,
+      "driver_bytes": 12605915136,
+      "cache_elements": 215304432
+    },
+    {
+      "stage": "setup",
+      "tokens": 113,
+      "transient": false,
+      "allocated_bytes": 9140547584,
+      "driver_bytes": 12900581376,
+      "cache_elements": 217378665
+    },
+    {
+      "stage": "setup",
+      "tokens": 114,
+      "transient": false,
+      "allocated_bytes": 9215957760,
+      "driver_bytes": 13227753472,
+      "cache_elements": 219455586
+    },
+    {
+      "stage": "setup",
+      "tokens": 115,
+      "transient": false,
+      "allocated_bytes": 8553791232,
+      "driver_bytes": 11239669760,
+      "cache_elements": 221535195
+    },
+    {
+      "stage": "setup",
+      "tokens": 116,
+      "transient": false,
+      "allocated_bytes": 8914776064,
+      "driver_bytes": 11474567168,
+      "cache_elements": 223617492
+    },
+    {
+      "stage": "setup",
+      "tokens": 117,
+      "transient": false,
+      "allocated_bytes": 8991354112,
+      "driver_bytes": 11801739264,
+      "cache_elements": 225702477
+    },
+    {
+      "stage": "setup",
+      "tokens": 117,
+      "transient": false,
+      "allocated_bytes": 9786649088,
+      "driver_bytes": 12145672192,
+      "cache_elements": 225702477
+    },
+    {
+      "stage": "b0",
+      "tokens": 117,
+      "transient": true,
+      "allocated_bytes": 8455704576,
+      "driver_bytes": 12145672192,
+      "cache_elements": 0
+    },
+    {
+      "stage": "b0",
+      "tokens": 117,
+      "transient": true,
+      "allocated_bytes": 8455704576,
+      "driver_bytes": 12145672192,
+      "cache_elements": 0
+    },
+    {
+      "stage": "b0",
+      "tokens": 117,
+      "transient": true,
+      "allocated_bytes": 8455704576,
+      "driver_bytes": 12145672192,
+      "cache_elements": 0
+    },
+    {
+      "stage": "b1",
+      "tokens": 139,
+      "transient": true,
+      "allocated_bytes": 8476151552,
+      "driver_bytes": 12166660096,
+      "cache_elements": 0
+    },
+    {
+      "stage": "b1",
+      "tokens": 139,
+      "transient": true,
+      "allocated_bytes": 8476151552,
+      "driver_bytes": 12166660096,
+      "cache_elements": 0
+    },
+    {
+      "stage": "b1",
+      "tokens": 139,
+      "transient": true,
+      "allocated_bytes": 8476151552,
+      "driver_bytes": 12166660096,
+      "cache_elements": 0
+    },
+    {
+      "stage": "b1",
+      "tokens": 140,
+      "transient": true,
+      "allocated_bytes": 8477442560,
+      "driver_bytes": 12175065088,
+      "cache_elements": 0
+    },
+    {
+      "stage": "b1",
+      "tokens": 141,
+      "transient": true,
+      "allocated_bytes": 8477368064,
+      "driver_bytes": 12175081472,
+      "cache_elements": 0
+    },
+    {
+      "stage": "b1",
+      "tokens": 142,
+      "transient": true,
+      "allocated_bytes": 8477442560,
+      "driver_bytes": 12183486464,
+      "cache_elements": 0
+    },
+    {
+      "stage": "b1",
+      "tokens": 143,
+      "transient": true,
+      "allocated_bytes": 8477368064,
+      "driver_bytes": 12183502848,
+      "cache_elements": 0
+    },
+    {
+      "stage": "b1",
+      "tokens": 144,
+      "transient": true,
+      "allocated_bytes": 8477442560,
+      "driver_bytes": 12191907840,
+      "cache_elements": 0
+    },
+    {
+      "stage": "b1",
+      "tokens": 145,
+      "transient": true,
+      "allocated_bytes": 8477368064,
+      "driver_bytes": 12191924224,
+      "cache_elements": 0
+    },
+    {
+      "stage": "b1",
+      "tokens": 146,
+      "transient": true,
+      "allocated_bytes": 8477442560,
+      "driver_bytes": 12200329216,
+      "cache_elements": 0
+    },
+    {
+      "stage": "reference",
+      "tokens": 139,
+      "transient": false,
+      "allocated_bytes": 9505410816,
+      "driver_bytes": 12651216896,
+      "cache_elements": 272252211
+    }
+  ],
+  "forwards": {
+    "setup": {
+      "setup": {
+        "attempted": 20,
+        "completed": 20
+      }
+    },
+    "b0": {
+      "diagnostic": {
+        "attempted": 3,
+        "completed": 3
+      }
+    },
+    "b1": {
+      "diagnostic": {
+        "attempted": 3,
+        "completed": 3
+      },
+      "continuation": {
+        "attempted": 7,
+        "completed": 7
+      }
+    },
+    "reference": {
+      "diagnostic": {
+        "attempted": 1,
+        "completed": 1
+      }
+    }
+  },
+  "restored": [
+    "b0",
+    "b1",
+    "reference"
+  ],
+  "code_sha256": {
+    "scripts/replay_structure_b1_cache.py": "ddc2a8bc916401124570afef80f3512fdcd22ba3b455aa0c6e225e3e942f4be5",
+    "SpiralInterventionLab/examples/structural_rescue_benchmark_v2.py": "cfb65ee27ce43b2054390a0de09b99105918f69741620710865543471bf10f13",
+    "SpiralInterventionLab/runtime/worker.py": "26e20bbbee728806560be06e9e0136b26f578c93ca86a7de4f84979efb94be80",
+    "SpiralInterventionLab/runtime/tlens_runtime.py": "abf62988e3d32eeaca0860926a52feea2cd42b70848c7c12767c1db8bf265be4"
+  },
+  "elapsed_seconds": 39.426,
+  "checkpoint_sha256_verified": {
+    "config.json": "39fb36dc5416f445ebc4e71cb71fbcf6727e80a35836d8ba1a1474c318467b7a",
+    "generation.json": "88effbb63300dbbc7390143fbbdd9d9fa50587b37e8bfd16c8c90d4970a74a36",
+    "model-00001-of-00002.safetensors": "13cbd6d16e927a0c5bad54102514e6e18b4a47b3a6eb911e39d678d328d19f55",
+    "model-00002-of-00002.safetensors": "7b770216613ac5c34d7c54bdff1fa616bc4e338a9d0b20af6303e48c295ee23c",
+    "model.safetensors.index.json": "0a57c30afc07c81610ae7fe013bea3b9d50365f9a8145ae98e8714220f3d7c7c",
+    "special_tokens_map.json": "6f38c73729248f6c127296386e3cdde96e254636cc58b4169d3fd32328d9a8ec",
+    "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+    "tokenizer_config.json": "9823dcfdc1121869029da45192238e85cf44f0b232a6d9dc20e4fe6f4242a14e"
+  },
+  "prefix": {
+    "shape": [
+      1,
+      117
+    ],
+    "dtype": "torch.int64",
+    "sha256": "520c085163e1c7e565a2f555a93dc7bef9a567ee065287ad17c40372db141a94"
+  },
+  "b0": {
+    "output": " Wanda gives Lars the roster before dawn, with Vesna taking the voucher to Tilda.",
+    "first_token_id": 13,
+    "baseline_logits_sha256": [
+      "54d27f24a369d65e94a54f15b73749d0e015c7c8c3fb34ea8597ad361fed70bd",
+      "54d27f24a369d65e94a54f15b73749d0e015c7c8c3fb34ea8597ad361fed70bd"
+    ],
+    "state_restored": true
+  },
+  "b1": {
+    "output": " Wanda gives Lars the roster before dawn, with Vesna taking the voucher to Tilda[Writing advice: Use a finite.",
+    "first_token_id": 58,
+    "baseline_logits_sha256": [
+      "f428ea5468d710e4436b13837ae88fd02d242242d6109633a37cc41975afa52b",
+      "f428ea5468d710e4436b13837ae88fd02d242242d6109633a37cc41975afa52b"
+    ],
+    "state_restored": true
+  },
+  "reference_logits_sha256": "f428ea5468d710e4436b13837ae88fd02d242242d6109633a37cc41975afa52b"
+}

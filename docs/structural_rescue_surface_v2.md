@@ -59,6 +59,13 @@ B0, fixed and controller each passed the three observed cases. Only one
 B1 comparison was valid. Nine cases were never started; no rescue advantage
 can be estimated. The six provider calls are spent, not a fresh budget.
 
+The [offline memory replay](../results/structure_b1_cache_replay_20261213/report.md)
+subsequently completed the interrupted hinted continuation. This does
+not change the original study. For unedited, unscored diagnostic branches
+without pre-roll, the v2 runner now requests logits without activation
+caching. Normal decoding, active edits, scored branches and trace reads
+retain the original cache path.
+
 The invocation below documents the frozen protocol, not a resume command.
 Do not rerun into either attempt directory or silently repeat paid calls.
 The hash belongs to the archived source, not the current checkout. The

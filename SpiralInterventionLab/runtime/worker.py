@@ -11,6 +11,7 @@ import torch
 
 from .adapter import ModelAdapter
 from .codecs import TextCodec, resolve_text_codec
+from .tlens_runtime import HookedTransformerRuntimeState
 from .compiler import StepContext, compile_command
 from . import diagnostic_orchestration as diag_orch
 from . import diagnostic_reuse as diag_reuse
@@ -19099,6 +19100,7 @@ class HookedTransformerWorkerRuntime:
         pre_roll_token_ids: Sequence[int] | None = None,
         score_candidate_text: bool = True,
         score_observer_check: bool = True,
+        transient_logits: bool = False,
     ) -> dict[str, Any] | None:
         if max_new_tokens <= 0:
             return None
@@ -19118,11 +19120,18 @@ class HookedTransformerWorkerRuntime:
         self._last_simulate_decode_error = None
         saved_segments = [_TokenSegment(kind=segment.kind, token_ids=list(segment.token_ids)) for segment in self._segments]
         saved_last_packet = self._last_packet
-        saved_last_tokens = None if getattr(self.runtime_state, "last_tokens", None) is None else self.runtime_state.last_tokens.detach().clone()
-        saved_last_logits = None if getattr(self.runtime_state, "last_logits", None) is None else self.runtime_state.last_logits.detach().clone()
-        saved_last_cache = None
-        if getattr(self.runtime_state, "last_cache", None) is not None:
-            saved_last_cache = {str(name): tensor.detach().clone() for name, tensor in self.runtime_state.last_cache.items()}
+        # Only the explicit no-edit diagnostic path can leave the live prefix
+        # untouched. Dynamic sources and scoring still see each step's cache.
+        transient = (transient_logits and isinstance(self.runtime_state, HookedTransformerRuntimeState)
+                     and command is None and not pre_roll and not self._collect_active_edits()
+                     and not score_candidate_text and not score_observer_check)
+        forward_kwargs = {"transient_logits": True} if transient else {}
+        if not transient:
+            saved_last_tokens = None if getattr(self.runtime_state, "last_tokens", None) is None else self.runtime_state.last_tokens.detach().clone()
+            saved_last_logits = None if getattr(self.runtime_state, "last_logits", None) is None else self.runtime_state.last_logits.detach().clone()
+            saved_last_cache = None
+            if getattr(self.runtime_state, "last_cache", None) is not None:
+                saved_last_cache = {str(name): tensor.detach().clone() for name, tensor in self.runtime_state.last_cache.items()}
 
         temporary_edits = []
         expired_telemetry = []
@@ -19175,8 +19184,13 @@ class HookedTransformerWorkerRuntime:
                 if command is not None and decode_index == apply_at_step and apply_at_step > 0:
                     _apply_command(decode_index)
                 tokens = self._current_token_tensor()
-                logits, _cache = self.runtime_state.run_with_cache(tokens, return_type="logits")
-                next_logits = self._apply_token_constraints(logits[0, -1].detach())
+                logits, _cache = self.runtime_state.run_with_cache(tokens, return_type="logits", **forward_kwargs)
+                last = logits[0, -1].detach()
+                if transient:
+                    # A view would pin all positions' logits through the next forward.
+                    last = last.clone()
+                    del logits, _cache
+                next_logits = self._apply_token_constraints(last)
                 next_logits, _decoder_state = self._apply_decoder_control(next_logits)
                 if first_logits is None:
                     first_logits = next_logits.detach().cpu().float()
@@ -19236,9 +19250,10 @@ class HookedTransformerWorkerRuntime:
                     pass
             self._segments = [_TokenSegment(kind=segment.kind, token_ids=list(segment.token_ids)) for segment in saved_segments]
             self._last_packet = saved_last_packet
-            self.runtime_state.last_tokens = saved_last_tokens
-            self.runtime_state.last_logits = saved_last_logits
-            self.runtime_state.last_cache = saved_last_cache
+            if not transient:
+                self.runtime_state.last_tokens = saved_last_tokens
+                self.runtime_state.last_logits = saved_last_logits
+                self.runtime_state.last_cache = saved_last_cache
 
     def _topk_token_diff(self, baseline_logits: torch.Tensor, edited_logits: torch.Tensor, *, top_k: int) -> list[dict[str, Any]]:
         baseline = baseline_logits.detach().float()

@@ -497,7 +497,8 @@ def branch(worker: Any, task: StructuralRescueEnv, recipe: dict | None, meter: M
         meter.raw_prefix_identity = None
         sim = worker._simulate_decode(max_new_tokens=limit, top_k=6, command=cmd,
             policy_override=policy if cmd else None, apply_at_step=apply_at_step if cmd else 0,
-            pre_roll_token_ids=pre_roll, score_candidate_text=False, score_observer_check=False)
+            pre_roll_token_ids=pre_roll, score_candidate_text=False, score_observer_check=False,
+            transient_logits=cmd is None and not pre_roll)
         if sim is None or meter.raw_first is None or meter.raw_prefix_identity is None:
             label = "edited" if cmd else "unedited"
             raise RuntimeError(f"{label}_boundary_capture_failed: {worker._last_simulate_decode_error}")

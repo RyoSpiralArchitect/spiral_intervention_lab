@@ -65,7 +65,15 @@ class HookedTransformerRuntimeState:
             return {}
         return {str(name): tensor.detach().clone() for name, tensor in cache.items()}
 
-    def run_with_cache(self, model_input: Any, *, return_type: str = "logits", **kwargs: Any) -> tuple[Any, Any]:
+    def run_with_cache(self, model_input: Any, *, return_type: str = "logits",
+                       transient_logits: bool = False, **kwargs: Any) -> tuple[Any, Any]:
+        if transient_logits:
+            if return_type != "logits" or self.hooks or self.overlays or kwargs:
+                raise ValueError("transient logits require an unedited logits-only forward")
+            # Keep the metered forward, but do not install caching hooks or
+            # replace the caller's aligned prefix state with simulation data.
+            return self.model.run_with_cache(model_input, return_type="logits",
+                                             names_filter=[], return_cache_object=False)
         output, cache = self.model.run_with_cache(model_input, return_type=return_type, **kwargs)
         if isinstance(model_input, torch.Tensor):
             self.last_tokens = model_input.detach().clone()
