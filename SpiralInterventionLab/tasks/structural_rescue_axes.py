@@ -45,7 +45,8 @@ def classify_gap(gap: str, deadline: str) -> tuple[str, list[str]]:
     words, and commas next to them belong to them. A joining word counts only
     after the last remaining comma, so "after lunch, Tilda mails" is still a
     splice; a meaning-changing word there fails even behind a coordinator
-    (", but only after Ugo mails"). A hyphen inside a word is not a dash.
+    (", but only after Ugo mails"). A semicolon, colon or dash cannot
+    override a meaning-changing connective in the gap.
     """
     marked = re.sub(re.escape(deadline), f" {_DEADLINE} ", gap.replace("--", " \u2014 "), flags=re.I)
     for adverb in SIMULTANEITY_ADVERBS:
@@ -57,16 +58,14 @@ def classify_gap(gap: str, deadline: str) -> tuple[str, list[str]]:
             return "dangling_internal", []
     kept = [t for i, t in enumerate(tokens) if t not in _MARKERS and not (
         t == "," and ((i > 0 and tokens[i - 1] in _MARKERS) or (i + 1 < len(tokens) and tokens[i + 1] in _MARKERS)))]
-    if ";" in kept:
-        return "semicolon", []
-    if ":" in kept:
-        return "colon", []
-    if any(t in DASHES for t in kept):
-        return "dash", []
+    punctuation = next((t for t in kept if t in (";", ":", *DASHES)), None)
     last_comma = max((i for i, t in enumerate(kept) if t == ","), default=-1)
-    after = {t.casefold() for t in kept[last_comma + 1:] if t[0].isalpha()}
+    relevant = kept if punctuation else kept[last_comma + 1:]
+    after = {t.casefold() for t in relevant if t[0].isalpha()}
     if after & MEANING_CHANGING_WORDS:
         return "meaning_changing_join", sorted(after & MEANING_CHANGING_WORDS)
+    if punctuation:
+        return {";": "semicolon", ":": "colon"}.get(punctuation, "dash"), []
     if after & JOINING_WORDS:
         return "conjunction", sorted(after & JOINING_WORDS)
     return ("comma_splice" if "," in tokens else "run_on"), []

@@ -81,6 +81,18 @@ def test_normcap_reference(envs, case_id, output, expected):
     assert row["normcap_v2_pass"] is expected
 
 
+@pytest.mark.parametrize("gap,word", [
+    ("; because", "because"), (": unless", "unless"), (" -- or", "or"),
+    (" \u2014 but only after", "after"), ("; because, meanwhile,", "because"),
+])
+def test_punctuation_cannot_hide_a_meaning_changing_join(envs, gap, word):
+    text = f"Kira sends the roster to Olga before dawn{gap} Tilda mails the badge to Boris."
+    row = evaluate_axes(envs["gen_018"], text)
+    join, = row["clause_joins"]
+    assert join["kind"] == "meaning_changing_join" and join["joining_words"] == [word]
+    assert not row["joint_success"] and not row["normcap_v2_pass"]
+
+
 def test_inflection_does_not_hide_bad_join_or_unbound_roles(envs):
     task = envs["gen_018"]
     text = "Kira sends the roster to Olga before dawn, with Tilda mailing Boris the badge."
