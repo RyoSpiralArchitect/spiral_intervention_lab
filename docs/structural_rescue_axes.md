@@ -4,6 +4,9 @@
 [Historical channel audit](../results/structural_rescue_axes_20261212.json) |
 [Surface rescore](../results/structural_rescue_rescore_v2_20261201.json).
 
+[Follow-up: decision windows](structural_rescue_decision_windows.md) separates
+early role errors from later clause joins. It is a design proposal, not a new run.
+
 ## Saved outputs only
 
 The 276 judgments below include repeated prompts and different policies on the
