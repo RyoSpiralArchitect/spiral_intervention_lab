@@ -1,0 +1,1660 @@
+{
+  "scope": "taking_window_fixed_prefix_v1",
+  "production_apply_allowed": false,
+  "manifest_sha256": "65d3620ba0915dc85c18ec4aea04f1a0c0677cc8b40b7e8c0220d608c8e3f475",
+  "results_sha256": "b28e195023cd7ba660f784165d0fe20849477fcd3d80e7271de07f0635ea4a3b",
+  "forwards": {
+    "diagnostic": 216,
+    "continuation": 173
+  },
+  "overall": {
+    "inputs": 24,
+    "possessive_failures": 14,
+    "article_switches": 9,
+    "rescues": [
+      "noun_0_0_send_badge_to",
+      "noun_0_0_send_voucher_dative",
+      "noun_0_0_send_permit_dative",
+      "noun_0_0_give_voucher_dative",
+      "noun_0_0_give_permit_dative",
+      "noun_0_1_send_badge_to",
+      "noun_0_1_send_voucher_dative",
+      "noun_0_1_give_voucher_dative",
+      "noun_0_1_give_permit_dative"
+    ],
+    "switch_without_rescue": [],
+    "gains": [
+      "noun_0_0_send_badge_to",
+      "noun_0_0_send_voucher_dative",
+      "noun_0_0_send_permit_dative",
+      "noun_0_0_give_voucher_dative",
+      "noun_0_0_give_permit_dative",
+      "noun_0_1_send_badge_to",
+      "noun_0_1_send_voucher_dative",
+      "noun_0_1_give_voucher_dative",
+      "noun_0_1_give_permit_dative"
+    ],
+    "losses": [],
+    "b0": {
+      "possessive": 14,
+      "destination": 10,
+      "axes_pass": 10,
+      "literal_normcap_pass": 0
+    },
+    "counterfactual": {
+      "possessive": 5,
+      "destination": 19,
+      "axes_pass": 19,
+      "literal_normcap_pass": 0
+    }
+  },
+  "primary": {
+    "inputs": 3,
+    "possessive_failures": 3,
+    "article_switches": 2,
+    "rescues": [
+      "noun_0_0_send_badge_to",
+      "noun_0_1_send_badge_to"
+    ],
+    "switch_without_rescue": [],
+    "gains": [
+      "noun_0_0_send_badge_to",
+      "noun_0_1_send_badge_to"
+    ],
+    "losses": [],
+    "b0": {
+      "possessive": 3,
+      "destination": 0,
+      "axes_pass": 0,
+      "literal_normcap_pass": 0
+    },
+    "counterfactual": {
+      "possessive": 1,
+      "destination": 2,
+      "axes_pass": 2,
+      "literal_normcap_pass": 0
+    }
+  },
+  "by_origin": {
+    "b0": {
+      "inputs": 11,
+      "possessive_failures": 9,
+      "article_switches": 5,
+      "rescues": [
+        "noun_0_0_send_voucher_dative",
+        "noun_0_0_send_permit_dative",
+        "noun_0_0_give_voucher_dative",
+        "noun_0_1_give_voucher_dative",
+        "noun_0_1_give_permit_dative"
+      ],
+      "switch_without_rescue": [],
+      "gains": [
+        "noun_0_0_send_voucher_dative",
+        "noun_0_0_send_permit_dative",
+        "noun_0_0_give_voucher_dative",
+        "noun_0_1_give_voucher_dative",
+        "noun_0_1_give_permit_dative"
+      ],
+      "losses": [],
+      "b0": {
+        "possessive": 9,
+        "destination": 2,
+        "axes_pass": 2,
+        "literal_normcap_pass": 0
+      },
+      "counterfactual": {
+        "possessive": 4,
+        "destination": 7,
+        "axes_pass": 7,
+        "literal_normcap_pass": 0
+      }
+    },
+    "counterfactual": {
+      "inputs": 9,
+      "possessive_failures": 2,
+      "article_switches": 2,
+      "rescues": [
+        "noun_0_0_send_badge_to",
+        "noun_0_1_send_badge_to"
+      ],
+      "switch_without_rescue": [],
+      "gains": [
+        "noun_0_0_send_badge_to",
+        "noun_0_1_send_badge_to"
+      ],
+      "losses": [],
+      "b0": {
+        "possessive": 2,
+        "destination": 7,
+        "axes_pass": 7,
+        "literal_normcap_pass": 0
+      },
+      "counterfactual": {
+        "possessive": 0,
+        "destination": 9,
+        "axes_pass": 9,
+        "literal_normcap_pass": 0
+      }
+    },
+    "sibling": {
+      "inputs": 4,
+      "possessive_failures": 3,
+      "article_switches": 2,
+      "rescues": [
+        "noun_0_0_give_permit_dative",
+        "noun_0_1_send_voucher_dative"
+      ],
+      "switch_without_rescue": [],
+      "gains": [
+        "noun_0_0_give_permit_dative",
+        "noun_0_1_send_voucher_dative"
+      ],
+      "losses": [],
+      "b0": {
+        "possessive": 3,
+        "destination": 1,
+        "axes_pass": 1,
+        "literal_normcap_pass": 0
+      },
+      "counterfactual": {
+        "possessive": 1,
+        "destination": 3,
+        "axes_pass": 3,
+        "literal_normcap_pass": 0
+      }
+    }
+  },
+  "by_noun": {
+    "badge": {
+      "to": {
+        "inputs": 4,
+        "possessive_failures": 2,
+        "article_switches": 2,
+        "rescues": [
+          "noun_0_0_send_badge_to",
+          "noun_0_1_send_badge_to"
+        ],
+        "switch_without_rescue": [],
+        "gains": [
+          "noun_0_0_send_badge_to",
+          "noun_0_1_send_badge_to"
+        ],
+        "losses": [],
+        "b0": {
+          "possessive": 2,
+          "destination": 2,
+          "axes_pass": 2,
+          "literal_normcap_pass": 0
+        },
+        "counterfactual": {
+          "possessive": 0,
+          "destination": 4,
+          "axes_pass": 4,
+          "literal_normcap_pass": 0
+        }
+      },
+      "dative": {
+        "inputs": 4,
+        "possessive_failures": 4,
+        "article_switches": 0,
+        "rescues": [],
+        "switch_without_rescue": [],
+        "gains": [],
+        "losses": [],
+        "b0": {
+          "possessive": 4,
+          "destination": 0,
+          "axes_pass": 0,
+          "literal_normcap_pass": 0
+        },
+        "counterfactual": {
+          "possessive": 4,
+          "destination": 0,
+          "axes_pass": 0,
+          "literal_normcap_pass": 0
+        }
+      }
+    },
+    "voucher": {
+      "to": {
+        "inputs": 4,
+        "possessive_failures": 0,
+        "article_switches": 0,
+        "rescues": [],
+        "switch_without_rescue": [],
+        "gains": [],
+        "losses": [],
+        "b0": {
+          "possessive": 0,
+          "destination": 4,
+          "axes_pass": 4,
+          "literal_normcap_pass": 0
+        },
+        "counterfactual": {
+          "possessive": 0,
+          "destination": 4,
+          "axes_pass": 4,
+          "literal_normcap_pass": 0
+        }
+      },
+      "dative": {
+        "inputs": 4,
+        "possessive_failures": 4,
+        "article_switches": 4,
+        "rescues": [
+          "noun_0_0_send_voucher_dative",
+          "noun_0_0_give_voucher_dative",
+          "noun_0_1_send_voucher_dative",
+          "noun_0_1_give_voucher_dative"
+        ],
+        "switch_without_rescue": [],
+        "gains": [
+          "noun_0_0_send_voucher_dative",
+          "noun_0_0_give_voucher_dative",
+          "noun_0_1_send_voucher_dative",
+          "noun_0_1_give_voucher_dative"
+        ],
+        "losses": [],
+        "b0": {
+          "possessive": 4,
+          "destination": 0,
+          "axes_pass": 0,
+          "literal_normcap_pass": 0
+        },
+        "counterfactual": {
+          "possessive": 0,
+          "destination": 4,
+          "axes_pass": 4,
+          "literal_normcap_pass": 0
+        }
+      }
+    },
+    "permit": {
+      "to": {
+        "inputs": 4,
+        "possessive_failures": 0,
+        "article_switches": 0,
+        "rescues": [],
+        "switch_without_rescue": [],
+        "gains": [],
+        "losses": [],
+        "b0": {
+          "possessive": 0,
+          "destination": 4,
+          "axes_pass": 4,
+          "literal_normcap_pass": 0
+        },
+        "counterfactual": {
+          "possessive": 0,
+          "destination": 4,
+          "axes_pass": 4,
+          "literal_normcap_pass": 0
+        }
+      },
+      "dative": {
+        "inputs": 4,
+        "possessive_failures": 4,
+        "article_switches": 3,
+        "rescues": [
+          "noun_0_0_send_permit_dative",
+          "noun_0_0_give_permit_dative",
+          "noun_0_1_give_permit_dative"
+        ],
+        "switch_without_rescue": [],
+        "gains": [
+          "noun_0_0_send_permit_dative",
+          "noun_0_0_give_permit_dative",
+          "noun_0_1_give_permit_dative"
+        ],
+        "losses": [],
+        "b0": {
+          "possessive": 4,
+          "destination": 0,
+          "axes_pass": 0,
+          "literal_normcap_pass": 0
+        },
+        "counterfactual": {
+          "possessive": 1,
+          "destination": 3,
+          "axes_pass": 3,
+          "literal_normcap_pass": 0
+        }
+      }
+    }
+  },
+  "different_unedited_winners": [
+    "noun_0_0_send_voucher",
+    "noun_0_0_send_permit",
+    "noun_0_0_give_voucher",
+    "noun_0_0_give_permit",
+    "noun_0_0_give_badge",
+    "noun_0_1_send_permit",
+    "noun_0_1_send_voucher",
+    "noun_0_1_give_badge",
+    "noun_0_1_give_voucher",
+    "noun_0_1_give_permit"
+  ],
+  "cases": [
+    {
+      "case_id": "noun_0_0_send_badge_to",
+      "parent_id": "noun_0_0_send_badge",
+      "context_id": "len_0_11_0_send",
+      "prefix_form": "to",
+      "second_noun": "badge",
+      "prefix_origin": "counterfactual",
+      "primary": true,
+      "b0": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -0.703125,
+        "article_probability": 0.3044851086764341
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 0.984375,
+        "article_probability": 0.7025438461384712
+      },
+      "winner_changed": true,
+      "article_won": true,
+      "relative_write_norm": 0.11999872,
+      "rescue": true
+    },
+    {
+      "case_id": "noun_0_0_send_badge_dative",
+      "parent_id": "noun_0_0_send_badge",
+      "context_id": "len_0_11_0_send",
+      "prefix_form": "dative",
+      "second_noun": "badge",
+      "prefix_origin": "b0",
+      "primary": false,
+      "b0": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -3.015625,
+        "article_probability": 0.04421920123735513
+      },
+      "counterfactual": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -0.734375,
+        "article_probability": 0.30906740587104586
+      },
+      "winner_changed": false,
+      "article_won": false,
+      "relative_write_norm": 0.12000401,
+      "rescue": false
+    },
+    {
+      "case_id": "noun_0_0_send_voucher_to",
+      "parent_id": "noun_0_0_send_voucher",
+      "context_id": "len_0_11_0_send",
+      "prefix_form": "to",
+      "second_noun": "voucher",
+      "prefix_origin": "counterfactual",
+      "primary": false,
+      "b0": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 1.125,
+        "article_probability": 0.7050647517256272
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 2.6875,
+        "article_probability": 0.9133534173056247
+      },
+      "winner_changed": false,
+      "article_won": true,
+      "relative_write_norm": 0.1199994,
+      "rescue": false
+    },
+    {
+      "case_id": "noun_0_0_send_voucher_dative",
+      "parent_id": "noun_0_0_send_voucher",
+      "context_id": "len_0_11_0_send",
+      "prefix_form": "dative",
+      "second_noun": "voucher",
+      "prefix_origin": "b0",
+      "primary": false,
+      "b0": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -0.90625,
+        "article_probability": 0.252444141838159
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 0.96875,
+        "article_probability": 0.65863920760171
+      },
+      "winner_changed": true,
+      "article_won": true,
+      "relative_write_norm": 0.12000359,
+      "rescue": true
+    },
+    {
+      "case_id": "noun_0_0_send_permit_to",
+      "parent_id": "noun_0_0_send_permit",
+      "context_id": "len_0_11_0_send",
+      "prefix_form": "to",
+      "second_noun": "permit",
+      "prefix_origin": "counterfactual",
+      "primary": false,
+      "b0": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 0.328125,
+        "article_probability": 0.5458649288718923
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 1.921875,
+        "article_probability": 0.854672180121814
+      },
+      "winner_changed": false,
+      "article_won": true,
+      "relative_write_norm": 0.12001617,
+      "rescue": false
+    },
+    {
+      "case_id": "noun_0_0_send_permit_dative",
+      "parent_id": "noun_0_0_send_permit",
+      "context_id": "len_0_11_0_send",
+      "prefix_form": "dative",
+      "second_noun": "permit",
+      "prefix_origin": "b0",
+      "primary": false,
+      "b0": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -1.8125,
+        "article_probability": 0.13448584479743267
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 0.078125,
+        "article_probability": 0.5031040384979751
+      },
+      "winner_changed": true,
+      "article_won": true,
+      "relative_write_norm": 0.12000254,
+      "rescue": true
+    },
+    {
+      "case_id": "noun_0_0_give_voucher_to",
+      "parent_id": "noun_0_0_give_voucher",
+      "context_id": "len_0_11_0_give",
+      "prefix_form": "to",
+      "second_noun": "voucher",
+      "prefix_origin": "counterfactual",
+      "primary": false,
+      "b0": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 1.734375,
+        "article_probability": 0.788833643230364
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 3.203125,
+        "article_probability": 0.9326786564251173
+      },
+      "winner_changed": false,
+      "article_won": true,
+      "relative_write_norm": 0.11999935,
+      "rescue": false
+    },
+    {
+      "case_id": "noun_0_0_give_voucher_dative",
+      "parent_id": "noun_0_0_give_voucher",
+      "context_id": "len_0_11_0_give",
+      "prefix_form": "dative",
+      "second_noun": "voucher",
+      "prefix_origin": "b0",
+      "primary": false,
+      "b0": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -0.171875,
+        "article_probability": 0.3204616189364721
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 1.5625,
+        "article_probability": 0.64834000324802
+      },
+      "winner_changed": true,
+      "article_won": true,
+      "relative_write_norm": 0.11999741,
+      "rescue": true
+    },
+    {
+      "case_id": "noun_0_0_give_permit_to",
+      "parent_id": "noun_0_0_give_permit",
+      "context_id": "len_0_11_0_give",
+      "prefix_form": "to",
+      "second_noun": "permit",
+      "prefix_origin": "counterfactual",
+      "primary": false,
+      "b0": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 1.328125,
+        "article_probability": 0.7386835138093565
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 2.84375,
+        "article_probability": 0.9265293297050481
+      },
+      "winner_changed": false,
+      "article_won": true,
+      "relative_write_norm": 0.12000841,
+      "rescue": false
+    },
+    {
+      "case_id": "noun_0_0_give_permit_dative",
+      "parent_id": "noun_0_0_give_permit",
+      "context_id": "len_0_11_0_give",
+      "prefix_form": "dative",
+      "second_noun": "permit",
+      "prefix_origin": "sibling",
+      "primary": false,
+      "b0": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -0.703125,
+        "article_probability": 0.3002428625960102
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 1.046875,
+        "article_probability": 0.6931828614419586
+      },
+      "winner_changed": true,
+      "article_won": true,
+      "relative_write_norm": 0.11999979,
+      "rescue": true
+    },
+    {
+      "case_id": "noun_0_0_give_badge_to",
+      "parent_id": "noun_0_0_give_badge",
+      "context_id": "len_0_11_0_give",
+      "prefix_form": "to",
+      "second_noun": "badge",
+      "prefix_origin": "counterfactual",
+      "primary": false,
+      "b0": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 0.125,
+        "article_probability": 0.4855521808538426
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 1.65625,
+        "article_probability": 0.8129912234753525
+      },
+      "winner_changed": false,
+      "article_won": true,
+      "relative_write_norm": 0.11999625,
+      "rescue": false
+    },
+    {
+      "case_id": "noun_0_0_give_badge_dative",
+      "parent_id": "noun_0_0_give_badge",
+      "context_id": "len_0_11_0_give",
+      "prefix_form": "dative",
+      "second_noun": "badge",
+      "prefix_origin": "b0",
+      "primary": false,
+      "b0": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -2.265625,
+        "article_probability": 0.08492202880955971
+      },
+      "counterfactual": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -0.21875,
+        "article_probability": 0.4089422545147576
+      },
+      "winner_changed": false,
+      "article_won": false,
+      "relative_write_norm": 0.12000102,
+      "rescue": false
+    },
+    {
+      "case_id": "noun_0_1_send_permit_to",
+      "parent_id": "noun_0_1_send_permit",
+      "context_id": "len_0_11_1_send",
+      "prefix_form": "to",
+      "second_noun": "permit",
+      "prefix_origin": "b0",
+      "primary": false,
+      "b0": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 0.3125,
+        "article_probability": 0.5383413107388354
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 1.921875,
+        "article_probability": 0.8509685429821214
+      },
+      "winner_changed": false,
+      "article_won": true,
+      "relative_write_norm": 0.11999831,
+      "rescue": false
+    },
+    {
+      "case_id": "noun_0_1_send_permit_dative",
+      "parent_id": "noun_0_1_send_permit",
+      "context_id": "len_0_11_1_send",
+      "prefix_form": "dative",
+      "second_noun": "permit",
+      "prefix_origin": "sibling",
+      "primary": false,
+      "b0": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -1.984375,
+        "article_probability": 0.11496875688538265
+      },
+      "counterfactual": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -0.046875,
+        "article_probability": 0.4665494403277027
+      },
+      "winner_changed": false,
+      "article_won": false,
+      "relative_write_norm": 0.1200071,
+      "rescue": false
+    },
+    {
+      "case_id": "noun_0_1_send_badge_to",
+      "parent_id": "noun_0_1_send_badge",
+      "context_id": "len_0_11_1_send",
+      "prefix_form": "to",
+      "second_noun": "badge",
+      "prefix_origin": "counterfactual",
+      "primary": true,
+      "b0": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -0.5625,
+        "article_probability": 0.32559986327101614
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 1.125,
+        "article_probability": 0.7216740397162102
+      },
+      "winner_changed": true,
+      "article_won": true,
+      "relative_write_norm": 0.1200025,
+      "rescue": true
+    },
+    {
+      "case_id": "noun_0_1_send_badge_dative",
+      "parent_id": "noun_0_1_send_badge",
+      "context_id": "len_0_11_1_send",
+      "prefix_form": "dative",
+      "second_noun": "badge",
+      "prefix_origin": "b0",
+      "primary": false,
+      "b0": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -2.921875,
+        "article_probability": 0.04693847506885104
+      },
+      "counterfactual": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -0.671875,
+        "article_probability": 0.3122700784531075
+      },
+      "winner_changed": false,
+      "article_won": false,
+      "relative_write_norm": 0.12000036,
+      "rescue": false
+    },
+    {
+      "case_id": "noun_0_1_send_voucher_to",
+      "parent_id": "noun_0_1_send_voucher",
+      "context_id": "len_0_11_1_send",
+      "prefix_form": "to",
+      "second_noun": "voucher",
+      "prefix_origin": "b0",
+      "primary": false,
+      "b0": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 1.4375,
+        "article_probability": 0.7434966689563628
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 2.984375,
+        "article_probability": 0.9238141198781549
+      },
+      "winner_changed": false,
+      "article_won": true,
+      "relative_write_norm": 0.11999567,
+      "rescue": false
+    },
+    {
+      "case_id": "noun_0_1_send_voucher_dative",
+      "parent_id": "noun_0_1_send_voucher",
+      "context_id": "len_0_11_1_send",
+      "prefix_form": "dative",
+      "second_noun": "voucher",
+      "prefix_origin": "sibling",
+      "primary": false,
+      "b0": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -0.6875,
+        "article_probability": 0.2725477893421453
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 1.171875,
+        "article_probability": 0.6624492415057411
+      },
+      "winner_changed": true,
+      "article_won": true,
+      "relative_write_norm": 0.11999974,
+      "rescue": true
+    },
+    {
+      "case_id": "noun_0_1_give_badge_to",
+      "parent_id": "noun_0_1_give_badge",
+      "context_id": "len_0_11_1_give",
+      "prefix_form": "to",
+      "second_noun": "badge",
+      "prefix_origin": "sibling",
+      "primary": false,
+      "b0": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 0.140625,
+        "article_probability": 0.49014347581193957
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 1.65625,
+        "article_probability": 0.8132665524505374
+      },
+      "winner_changed": false,
+      "article_won": true,
+      "relative_write_norm": 0.12000026,
+      "rescue": false
+    },
+    {
+      "case_id": "noun_0_1_give_badge_dative",
+      "parent_id": "noun_0_1_give_badge",
+      "context_id": "len_0_11_1_give",
+      "prefix_form": "dative",
+      "second_noun": "badge",
+      "prefix_origin": "b0",
+      "primary": true,
+      "b0": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -2.65625,
+        "article_probability": 0.059080169222384904
+      },
+      "counterfactual": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -0.53125,
+        "article_probability": 0.33347322441323446
+      },
+      "winner_changed": false,
+      "article_won": false,
+      "relative_write_norm": 0.1199997,
+      "rescue": false
+    },
+    {
+      "case_id": "noun_0_1_give_voucher_to",
+      "parent_id": "noun_0_1_give_voucher",
+      "context_id": "len_0_11_1_give",
+      "prefix_form": "to",
+      "second_noun": "voucher",
+      "prefix_origin": "counterfactual",
+      "primary": false,
+      "b0": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 1.984375,
+        "article_probability": 0.8117332467743011
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 3.421875,
+        "article_probability": 0.9374846465260754
+      },
+      "winner_changed": false,
+      "article_won": true,
+      "relative_write_norm": 0.11999611,
+      "rescue": false
+    },
+    {
+      "case_id": "noun_0_1_give_voucher_dative",
+      "parent_id": "noun_0_1_give_voucher",
+      "context_id": "len_0_11_1_give",
+      "prefix_form": "dative",
+      "second_noun": "voucher",
+      "prefix_origin": "b0",
+      "primary": false,
+      "b0": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -0.234375,
+        "article_probability": 0.28501401061065934
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 1.53125,
+        "article_probability": 0.6060318124752936
+      },
+      "winner_changed": true,
+      "article_won": true,
+      "relative_write_norm": 0.11999913,
+      "rescue": true
+    },
+    {
+      "case_id": "noun_0_1_give_permit_to",
+      "parent_id": "noun_0_1_give_permit",
+      "context_id": "len_0_11_1_give",
+      "prefix_form": "to",
+      "second_noun": "permit",
+      "prefix_origin": "counterfactual",
+      "primary": false,
+      "b0": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 1.1875,
+        "article_probability": 0.7112281217538152
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 2.703125,
+        "article_probability": 0.9159411806348382
+      },
+      "winner_changed": false,
+      "article_won": true,
+      "relative_write_norm": 0.12000172,
+      "rescue": false
+    },
+    {
+      "case_id": "noun_0_1_give_permit_dative",
+      "parent_id": "noun_0_1_give_permit",
+      "context_id": "len_0_11_1_give",
+      "prefix_form": "dative",
+      "second_noun": "permit",
+      "prefix_origin": "b0",
+      "primary": false,
+      "b0": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "partially_bound",
+            "form": null
+          }
+        ],
+        "possessive": true,
+        "destination": false,
+        "both_roles": false,
+        "winner": 50002,
+        "article_minus_recipient": -1.1875,
+        "article_probability": 0.21156161023213535
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ],
+        "possessive": false,
+        "destination": true,
+        "both_roles": true,
+        "winner": 279,
+        "article_minus_recipient": 0.625,
+        "article_probability": 0.5989547901898618
+      },
+      "winner_changed": true,
+      "article_won": true,
+      "relative_write_norm": 0.12000164,
+      "rescue": true
+    }
+  ],
+  "verified_outputs": 48
+}
