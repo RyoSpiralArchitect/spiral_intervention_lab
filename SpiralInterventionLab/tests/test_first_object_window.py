@@ -175,9 +175,15 @@ def test_branch_projection_preserves_missing_action_and_flags_deadline_repetitio
     assert p["mismatch_only"] == p["send_only_shortcut"]
 
 
-@pytest.mark.parametrize("failure", ["wrong_prefix", "missing_control", "unverified", "over_budget",
-                                    "wrong_delivery", "swapped_readout"])
-def test_projection_does_not_count_incomplete_or_unmatched_pairs(tmp_path, failure):
+@pytest.mark.parametrize("failure,reason", [
+    ("wrong_prefix", "unverified first-object arm"),
+    ("missing_control", "incomplete or mismatched pair"),
+    ("unverified", "incomplete or mismatched pair"),
+    ("over_budget", "invalid forward counts"),
+    ("wrong_delivery", "unverified first-object arm"),
+    ("swapped_readout", "unverified first-object arm"),
+])
+def test_projection_does_not_count_incomplete_or_unmatched_pairs(tmp_path, failure, reason):
     path = trial.ROOT / "results/structural_first_object_20261214"
     (tmp_path / "manifest.json").write_bytes((path / "manifest.json").read_bytes())
     run = json.loads((path / "results.json").read_bytes())
@@ -195,7 +201,7 @@ def test_projection_does_not_count_incomplete_or_unmatched_pairs(tmp_path, failu
     else:
         row["forwards"]["setup"] = {"attempted": 41, "completed": 41}
     (tmp_path / "results.json").write_text(json.dumps(run))
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match=reason):
         audit_first_object.audit(tmp_path)
 
 
