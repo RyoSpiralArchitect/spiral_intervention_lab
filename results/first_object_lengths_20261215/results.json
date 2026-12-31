@@ -1,0 +1,33 @@
+{
+  "status": "error",
+  "scope": "prospective_first_object_lengths_v1",
+  "manifest_sha256": "f6c47709d6748f81f01976a58b901db478301152a98649ec876512ee5b092bdc",
+  "started_at_utc": "2026-12-14T18:52:19.468790+00:00",
+  "provider_calls": 0,
+  "production_apply_allowed": false,
+  "cases": [
+    {
+      "case_id": "len_0_11_0_send",
+      "status": "error",
+      "read_checks": {
+        "unedited_reads": 0,
+        "edited_attempts": 0,
+        "failure": "ForwardLimit: disk_below_predeclared_10_gib_floor"
+      },
+      "forwards": {},
+      "production_apply_allowed": false,
+      "write_verified": false,
+      "controller_choice": null,
+      "candidate_available": false
+    }
+  ],
+  "environment": {
+    "torch": "2.12.1",
+    "transformers": "5.13.0",
+    "transformer-lens": "3.5.1"
+  },
+  "elapsed_seconds": 15.129,
+  "verified_checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+  "error_type": "ForwardLimit",
+  "error": "disk_below_predeclared_10_gib_floor"
+}

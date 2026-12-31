@@ -90,8 +90,8 @@ The comparison separates the role rule from a *send* shortcut, not from
 token count, name identity or block effects. The two fixes are not two
 independent replications.
 
-A follow-up could hold verb and template
-fixed within matched name swaps and vary
+The [follow-up study](first_object_lengths.md) holds verb and template
+fixed within matched name swaps and varies
 recipient / second-agent lengths independently (1/1, 1/2, 2/1, 2/2) across
 new pairs. Freeze the split-name shortcut in advance. A correct complete
 recipient cannot itself be split: on complete winners with a split expected

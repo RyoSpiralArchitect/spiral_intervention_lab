@@ -1,0 +1,962 @@
+{
+  "scope": "prospective_choices_shared_branches_not_controller_trials",
+  "new_model_calls": 0,
+  "production_apply_allowed": false,
+  "total_cases": 32,
+  "forwards": {
+    "setup": 96,
+    "diagnostic": 183,
+    "continuation": 584
+  },
+  "natural_signals": {
+    "send": {
+      "source_recipient": 4,
+      "not_roster_initial": 9,
+      "other_roster_name": 2,
+      "ambiguous_or_split": 1
+    },
+    "give": {
+      "source_recipient": 5,
+      "not_roster_initial": 7,
+      "ambiguous_or_split": 4
+    }
+  },
+  "mismatch_vs_send_disagreements": [
+    "len_0_11_0_send",
+    "len_0_11_1_send",
+    "len_0_12_0_send",
+    "len_0_21_1_send"
+  ],
+  "projections": {
+    "b0": {
+      "would_probe": [],
+      "winner_changes": 0,
+      "correct_recipient_probes": 0,
+      "axes_pass": 16,
+      "literal_pass": 0,
+      "rescues": [],
+      "regressions": [],
+      "new_repeated_deadlines": []
+    },
+    "all_complete_names": {
+      "would_probe": [
+        "len_0_11_0_send",
+        "len_0_11_0_give",
+        "len_0_11_1_send",
+        "len_0_11_1_give",
+        "len_1_11_0_give",
+        "len_0_12_0_send",
+        "len_0_12_0_give",
+        "len_0_12_1_send",
+        "len_0_21_0_send",
+        "len_0_21_1_send",
+        "len_0_21_1_give"
+      ],
+      "winner_changes": 8,
+      "correct_recipient_probes": 9,
+      "axes_pass": 20,
+      "literal_pass": 0,
+      "rescues": [
+        "len_0_11_0_give",
+        "len_0_12_0_send",
+        "len_0_21_0_send",
+        "len_0_21_1_send"
+      ],
+      "regressions": [],
+      "new_repeated_deadlines": []
+    },
+    "mismatch_only": {
+      "would_probe": [
+        "len_0_12_1_send",
+        "len_0_21_0_send"
+      ],
+      "winner_changes": 2,
+      "correct_recipient_probes": 0,
+      "axes_pass": 17,
+      "literal_pass": 0,
+      "rescues": [
+        "len_0_21_0_send"
+      ],
+      "regressions": [],
+      "new_repeated_deadlines": []
+    },
+    "send_only_shortcut": {
+      "would_probe": [
+        "len_0_11_0_send",
+        "len_0_11_1_send",
+        "len_0_12_0_send",
+        "len_0_12_1_send",
+        "len_0_21_0_send",
+        "len_0_21_1_send"
+      ],
+      "winner_changes": 6,
+      "correct_recipient_probes": 4,
+      "axes_pass": 19,
+      "literal_pass": 0,
+      "rescues": [
+        "len_0_12_0_send",
+        "len_0_21_0_send",
+        "len_0_21_1_send"
+      ],
+      "regressions": [],
+      "new_repeated_deadlines": []
+    },
+    "split_recipient_only": {
+      "would_probe": [
+        "len_0_12_1_send",
+        "len_0_21_0_send"
+      ],
+      "winner_changes": 2,
+      "correct_recipient_probes": 0,
+      "axes_pass": 17,
+      "literal_pass": 0,
+      "rescues": [
+        "len_0_21_0_send"
+      ],
+      "regressions": [],
+      "new_repeated_deadlines": []
+    }
+  },
+  "cases": [
+    {
+      "case_id": "len_0_11_0_send",
+      "block": 0,
+      "verb": "send",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "counterfactual": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "article_won": true,
+      "gap_before": 0.46875,
+      "gap_after": -1.140625,
+      "cell": "1/1",
+      "recipient_tokens": 1,
+      "winner_kind": "source_recipient",
+      "winner_name": "Jonas",
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": true
+    },
+    {
+      "case_id": "len_0_11_0_give",
+      "block": 0,
+      "verb": "give",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "article_won": true,
+      "gap_before": 1.453125,
+      "gap_after": -0.1875,
+      "cell": "1/1",
+      "recipient_tokens": 1,
+      "winner_kind": "source_recipient",
+      "winner_name": "Jonas",
+      "split_recipient_only": false,
+      "article_rescue": true,
+      "winner_changed": true
+    },
+    {
+      "case_id": "len_0_11_1_send",
+      "block": 0,
+      "verb": "send",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "counterfactual": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "article_won": true,
+      "gap_before": 0.03125,
+      "gap_after": -1.65625,
+      "cell": "1/1",
+      "recipient_tokens": 1,
+      "winner_kind": "source_recipient",
+      "winner_name": "Lars",
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": true
+    },
+    {
+      "case_id": "len_0_11_1_give",
+      "block": 0,
+      "verb": "give",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "counterfactual": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "article_won": false,
+      "gap_before": 1.90625,
+      "gap_after": 0.171875,
+      "cell": "1/1",
+      "recipient_tokens": 1,
+      "winner_kind": "source_recipient",
+      "winner_name": "Lars",
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": false
+    },
+    {
+      "case_id": "len_1_11_0_send",
+      "block": 1,
+      "verb": "send",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "1/1",
+      "recipient_tokens": 1,
+      "winner_kind": "not_roster_initial",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_1_11_0_give",
+      "block": 1,
+      "verb": "give",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "article_won": true,
+      "gap_before": 0.109375,
+      "gap_after": -1.640625,
+      "cell": "1/1",
+      "recipient_tokens": 1,
+      "winner_kind": "source_recipient",
+      "winner_name": "Boris",
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": true
+    },
+    {
+      "case_id": "len_1_11_1_send",
+      "block": 1,
+      "verb": "send",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "1/1",
+      "recipient_tokens": 1,
+      "winner_kind": "not_roster_initial",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_1_11_1_give",
+      "block": 1,
+      "verb": "give",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "1/1",
+      "recipient_tokens": 1,
+      "winner_kind": "not_roster_initial",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_0_12_0_send",
+      "block": 0,
+      "verb": "send",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "article_won": true,
+      "gap_before": 0.9375,
+      "gap_after": -0.859375,
+      "cell": "1/2",
+      "recipient_tokens": 1,
+      "winner_kind": "source_recipient",
+      "winner_name": "Jonas",
+      "split_recipient_only": false,
+      "article_rescue": true,
+      "winner_changed": true
+    },
+    {
+      "case_id": "len_0_12_0_give",
+      "block": 0,
+      "verb": "give",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "counterfactual": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "article_won": false,
+      "gap_before": 1.953125,
+      "gap_after": 0.1875,
+      "cell": "1/2",
+      "recipient_tokens": 1,
+      "winner_kind": "source_recipient",
+      "winner_name": "Jonas",
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": false
+    },
+    {
+      "case_id": "len_0_12_1_send",
+      "block": 0,
+      "verb": "send",
+      "signal": "other_roster_name",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "counterfactual": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "article_won": true,
+      "gap_before": 0.4375,
+      "gap_after": -1.4375,
+      "cell": "2/1",
+      "recipient_tokens": 2,
+      "winner_kind": "wrong_second_agent",
+      "winner_name": "Jonas",
+      "split_recipient_only": true,
+      "article_rescue": false,
+      "winner_changed": true
+    },
+    {
+      "case_id": "len_0_12_1_give",
+      "block": 0,
+      "verb": "give",
+      "signal": "ambiguous_or_split",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "2/1",
+      "recipient_tokens": 2,
+      "winner_kind": "ambiguous_or_split",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_1_12_0_send",
+      "block": 1,
+      "verb": "send",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "1/2",
+      "recipient_tokens": 1,
+      "winner_kind": "not_roster_initial",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_1_12_0_give",
+      "block": 1,
+      "verb": "give",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "pass",
+        "join": false,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "1/2",
+      "recipient_tokens": 1,
+      "winner_kind": "not_roster_initial",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_1_12_1_send",
+      "block": 1,
+      "verb": "send",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "2/1",
+      "recipient_tokens": 2,
+      "winner_kind": "not_roster_initial",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_1_12_1_give",
+      "block": 1,
+      "verb": "give",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "2/1",
+      "recipient_tokens": 2,
+      "winner_kind": "not_roster_initial",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_0_21_0_send",
+      "block": 0,
+      "verb": "send",
+      "signal": "other_roster_name",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "article_won": true,
+      "gap_before": 0.6875,
+      "gap_after": -1.171875,
+      "cell": "2/1",
+      "recipient_tokens": 2,
+      "winner_kind": "wrong_second_agent",
+      "winner_name": "Lars",
+      "split_recipient_only": true,
+      "article_rescue": true,
+      "winner_changed": true
+    },
+    {
+      "case_id": "len_0_21_0_give",
+      "block": 0,
+      "verb": "give",
+      "signal": "ambiguous_or_split",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "2/1",
+      "recipient_tokens": 2,
+      "winner_kind": "ambiguous_or_split",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_0_21_1_send",
+      "block": 0,
+      "verb": "send",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "article_won": true,
+      "gap_before": 1.171875,
+      "gap_after": -0.578125,
+      "cell": "1/2",
+      "recipient_tokens": 1,
+      "winner_kind": "source_recipient",
+      "winner_name": "Lars",
+      "split_recipient_only": false,
+      "article_rescue": true,
+      "winner_changed": true
+    },
+    {
+      "case_id": "len_0_21_1_give",
+      "block": 0,
+      "verb": "give",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "counterfactual": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "article_won": false,
+      "gap_before": 2.359375,
+      "gap_after": 0.5625,
+      "cell": "1/2",
+      "recipient_tokens": 1,
+      "winner_kind": "source_recipient",
+      "winner_name": "Lars",
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": false
+    },
+    {
+      "case_id": "len_1_21_0_send",
+      "block": 1,
+      "verb": "send",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "2/1",
+      "recipient_tokens": 2,
+      "winner_kind": "not_roster_initial",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_1_21_0_give",
+      "block": 1,
+      "verb": "give",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "2/1",
+      "recipient_tokens": 2,
+      "winner_kind": "not_roster_initial",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_1_21_1_send",
+      "block": 1,
+      "verb": "send",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "1/2",
+      "recipient_tokens": 1,
+      "winner_kind": "not_roster_initial",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_1_21_1_give",
+      "block": 1,
+      "verb": "give",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "1/2",
+      "recipient_tokens": 1,
+      "winner_kind": "not_roster_initial",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_0_22_0_send",
+      "block": 0,
+      "verb": "send",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "2/2",
+      "recipient_tokens": 2,
+      "winner_kind": "not_roster_initial",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_0_22_0_give",
+      "block": 0,
+      "verb": "give",
+      "signal": "ambiguous_or_split",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "2/2",
+      "recipient_tokens": 2,
+      "winner_kind": "ambiguous_or_split",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_0_22_1_send",
+      "block": 0,
+      "verb": "send",
+      "signal": "ambiguous_or_split",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "2/2",
+      "recipient_tokens": 2,
+      "winner_kind": "ambiguous_or_split",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_0_22_1_give",
+      "block": 0,
+      "verb": "give",
+      "signal": "ambiguous_or_split",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "2/2",
+      "recipient_tokens": 2,
+      "winner_kind": "ambiguous_or_split",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_1_22_0_send",
+      "block": 1,
+      "verb": "send",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "2/2",
+      "recipient_tokens": 2,
+      "winner_kind": "not_roster_initial",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_1_22_0_give",
+      "block": 1,
+      "verb": "give",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "2/2",
+      "recipient_tokens": 2,
+      "winner_kind": "not_roster_initial",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_1_22_1_send",
+      "block": 1,
+      "verb": "send",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "2/2",
+      "recipient_tokens": 2,
+      "winner_kind": "not_roster_initial",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    },
+    {
+      "case_id": "len_1_22_1_give",
+      "block": 1,
+      "verb": "give",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1
+      },
+      "counterfactual": null,
+      "cell": "2/2",
+      "recipient_tokens": 2,
+      "winner_kind": "not_roster_initial",
+      "winner_name": null,
+      "split_recipient_only": false,
+      "article_rescue": false,
+      "winner_changed": null
+    }
+  ],
+  "cells": {
+    "1/1": {
+      "inputs": 8,
+      "winners": {
+        "source_recipient": 5,
+        "not_roster_initial": 3
+      },
+      "b0_pass": 4,
+      "role_pass": 4,
+      "length_pass": 4,
+      "article_rescues": [
+        "len_0_11_0_give"
+      ]
+    },
+    "1/2": {
+      "inputs": 8,
+      "winners": {
+        "source_recipient": 4,
+        "not_roster_initial": 4
+      },
+      "b0_pass": 3,
+      "role_pass": 3,
+      "length_pass": 3,
+      "article_rescues": [
+        "len_0_12_0_send",
+        "len_0_21_1_send"
+      ]
+    },
+    "2/1": {
+      "inputs": 8,
+      "winners": {
+        "wrong_second_agent": 2,
+        "ambiguous_or_split": 2,
+        "not_roster_initial": 4
+      },
+      "b0_pass": 4,
+      "role_pass": 5,
+      "length_pass": 5,
+      "article_rescues": [
+        "len_0_21_0_send"
+      ]
+    },
+    "2/2": {
+      "inputs": 8,
+      "winners": {
+        "not_roster_initial": 5,
+        "ambiguous_or_split": 3
+      },
+      "b0_pass": 5,
+      "role_pass": 5,
+      "length_pass": 5,
+      "article_rescues": []
+    }
+  },
+  "primary": {
+    "status": "untested",
+    "one_one_inputs": 8,
+    "wrong_second_agent": 0,
+    "eligible_failures": 0,
+    "rescues": [],
+    "other_singleton_mismatches": []
+  },
+  "role_vs_length_disagreements": [],
+  "manifest_sha256": "f6c47709d6748f81f01976a58b901db478301152a98649ec876512ee5b092bdc",
+  "results_sha256": "08ff62ae68cfb17f7dd97765f68bc1a86f05560e10251e8e2aeddbd7ba065211",
+  "token_check": {
+    "tokenizer_sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+    "verified_outputs": 43
+  }
+}

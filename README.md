@@ -41,6 +41,13 @@ The repo has now moved beyond the initial v0 scaffold. It includes the intervent
 
 Key current notes:
 
+- [Role versus name token count](docs/first_object_lengths.md)
+  In 32 Llama prompts, no one-token pair naturally produced the wrong
+  second agent at the first object. The primary rescue question is untested.
+  Structural passes: 16 without edits, 17 under either mismatch or length
+  gating, 20 probing all complete names. Three of four gains repaired a
+  later delivery after an initially correct name. No output kept the purpose.
+
 - [Verb and recipient comparison](docs/first_object_cross.md)
   On 12 new Llama prompts, choosing only mismatched complete names gives
   12 structural passes vs 11 for a send-only rule and 10 without edits.
