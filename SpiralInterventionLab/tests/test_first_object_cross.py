@@ -83,6 +83,10 @@ def test_prospective_choices_frozen_before_any_branch(
         plan = {"forward_caps_shared_per_case": cross.bench.Meter.FORWARD_CAPS}
         row.update(status="complete", case_id=case["case_id"])
         analysis.check_row(case, row, plan, "fixture")
+        for field in ("unedited_reads", "pre_edit_reads"):
+            altered = dict(row, read_checks={**row["read_checks"], field: 1})
+            with pytest.raises(ValueError, match="invalid unavailable branch"):
+                analysis.check_row(case, altered, plan, "fixture")
         row["forwards"].clear()
         with pytest.raises(ValueError, match="invalid no-window forward totals"):
             analysis.check_row(case, row, plan, "fixture")

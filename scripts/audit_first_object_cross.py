@@ -68,7 +68,8 @@ def check_row(case, row, plan, checkpoint):
         if len(row["prefix_ids"]) + len(arm["continuation_token_ids"]) > 64:
             raise ValueError("generation cap mismatch")
     if obs["signal"] == "no_window":
-        if paired or "observed_context" in row or not obs["unsupported_reason"] or b0.get("runtime_telemetry"):
+        if (paired or "observed_context" in row or not obs["unsupported_reason"] or b0.get("runtime_telemetry")
+                or checks["unedited_reads"] != 0 or checks.get("pre_edit_reads", 0) != 0):
             raise ValueError("invalid unavailable branch")
         # Without a boundary there is no diagnostic read or branch snapshot.
         expected = {"setup": len(row["prefix_ids"]), "continuation": len(b0["continuation_token_ids"])}
