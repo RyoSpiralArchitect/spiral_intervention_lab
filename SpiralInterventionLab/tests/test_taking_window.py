@@ -100,3 +100,35 @@ def test_reject_tampered_taking_receipt(tmp_path, error):
     (tmp_path / "results.json").write_text(json.dumps(data))
     with pytest.raises(ValueError):
         audit.project(tmp_path)
+
+
+@pytest.mark.parametrize("fault,reason", [
+    ("row", "forward totals differ"),
+    ("both", "disagree with boundary reads"),
+    ("probability", "inconsistent article probability"),
+    ("delta", "inconsistent article probability"),
+    ("nan", "inconsistent article probability"),
+    ("boolean", "inconsistent article probability"),
+    ("baseline", "different baseline article probability"),
+])
+def test_taking_audit_reconciles_physical_counts_and_probabilities(tmp_path, fault, reason):
+    run = json.loads((DIRECTORY / "results.json").read_bytes())
+    row = run["cases"][0]
+    edited = row["counterfactual"]
+    read = edited["readout"]["rows"][0]
+    if fault in ("row", "both"):
+        row["forwards"]["diagnostic"] = {"attempted": 8, "completed": 8}
+        if fault == "both":
+            edited["forwards"]["diagnostic"] = row["forwards"]["diagnostic"]
+    elif fault == "delta":
+        read["probability_delta"] += 0.1
+    else:
+        if fault == "baseline":
+            read["baseline_probability"] += 0.01
+        else:
+            read["edited_probability"] = {"nan": float("nan"), "boolean": True, "probability": 1.01}[fault]
+        read["probability_delta"] = read["edited_probability"] - read["baseline_probability"]
+    (tmp_path / "manifest.json").write_bytes((DIRECTORY / "manifest.json").read_bytes())
+    (tmp_path / "results.json").write_text(json.dumps(run))
+    with pytest.raises(ValueError, match=reason):
+        audit.project(tmp_path)

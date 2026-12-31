@@ -8,6 +8,7 @@ import math
 from pathlib import Path
 
 from SpiralInterventionLab.tasks.role_binding import check_role_frames
+from scripts.audit_first_object_cross import check_branch_counts
 from scripts import run_taking_window as study
 
 
@@ -19,6 +20,11 @@ def check_arm(case, arm, ctx, task):
     score = audit.check_arm(arm, ctx, task)
     logits = arm["boundary_logits"]
     read, = arm["readout"]["rows"]
+    before, after, delta = read["baseline_probability"], read["edited_probability"], read["probability_delta"]
+    if (not all(type(p) in (float, int) and math.isfinite(p) for p in (before, after, delta))
+            or not (0 <= before <= 1 and 0 <= after <= 1)
+            or not math.isclose(after - before, delta, rel_tol=0, abs_tol=1e-12)):
+        raise ValueError("inconsistent article probability")
     if (not arm["output"].startswith(case["prefix"] + " ")
             or len(case["prefix_ids"]) + len(arm["continuation_token_ids"]) > 64
             or arm["baseline_repeat_max_abs_logit_delta"] != 0
@@ -56,11 +62,9 @@ def check_row(case, row, plan, checkpoint, reference):
             or checks["edited_attempts"] != 1 or checks["unedited_reads"] < 5
             or row["write_verified"] is not True):
         raise ValueError("unverified fixed-prefix comparison")
-    if not {"diagnostic", "continuation"} <= row["forwards"].keys():
-        raise ValueError("missing physical forward counts")
-    for phase, counts in row["forwards"].items():
-        if not 0 < counts["attempted"] == counts["completed"] <= plan["forward_caps_shared_per_case"][phase]:
-            raise ValueError("invalid forward counts")
+    if set(row["forwards"]) != {"diagnostic", "continuation"}:
+        raise ValueError("invalid fixed-prefix forward phases")
+    check_branch_counts(row, plan["forward_caps_shared_per_case"])
     base, edit, recipe = row["b0"], row["counterfactual"], row["recipe"]
     write, = edit["runtime_telemetry"]
     op = plan["operation"]
@@ -80,6 +84,9 @@ def check_row(case, row, plan, checkpoint, reference):
         raise ValueError("invalid write or baseline")
     task = study.cross.task_from(case)
     before, after = [check_arm(case, arm, ctx, task) for arm in (base, edit)]
+    if any(arm["readout"]["rows"][0]["baseline_probability"] != before["article_probability"]
+           for arm in (base, edit)):
+        raise ValueError("different baseline article probability")
     if case["primary"] and (before["axes_pass"] or not before["possessive"]):
         raise ValueError("primary failure not reproduced")
     entry = {k: case[k] for k in ("case_id", "parent_id", "context_id", "prefix_form",

@@ -109,6 +109,12 @@ PYTHONNOUSERSITE=1 python3 -B -m scripts.audit_taking_window \
 cmp "$NEW_AUDIT" results/taking_window_20261216/projection.json
 ~~~
 
+For the exact manifest, use the [frozen source](https://github.com/RyoSpiralArchitect/spiral_intervention_lab/tree/1bf9ae41e94734f654fea2ae29f064f56c3bf29d).
+The current checkout can audit the saved branches, but it cannot prepare
+this historical run. It recomputes the parent length study from source;
+the later audit changes trigger `length study changed` before any new
+manifest is written. Use the linked revision for both commands below.
+
 For a separately authorized replication on the same frozen checkout:
 
 ~~~sh
