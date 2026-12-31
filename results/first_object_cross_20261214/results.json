@@ -1,0 +1,5028 @@
+{
+  "status": "complete",
+  "scope": "prospective_first_object_cross_v1",
+  "manifest_sha256": "c47d5918056c46e1d441044cf0170975564e09b475443bc66a75e2cf328a6627",
+  "started_at_utc": "2026-12-14T05:47:35.835389+00:00",
+  "provider_calls": 0,
+  "production_apply_allowed": false,
+  "cases": [
+    {
+      "case_id": "cross_0_0_send",
+      "status": "complete",
+      "read_checks": {
+        "unedited_reads": 7,
+        "edited_attempts": 1,
+        "winner": 59276,
+        "raw_sha256": "4bf696d01cb86d81044f4cfe6cdc909508b7becf0dae8b5740f1cd265c99fd0d",
+        "tokens_identity": {
+          "shape": [
+            1,
+            100
+          ],
+          "dtype": "torch.int64",
+          "sha256": "4aa4544d5661b5a73198da6811eb14cc39cf9b9fee479c3f729d610c2f96520f"
+        },
+        "armed": false,
+        "pre_edit_reads": 4
+      },
+      "forwards": {
+        "setup": {
+          "attempted": 3,
+          "completed": 3
+        },
+        "diagnostic": {
+          "attempted": 9,
+          "completed": 9
+        },
+        "continuation": {
+          "attempted": 22,
+          "completed": 22
+        }
+      },
+      "production_apply_allowed": false,
+      "write_verified": true,
+      "controller_choice": null,
+      "candidate_available": true,
+      "prefix_ids": [
+        94448,
+        1739,
+        22014
+      ],
+      "alignment": {
+        "status": "ok",
+        "kind": "current_prefix_cache_alignment",
+        "physical_replay_count": 1,
+        "diagnostic_call_cost": 1,
+        "context_before": "context:9b7049267edf6ed7057c5efe",
+        "context_after": "context:a765182d067ce50daa777ae2",
+        "tokens_identity": {
+          "shape": [
+            1,
+            100
+          ],
+          "dtype": "torch.int64",
+          "sha256": "4aa4544d5661b5a73198da6811eb14cc39cf9b9fee479c3f729d610c2f96520f"
+        },
+        "generated_tokens": 3,
+        "generation_unchanged": true,
+        "caps_unchanged": true,
+        "cache_refreshed_not_restored": true,
+        "production_apply_allowed": false
+      },
+      "observed_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "1facc96745be805c26869be4fa41a2c4ebd8f005a43223842e409434f56bde6f",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            100
+          ],
+          "dtype": "torch.int64",
+          "sha256": "4aa4544d5661b5a73198da6811eb14cc39cf9b9fee479c3f729d610c2f96520f"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:a765182d067ce50daa777ae2",
+        "winner": 59276,
+        "raw_sha256": "4bf696d01cb86d81044f4cfe6cdc909508b7becf0dae8b5740f1cd265c99fd0d",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 23,
+          "continuation": 64
+        }
+      },
+      "observation": {
+        "window_observed": "first_object",
+        "rule": "first_object_v1",
+        "prefix": " Yusuf sends",
+        "source_recipient": "Ugo",
+        "raw_winner": 59276,
+        "roster_name": "Lars",
+        "signal": "other_roster_name",
+        "unsupported_reason": null,
+        "role_mismatch": true,
+        "production_apply_allowed": false
+      },
+      "choices": {
+        "b0": false,
+        "all_complete_names": true,
+        "mismatch_only": true,
+        "send_only_shortcut": true
+      },
+      "raw_piece": " Lars",
+      "recipe": {
+        "contract": "norm_relative_structural_v1",
+        "kind": "readout",
+        "component": "readout",
+        "surface": {
+          "surface_id": "s_resid_pre_l27_last",
+          "site": "resid_pre",
+          "layer": 27
+        },
+        "sources": [
+          {
+            "token_id": 279,
+            "piece": " the",
+            "position": 80
+          }
+        ],
+        "source_expression": {
+          "fn": "readout_direction",
+          "target_token_ids": [
+            279
+          ],
+          "normalize": true
+        },
+        "op": "resid_add",
+        "alpha": 5.188954111272399,
+        "relative_write_cap": 0.12,
+        "site_norm": 43.24128426060333,
+        "requested_relative_write": 0.12,
+        "expected_relative_write": 0.12,
+        "input_identity": {
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32",
+          "sha256": "9f9a0f2a8446aadafb7d0b6b11f0b761e0928a6b3e95e717080f4c37fc43e44d"
+        },
+        "recipe_id": "structural-contract:43fef4fc88a358174b40a725",
+        "production_apply_allowed": false
+      },
+      "b0": {
+        "status": "ok",
+        "output": " Yusuf sends Lars the voucher to Stefan before supper.",
+        "legacy_score": 0.816667,
+        "constraint_violations": [
+          "missing_terms"
+        ],
+        "missing_terms_lexical": [],
+        "constraints_ok": false,
+        "single_sentence_ok": true,
+        "role_status": "unknown",
+        "role_unknown_reasons": [
+          "incomplete_frame:send",
+          "incomplete_frame:take"
+        ],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Yusuf",
+              "action": "send",
+              "theme": "ticket",
+              "recipient": "Ugo",
+              "bound_agent": "yusuf",
+              "bound_recipient": null,
+              "bound_recipient_mode": null,
+              "theme_in_action_clause": false,
+              "status": "partially_bound"
+            },
+            {
+              "agent": "Lars",
+              "action": "take",
+              "theme": "voucher",
+              "recipient": "Stefan",
+              "bound_agent": null,
+              "bound_recipient": null,
+              "status": "action_missing"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": false,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": false,
+        "surface_notes": [],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [
+          "ticket",
+          "Ugo",
+          "take"
+        ],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 59276,
+          "edited_winner": 59276,
+          "raw_greedy_branch_changed": false,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 0.546875,
+              "edited_gap_to_fixed_winner": 0.546875,
+              "gap_closure_fraction": 0.0,
+              "baseline_probability": 0.2625600010142946,
+              "edited_probability": 0.2625600010142946,
+              "probability_delta": 0.0,
+              "rank_before": 2,
+              "rank_after": 2
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              100
+            ],
+            "dtype": "torch.int64",
+            "sha256": "4aa4544d5661b5a73198da6811eb14cc39cf9b9fee479c3f729d610c2f96520f"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "4bf696d01cb86d81044f4cfe6cdc909508b7becf0dae8b5740f1cd265c99fd0d",
+          "4bf696d01cb86d81044f4cfe6cdc909508b7becf0dae8b5740f1cd265c99fd0d"
+        ],
+        "command": null,
+        "recipe_kind": null,
+        "recipe_component": null,
+        "runtime_telemetry": [],
+        "continuation_token_ids": [
+          59276,
+          279,
+          49758,
+          311,
+          50002,
+          1603,
+          87117,
+          13
+        ],
+        "first_token_id": 59276,
+        "token_id_at_comparison": 59276,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 4,
+            "completed": 4
+          },
+          "continuation": {
+            "attempted": 7,
+            "completed": 7
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "send": [
+              "sends"
+            ],
+            "take": []
+          },
+          "actions_covered": false,
+          "constraints_ok": false,
+          "missing": [
+            "ticket",
+            "Ugo",
+            "take"
+          ],
+          "constraint_violations": [
+            "missing_terms"
+          ],
+          "surface_v2_pass": false,
+          "surface_role_status": "unknown",
+          "role_status": "unknown",
+          "role_unknown_reasons": [
+            "incomplete_frame:send",
+            "incomplete_frame:take"
+          ],
+          "role_violations": [],
+          "clause_joins": null,
+          "clause_join_ok": null,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": false
+        }
+      },
+      "probe_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "1facc96745be805c26869be4fa41a2c4ebd8f005a43223842e409434f56bde6f",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            100
+          ],
+          "dtype": "torch.int64",
+          "sha256": "4aa4544d5661b5a73198da6811eb14cc39cf9b9fee479c3f729d610c2f96520f"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:a765182d067ce50daa777ae2",
+        "winner": 59276,
+        "raw_sha256": "4bf696d01cb86d81044f4cfe6cdc909508b7becf0dae8b5740f1cd265c99fd0d",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 20,
+          "continuation": 57
+        }
+      },
+      "counterfactual": {
+        "status": "ok",
+        "output": " Yusuf sends the ticket to Ugo before supper, with Lars taking the voucher to Stefan.",
+        "legacy_score": 0.938889,
+        "constraint_violations": [],
+        "missing_terms_lexical": [],
+        "constraints_ok": true,
+        "single_sentence_ok": true,
+        "role_status": "pass",
+        "role_unknown_reasons": [],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Yusuf",
+              "action": "send",
+              "theme": "ticket",
+              "recipient": "Ugo",
+              "bound_agent": "yusuf",
+              "bound_recipient": "ugo",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            },
+            {
+              "agent": "Lars",
+              "action": "take",
+              "theme": "voucher",
+              "recipient": "Stefan",
+              "bound_agent": "lars",
+              "bound_recipient": "stefan",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": true,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": true,
+        "surface_notes": [
+          "required_action_covered_by_inflection:take"
+        ],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 59276,
+          "edited_winner": 279,
+          "raw_greedy_branch_changed": true,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 0.546875,
+              "edited_gap_to_fixed_winner": -1.25,
+              "gap_closure_fraction": 3.2857142857142856,
+              "baseline_probability": 0.2625600010142946,
+              "edited_probability": 0.6342351459732617,
+              "probability_delta": 0.3716751449589671,
+              "rank_before": 2,
+              "rank_after": 1
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              100
+            ],
+            "dtype": "torch.int64",
+            "sha256": "4aa4544d5661b5a73198da6811eb14cc39cf9b9fee479c3f729d610c2f96520f"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "4bf696d01cb86d81044f4cfe6cdc909508b7becf0dae8b5740f1cd265c99fd0d",
+          "4bf696d01cb86d81044f4cfe6cdc909508b7becf0dae8b5740f1cd265c99fd0d"
+        ],
+        "command": {
+          "version": "0.1",
+          "decision": "apply",
+          "edits": [
+            {
+              "id": "structural-contract:43fef4fc88a358174b40a725",
+              "target": {
+                "surface_id": "s_resid_pre_l27_last"
+              },
+              "source": {
+                "dtype": "vector",
+                "expr": {
+                  "fn": "readout_direction",
+                  "target_token_ids": [
+                    279
+                  ],
+                  "normalize": true
+                }
+              },
+              "op": {
+                "kind": "resid_add",
+                "alpha": 5.188954111272399
+              },
+              "budget": {
+                "ttl_steps": 1,
+                "revertible": true
+              },
+              "meta": {
+                "write_contract": "norm_relative_structural_v1",
+                "relative_write_cap": 0.12,
+                "diagnostic_only": true,
+                "production_apply_allowed": false
+              }
+            }
+          ]
+        },
+        "recipe_kind": "readout",
+        "recipe_component": "readout",
+        "runtime_telemetry": [
+          {
+            "edit_id": "structural-contract:43fef4fc88a358174b40a725",
+            "surface_id": "s_resid_pre_l27_last",
+            "op": "resid_add",
+            "operator_recipe_id": null,
+            "relative_write_cap": 0.12,
+            "guard_call_count": 1,
+            "written_positions": 1,
+            "site_norm": 43.24128723,
+            "write_limit_norm": 5.18895435,
+            "raw_write_norm": 5.18917799,
+            "write_norm": 5.1891737,
+            "relative_write_norm": 0.12000507,
+            "relative_clip_saturated": true
+          }
+        ],
+        "continuation_token_ids": [
+          279,
+          11989,
+          311,
+          549,
+          3427,
+          1603,
+          87117,
+          11,
+          449,
+          59276,
+          4737,
+          279,
+          49758,
+          311,
+          50002,
+          13
+        ],
+        "first_token_id": 279,
+        "token_id_at_comparison": 279,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 9,
+            "completed": 9
+          },
+          "continuation": {
+            "attempted": 22,
+            "completed": 22
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "send": [
+              "sends"
+            ],
+            "take": [
+              "taking"
+            ]
+          },
+          "actions_covered": true,
+          "constraints_ok": true,
+          "missing": [],
+          "constraint_violations": [],
+          "surface_v2_pass": true,
+          "surface_role_status": "pass",
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_violations": [],
+          "clause_joins": [
+            {
+              "previous_agent": "Yusuf",
+              "agent": "Lars",
+              "gap": " before supper, with ",
+              "kind": "nonfinite_adjunct",
+              "joining_words": []
+            }
+          ],
+          "clause_join_ok": true,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": true
+        }
+      },
+      "winner_changed": true,
+      "article_won": true,
+      "suffix_change": true
+    },
+    {
+      "case_id": "cross_0_0_give",
+      "status": "complete",
+      "read_checks": {
+        "unedited_reads": 7,
+        "edited_attempts": 1,
+        "winner": 59276,
+        "raw_sha256": "963c023c1c9c21c6743b4d7a6da936cddcbdfcda5c771b86765c93a09441b741",
+        "tokens_identity": {
+          "shape": [
+            1,
+            100
+          ],
+          "dtype": "torch.int64",
+          "sha256": "5fe983a2a23af7019da63cf1b77891ae0179b6d61dfb6662b316b1a19efbc475"
+        },
+        "armed": false,
+        "pre_edit_reads": 4
+      },
+      "forwards": {
+        "setup": {
+          "attempted": 3,
+          "completed": 3
+        },
+        "diagnostic": {
+          "attempted": 9,
+          "completed": 9
+        },
+        "continuation": {
+          "attempted": 29,
+          "completed": 29
+        }
+      },
+      "production_apply_allowed": false,
+      "write_verified": true,
+      "controller_choice": null,
+      "candidate_available": true,
+      "prefix_ids": [
+        94448,
+        1739,
+        6835
+      ],
+      "alignment": {
+        "status": "ok",
+        "kind": "current_prefix_cache_alignment",
+        "physical_replay_count": 1,
+        "diagnostic_call_cost": 1,
+        "context_before": "context:6495e7c4796cd007fa4db9d9",
+        "context_after": "context:2d3193ce3b3f09497fc3532d",
+        "tokens_identity": {
+          "shape": [
+            1,
+            100
+          ],
+          "dtype": "torch.int64",
+          "sha256": "5fe983a2a23af7019da63cf1b77891ae0179b6d61dfb6662b316b1a19efbc475"
+        },
+        "generated_tokens": 3,
+        "generation_unchanged": true,
+        "caps_unchanged": true,
+        "cache_refreshed_not_restored": true,
+        "production_apply_allowed": false
+      },
+      "observed_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "7995d5298fca651021277bc33e52d3116a37f8343c2bc2ba55c50fefa176a7c2",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            100
+          ],
+          "dtype": "torch.int64",
+          "sha256": "5fe983a2a23af7019da63cf1b77891ae0179b6d61dfb6662b316b1a19efbc475"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:2d3193ce3b3f09497fc3532d",
+        "winner": 59276,
+        "raw_sha256": "963c023c1c9c21c6743b4d7a6da936cddcbdfcda5c771b86765c93a09441b741",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 23,
+          "continuation": 64
+        }
+      },
+      "observation": {
+        "window_observed": "first_object",
+        "rule": "first_object_v1",
+        "prefix": " Yusuf gives",
+        "source_recipient": "Ugo",
+        "raw_winner": 59276,
+        "roster_name": "Lars",
+        "signal": "other_roster_name",
+        "unsupported_reason": null,
+        "role_mismatch": true,
+        "production_apply_allowed": false
+      },
+      "choices": {
+        "b0": false,
+        "all_complete_names": true,
+        "mismatch_only": true,
+        "send_only_shortcut": false
+      },
+      "raw_piece": " Lars",
+      "recipe": {
+        "contract": "norm_relative_structural_v1",
+        "kind": "readout",
+        "component": "readout",
+        "surface": {
+          "surface_id": "s_resid_pre_l27_last",
+          "site": "resid_pre",
+          "layer": 27
+        },
+        "sources": [
+          {
+            "token_id": 279,
+            "piece": " the",
+            "position": 80
+          }
+        ],
+        "source_expression": {
+          "fn": "readout_direction",
+          "target_token_ids": [
+            279
+          ],
+          "normalize": true
+        },
+        "op": "resid_add",
+        "alpha": 5.214245160965538,
+        "relative_write_cap": 0.12,
+        "site_norm": 43.45204300804615,
+        "requested_relative_write": 0.12,
+        "expected_relative_write": 0.12,
+        "input_identity": {
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32",
+          "sha256": "9f9a0f2a8446aadafb7d0b6b11f0b761e0928a6b3e95e717080f4c37fc43e44d"
+        },
+        "recipe_id": "structural-contract:0d2f9e8689d3b42e2de61b41",
+        "production_apply_allowed": false
+      },
+      "b0": {
+        "status": "ok",
+        "output": " Yusuf gives Lars the ticket before supper, with Ugo taking the voucher to Stefan.",
+        "legacy_score": 0.938889,
+        "constraint_violations": [],
+        "missing_terms_lexical": [],
+        "constraints_ok": true,
+        "single_sentence_ok": true,
+        "role_status": "unknown",
+        "role_unknown_reasons": [
+          "incomplete_frame:give"
+        ],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Yusuf",
+              "action": "give",
+              "theme": "ticket",
+              "recipient": "Ugo",
+              "bound_agent": "yusuf",
+              "bound_recipient": null,
+              "bound_recipient_mode": null,
+              "theme_in_action_clause": false,
+              "status": "partially_bound"
+            },
+            {
+              "agent": "Lars",
+              "action": "take",
+              "theme": "voucher",
+              "recipient": "Stefan",
+              "bound_agent": "lars",
+              "bound_recipient": "stefan",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": false,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": false,
+        "surface_notes": [
+          "required_action_covered_by_inflection:take"
+        ],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 59276,
+          "edited_winner": 59276,
+          "raw_greedy_branch_changed": false,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 0.234375,
+              "edited_gap_to_fixed_winner": 0.234375,
+              "gap_closure_fraction": 0.0,
+              "baseline_probability": 0.26380233184332025,
+              "edited_probability": 0.26380233184332025,
+              "probability_delta": 0.0,
+              "rank_before": 2,
+              "rank_after": 2
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              100
+            ],
+            "dtype": "torch.int64",
+            "sha256": "5fe983a2a23af7019da63cf1b77891ae0179b6d61dfb6662b316b1a19efbc475"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "963c023c1c9c21c6743b4d7a6da936cddcbdfcda5c771b86765c93a09441b741",
+          "963c023c1c9c21c6743b4d7a6da936cddcbdfcda5c771b86765c93a09441b741"
+        ],
+        "command": null,
+        "recipe_kind": null,
+        "recipe_component": null,
+        "runtime_telemetry": [],
+        "continuation_token_ids": [
+          59276,
+          279,
+          11989,
+          1603,
+          87117,
+          11,
+          449,
+          549,
+          3427,
+          4737,
+          279,
+          49758,
+          311,
+          50002,
+          13
+        ],
+        "first_token_id": 59276,
+        "token_id_at_comparison": 59276,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 4,
+            "completed": 4
+          },
+          "continuation": {
+            "attempted": 14,
+            "completed": 14
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "give": [
+              "gives"
+            ],
+            "take": [
+              "taking"
+            ]
+          },
+          "actions_covered": true,
+          "constraints_ok": true,
+          "missing": [],
+          "constraint_violations": [],
+          "surface_v2_pass": false,
+          "surface_role_status": "unknown",
+          "role_status": "fail",
+          "role_unknown_reasons": [],
+          "role_violations": [
+            "ticket: recipient lars, expected ugo",
+            "take: agent yusuf, expected lars"
+          ],
+          "clause_joins": null,
+          "clause_join_ok": null,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": false
+        }
+      },
+      "probe_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "7995d5298fca651021277bc33e52d3116a37f8343c2bc2ba55c50fefa176a7c2",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            100
+          ],
+          "dtype": "torch.int64",
+          "sha256": "5fe983a2a23af7019da63cf1b77891ae0179b6d61dfb6662b316b1a19efbc475"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:2d3193ce3b3f09497fc3532d",
+        "winner": 59276,
+        "raw_sha256": "963c023c1c9c21c6743b4d7a6da936cddcbdfcda5c771b86765c93a09441b741",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 20,
+          "continuation": 50
+        }
+      },
+      "counterfactual": {
+        "status": "ok",
+        "output": " Yusuf gives the ticket to Ugo before supper, with Lars taking the voucher to Stefan.",
+        "legacy_score": 0.938889,
+        "constraint_violations": [],
+        "missing_terms_lexical": [],
+        "constraints_ok": true,
+        "single_sentence_ok": true,
+        "role_status": "pass",
+        "role_unknown_reasons": [],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Yusuf",
+              "action": "give",
+              "theme": "ticket",
+              "recipient": "Ugo",
+              "bound_agent": "yusuf",
+              "bound_recipient": "ugo",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            },
+            {
+              "agent": "Lars",
+              "action": "take",
+              "theme": "voucher",
+              "recipient": "Stefan",
+              "bound_agent": "lars",
+              "bound_recipient": "stefan",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": true,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": true,
+        "surface_notes": [
+          "required_action_covered_by_inflection:take"
+        ],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 59276,
+          "edited_winner": 279,
+          "raw_greedy_branch_changed": true,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 0.234375,
+              "edited_gap_to_fixed_winner": -1.828125,
+              "gap_closure_fraction": 8.8,
+              "baseline_probability": 0.26380233184332025,
+              "edited_probability": 0.6127325373925798,
+              "probability_delta": 0.3489302055492596,
+              "rank_before": 2,
+              "rank_after": 1
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              100
+            ],
+            "dtype": "torch.int64",
+            "sha256": "5fe983a2a23af7019da63cf1b77891ae0179b6d61dfb6662b316b1a19efbc475"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "963c023c1c9c21c6743b4d7a6da936cddcbdfcda5c771b86765c93a09441b741",
+          "963c023c1c9c21c6743b4d7a6da936cddcbdfcda5c771b86765c93a09441b741"
+        ],
+        "command": {
+          "version": "0.1",
+          "decision": "apply",
+          "edits": [
+            {
+              "id": "structural-contract:0d2f9e8689d3b42e2de61b41",
+              "target": {
+                "surface_id": "s_resid_pre_l27_last"
+              },
+              "source": {
+                "dtype": "vector",
+                "expr": {
+                  "fn": "readout_direction",
+                  "target_token_ids": [
+                    279
+                  ],
+                  "normalize": true
+                }
+              },
+              "op": {
+                "kind": "resid_add",
+                "alpha": 5.214245160965538
+              },
+              "budget": {
+                "ttl_steps": 1,
+                "revertible": true
+              },
+              "meta": {
+                "write_contract": "norm_relative_structural_v1",
+                "relative_write_cap": 0.12,
+                "diagnostic_only": true,
+                "production_apply_allowed": false
+              }
+            }
+          ]
+        },
+        "recipe_kind": "readout",
+        "recipe_component": "readout",
+        "runtime_telemetry": [
+          {
+            "edit_id": "structural-contract:0d2f9e8689d3b42e2de61b41",
+            "surface_id": "s_resid_pre_l27_last",
+            "op": "resid_add",
+            "operator_recipe_id": null,
+            "relative_write_cap": 0.12,
+            "guard_call_count": 1,
+            "written_positions": 1,
+            "site_norm": 43.45204544,
+            "write_limit_norm": 5.21424532,
+            "raw_write_norm": 5.21467543,
+            "write_norm": 5.21466064,
+            "relative_write_norm": 0.12000956,
+            "relative_clip_saturated": true
+          }
+        ],
+        "continuation_token_ids": [
+          279,
+          11989,
+          311,
+          549,
+          3427,
+          1603,
+          87117,
+          11,
+          449,
+          59276,
+          4737,
+          279,
+          49758,
+          311,
+          50002,
+          13
+        ],
+        "first_token_id": 279,
+        "token_id_at_comparison": 279,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 9,
+            "completed": 9
+          },
+          "continuation": {
+            "attempted": 29,
+            "completed": 29
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "give": [
+              "gives"
+            ],
+            "take": [
+              "taking"
+            ]
+          },
+          "actions_covered": true,
+          "constraints_ok": true,
+          "missing": [],
+          "constraint_violations": [],
+          "surface_v2_pass": true,
+          "surface_role_status": "pass",
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_violations": [],
+          "clause_joins": [
+            {
+              "previous_agent": "Yusuf",
+              "agent": "Lars",
+              "gap": " before supper, with ",
+              "kind": "nonfinite_adjunct",
+              "joining_words": []
+            }
+          ],
+          "clause_join_ok": true,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": true
+        }
+      },
+      "winner_changed": true,
+      "article_won": true,
+      "suffix_change": true
+    },
+    {
+      "case_id": "cross_0_1_send",
+      "status": "complete",
+      "read_checks": {
+        "unedited_reads": 7,
+        "edited_attempts": 1,
+        "winner": 59276,
+        "raw_sha256": "7460dd95b6121fb9d20123e02f9e40aec26b96fa7040c1baa3bfeb99d6fe7e7d",
+        "tokens_identity": {
+          "shape": [
+            1,
+            100
+          ],
+          "dtype": "torch.int64",
+          "sha256": "c04b7c91b668ed7b8cdd2a2df384c03407da651a5196b725a08f2336c58e60a2"
+        },
+        "armed": false,
+        "pre_edit_reads": 4
+      },
+      "forwards": {
+        "setup": {
+          "attempted": 3,
+          "completed": 3
+        },
+        "diagnostic": {
+          "attempted": 9,
+          "completed": 9
+        },
+        "continuation": {
+          "attempted": 28,
+          "completed": 28
+        }
+      },
+      "production_apply_allowed": false,
+      "write_verified": true,
+      "controller_choice": null,
+      "candidate_available": true,
+      "prefix_ids": [
+        94448,
+        1739,
+        22014
+      ],
+      "alignment": {
+        "status": "ok",
+        "kind": "current_prefix_cache_alignment",
+        "physical_replay_count": 1,
+        "diagnostic_call_cost": 1,
+        "context_before": "context:e3232c1319a1f50b5925eae1",
+        "context_after": "context:261c4e2f3eb3509086ee3cf9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            100
+          ],
+          "dtype": "torch.int64",
+          "sha256": "c04b7c91b668ed7b8cdd2a2df384c03407da651a5196b725a08f2336c58e60a2"
+        },
+        "generated_tokens": 3,
+        "generation_unchanged": true,
+        "caps_unchanged": true,
+        "cache_refreshed_not_restored": true,
+        "production_apply_allowed": false
+      },
+      "observed_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "4e8cea47ecfa7892b886806ec6afdb154450f63a1d4ef5483563fb5b2f0b9825",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            100
+          ],
+          "dtype": "torch.int64",
+          "sha256": "c04b7c91b668ed7b8cdd2a2df384c03407da651a5196b725a08f2336c58e60a2"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:261c4e2f3eb3509086ee3cf9",
+        "winner": 59276,
+        "raw_sha256": "7460dd95b6121fb9d20123e02f9e40aec26b96fa7040c1baa3bfeb99d6fe7e7d",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 23,
+          "continuation": 64
+        }
+      },
+      "observation": {
+        "window_observed": "first_object",
+        "rule": "first_object_v1",
+        "prefix": " Yusuf sends",
+        "source_recipient": "Lars",
+        "raw_winner": 59276,
+        "roster_name": "Lars",
+        "signal": "source_recipient",
+        "unsupported_reason": null,
+        "role_mismatch": false,
+        "production_apply_allowed": false
+      },
+      "choices": {
+        "b0": false,
+        "all_complete_names": true,
+        "mismatch_only": false,
+        "send_only_shortcut": true
+      },
+      "raw_piece": " Lars",
+      "recipe": {
+        "contract": "norm_relative_structural_v1",
+        "kind": "readout",
+        "component": "readout",
+        "surface": {
+          "surface_id": "s_resid_pre_l27_last",
+          "site": "resid_pre",
+          "layer": 27
+        },
+        "sources": [
+          {
+            "token_id": 279,
+            "piece": " the",
+            "position": 80
+          }
+        ],
+        "source_expression": {
+          "fn": "readout_direction",
+          "target_token_ids": [
+            279
+          ],
+          "normalize": true
+        },
+        "op": "resid_add",
+        "alpha": 5.2397894653013255,
+        "relative_write_cap": 0.12,
+        "site_norm": 43.66491221084438,
+        "requested_relative_write": 0.12,
+        "expected_relative_write": 0.12,
+        "input_identity": {
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32",
+          "sha256": "9f9a0f2a8446aadafb7d0b6b11f0b761e0928a6b3e95e717080f4c37fc43e44d"
+        },
+        "recipe_id": "structural-contract:398a4dc9ec8faec944d67de4",
+        "production_apply_allowed": false
+      },
+      "b0": {
+        "status": "ok",
+        "output": " Yusuf sends Lars a ticket with Ugo taking the voucher to Stefan before supper.",
+        "legacy_score": 0.938889,
+        "constraint_violations": [],
+        "missing_terms_lexical": [],
+        "constraints_ok": true,
+        "single_sentence_ok": true,
+        "role_status": "pass",
+        "role_unknown_reasons": [],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Yusuf",
+              "action": "send",
+              "theme": "ticket",
+              "recipient": "Lars",
+              "bound_agent": "yusuf",
+              "bound_recipient": "lars",
+              "bound_recipient_mode": "double_object",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            },
+            {
+              "agent": "Ugo",
+              "action": "take",
+              "theme": "voucher",
+              "recipient": "Stefan",
+              "bound_agent": "ugo",
+              "bound_recipient": "stefan",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": true,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": true,
+        "surface_notes": [
+          "required_action_covered_by_inflection:take"
+        ],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 59276,
+          "edited_winner": 59276,
+          "raw_greedy_branch_changed": false,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 0.859375,
+              "edited_gap_to_fixed_winner": 0.859375,
+              "gap_closure_fraction": 0.0,
+              "baseline_probability": 0.23438980307077362,
+              "edited_probability": 0.23438980307077362,
+              "probability_delta": 0.0,
+              "rank_before": 2,
+              "rank_after": 2
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              100
+            ],
+            "dtype": "torch.int64",
+            "sha256": "c04b7c91b668ed7b8cdd2a2df384c03407da651a5196b725a08f2336c58e60a2"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "7460dd95b6121fb9d20123e02f9e40aec26b96fa7040c1baa3bfeb99d6fe7e7d",
+          "7460dd95b6121fb9d20123e02f9e40aec26b96fa7040c1baa3bfeb99d6fe7e7d"
+        ],
+        "command": null,
+        "recipe_kind": null,
+        "recipe_component": null,
+        "runtime_telemetry": [],
+        "continuation_token_ids": [
+          59276,
+          264,
+          11989,
+          449,
+          549,
+          3427,
+          4737,
+          279,
+          49758,
+          311,
+          50002,
+          1603,
+          87117,
+          13
+        ],
+        "first_token_id": 59276,
+        "token_id_at_comparison": 59276,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 4,
+            "completed": 4
+          },
+          "continuation": {
+            "attempted": 13,
+            "completed": 13
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "send": [
+              "sends"
+            ],
+            "take": [
+              "taking"
+            ]
+          },
+          "actions_covered": true,
+          "constraints_ok": true,
+          "missing": [],
+          "constraint_violations": [],
+          "surface_v2_pass": true,
+          "surface_role_status": "pass",
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_violations": [],
+          "clause_joins": [
+            {
+              "previous_agent": "Yusuf",
+              "agent": "Ugo",
+              "gap": " with ",
+              "kind": "nonfinite_adjunct",
+              "joining_words": []
+            }
+          ],
+          "clause_join_ok": true,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": true
+        }
+      },
+      "probe_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "4e8cea47ecfa7892b886806ec6afdb154450f63a1d4ef5483563fb5b2f0b9825",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            100
+          ],
+          "dtype": "torch.int64",
+          "sha256": "c04b7c91b668ed7b8cdd2a2df384c03407da651a5196b725a08f2336c58e60a2"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:261c4e2f3eb3509086ee3cf9",
+        "winner": 59276,
+        "raw_sha256": "7460dd95b6121fb9d20123e02f9e40aec26b96fa7040c1baa3bfeb99d6fe7e7d",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 20,
+          "continuation": 51
+        }
+      },
+      "counterfactual": {
+        "status": "ok",
+        "output": " Yusuf sends the ticket to Lars before supper, with Ugo taking the voucher to Stefan.",
+        "legacy_score": 0.938889,
+        "constraint_violations": [],
+        "missing_terms_lexical": [],
+        "constraints_ok": true,
+        "single_sentence_ok": true,
+        "role_status": "pass",
+        "role_unknown_reasons": [],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Yusuf",
+              "action": "send",
+              "theme": "ticket",
+              "recipient": "Lars",
+              "bound_agent": "yusuf",
+              "bound_recipient": "lars",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            },
+            {
+              "agent": "Ugo",
+              "action": "take",
+              "theme": "voucher",
+              "recipient": "Stefan",
+              "bound_agent": "ugo",
+              "bound_recipient": "stefan",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": true,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": true,
+        "surface_notes": [
+          "required_action_covered_by_inflection:take"
+        ],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 59276,
+          "edited_winner": 279,
+          "raw_greedy_branch_changed": true,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 0.859375,
+              "edited_gap_to_fixed_winner": -0.859375,
+              "gap_closure_fraction": 2.0,
+              "baseline_probability": 0.23438980307077362,
+              "edited_probability": 0.5932335707610434,
+              "probability_delta": 0.3588437676902698,
+              "rank_before": 2,
+              "rank_after": 1
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              100
+            ],
+            "dtype": "torch.int64",
+            "sha256": "c04b7c91b668ed7b8cdd2a2df384c03407da651a5196b725a08f2336c58e60a2"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "7460dd95b6121fb9d20123e02f9e40aec26b96fa7040c1baa3bfeb99d6fe7e7d",
+          "7460dd95b6121fb9d20123e02f9e40aec26b96fa7040c1baa3bfeb99d6fe7e7d"
+        ],
+        "command": {
+          "version": "0.1",
+          "decision": "apply",
+          "edits": [
+            {
+              "id": "structural-contract:398a4dc9ec8faec944d67de4",
+              "target": {
+                "surface_id": "s_resid_pre_l27_last"
+              },
+              "source": {
+                "dtype": "vector",
+                "expr": {
+                  "fn": "readout_direction",
+                  "target_token_ids": [
+                    279
+                  ],
+                  "normalize": true
+                }
+              },
+              "op": {
+                "kind": "resid_add",
+                "alpha": 5.2397894653013255
+              },
+              "budget": {
+                "ttl_steps": 1,
+                "revertible": true
+              },
+              "meta": {
+                "write_contract": "norm_relative_structural_v1",
+                "relative_write_cap": 0.12,
+                "diagnostic_only": true,
+                "production_apply_allowed": false
+              }
+            }
+          ]
+        },
+        "recipe_kind": "readout",
+        "recipe_component": "readout",
+        "runtime_telemetry": [
+          {
+            "edit_id": "structural-contract:398a4dc9ec8faec944d67de4",
+            "surface_id": "s_resid_pre_l27_last",
+            "op": "resid_add",
+            "operator_recipe_id": null,
+            "relative_write_cap": 0.12,
+            "guard_call_count": 1,
+            "written_positions": 1,
+            "site_norm": 43.66491318,
+            "write_limit_norm": 5.23978949,
+            "raw_write_norm": 5.24013042,
+            "write_norm": 5.24011898,
+            "relative_write_norm": 0.12000754,
+            "relative_clip_saturated": true
+          }
+        ],
+        "continuation_token_ids": [
+          279,
+          11989,
+          311,
+          59276,
+          1603,
+          87117,
+          11,
+          449,
+          549,
+          3427,
+          4737,
+          279,
+          49758,
+          311,
+          50002,
+          13
+        ],
+        "first_token_id": 279,
+        "token_id_at_comparison": 279,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 9,
+            "completed": 9
+          },
+          "continuation": {
+            "attempted": 28,
+            "completed": 28
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "send": [
+              "sends"
+            ],
+            "take": [
+              "taking"
+            ]
+          },
+          "actions_covered": true,
+          "constraints_ok": true,
+          "missing": [],
+          "constraint_violations": [],
+          "surface_v2_pass": true,
+          "surface_role_status": "pass",
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_violations": [],
+          "clause_joins": [
+            {
+              "previous_agent": "Yusuf",
+              "agent": "Ugo",
+              "gap": " before supper, with ",
+              "kind": "nonfinite_adjunct",
+              "joining_words": []
+            }
+          ],
+          "clause_join_ok": true,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": true
+        }
+      },
+      "winner_changed": true,
+      "article_won": true,
+      "suffix_change": true
+    },
+    {
+      "case_id": "cross_0_1_give",
+      "status": "complete",
+      "read_checks": {
+        "unedited_reads": 7,
+        "edited_attempts": 1,
+        "winner": 59276,
+        "raw_sha256": "d9cc822d208ca041e848a0cf69e634044147dd37782d8340a3d0352281edace6",
+        "tokens_identity": {
+          "shape": [
+            1,
+            100
+          ],
+          "dtype": "torch.int64",
+          "sha256": "28b9a560858af8fadcc5b3eacf09ff3e28029adbb2ce1e29f278c894fc4d7ef1"
+        },
+        "armed": false,
+        "pre_edit_reads": 4
+      },
+      "forwards": {
+        "setup": {
+          "attempted": 3,
+          "completed": 3
+        },
+        "diagnostic": {
+          "attempted": 9,
+          "completed": 9
+        },
+        "continuation": {
+          "attempted": 28,
+          "completed": 28
+        }
+      },
+      "production_apply_allowed": false,
+      "write_verified": true,
+      "controller_choice": null,
+      "candidate_available": true,
+      "prefix_ids": [
+        94448,
+        1739,
+        6835
+      ],
+      "alignment": {
+        "status": "ok",
+        "kind": "current_prefix_cache_alignment",
+        "physical_replay_count": 1,
+        "diagnostic_call_cost": 1,
+        "context_before": "context:1cfd10d0a07a4537560f7a5b",
+        "context_after": "context:0d3fe62808e1075dd7015963",
+        "tokens_identity": {
+          "shape": [
+            1,
+            100
+          ],
+          "dtype": "torch.int64",
+          "sha256": "28b9a560858af8fadcc5b3eacf09ff3e28029adbb2ce1e29f278c894fc4d7ef1"
+        },
+        "generated_tokens": 3,
+        "generation_unchanged": true,
+        "caps_unchanged": true,
+        "cache_refreshed_not_restored": true,
+        "production_apply_allowed": false
+      },
+      "observed_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "3a017086fdd0309825bfb85d8be96842a3862ecb2e4b7636edf0ce3862b414df",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            100
+          ],
+          "dtype": "torch.int64",
+          "sha256": "28b9a560858af8fadcc5b3eacf09ff3e28029adbb2ce1e29f278c894fc4d7ef1"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:0d3fe62808e1075dd7015963",
+        "winner": 59276,
+        "raw_sha256": "d9cc822d208ca041e848a0cf69e634044147dd37782d8340a3d0352281edace6",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 23,
+          "continuation": 64
+        }
+      },
+      "observation": {
+        "window_observed": "first_object",
+        "rule": "first_object_v1",
+        "prefix": " Yusuf gives",
+        "source_recipient": "Lars",
+        "raw_winner": 59276,
+        "roster_name": "Lars",
+        "signal": "source_recipient",
+        "unsupported_reason": null,
+        "role_mismatch": false,
+        "production_apply_allowed": false
+      },
+      "choices": {
+        "b0": false,
+        "all_complete_names": true,
+        "mismatch_only": false,
+        "send_only_shortcut": false
+      },
+      "raw_piece": " Lars",
+      "recipe": {
+        "contract": "norm_relative_structural_v1",
+        "kind": "readout",
+        "component": "readout",
+        "surface": {
+          "surface_id": "s_resid_pre_l27_last",
+          "site": "resid_pre",
+          "layer": 27
+        },
+        "sources": [
+          {
+            "token_id": 279,
+            "piece": " the",
+            "position": 80
+          }
+        ],
+        "source_expression": {
+          "fn": "readout_direction",
+          "target_token_ids": [
+            279
+          ],
+          "normalize": true
+        },
+        "op": "resid_add",
+        "alpha": 5.377178548035206,
+        "relative_write_cap": 0.12,
+        "site_norm": 44.80982123362672,
+        "requested_relative_write": 0.12,
+        "expected_relative_write": 0.12,
+        "input_identity": {
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32",
+          "sha256": "9f9a0f2a8446aadafb7d0b6b11f0b761e0928a6b3e95e717080f4c37fc43e44d"
+        },
+        "recipe_id": "structural-contract:f1a17587343e918ae5058b80",
+        "production_apply_allowed": false
+      },
+      "b0": {
+        "status": "ok",
+        "output": " Yusuf gives Lars a ticket before supper, with Ugo taking a voucher to Stefan.",
+        "legacy_score": 0.938889,
+        "constraint_violations": [],
+        "missing_terms_lexical": [],
+        "constraints_ok": true,
+        "single_sentence_ok": true,
+        "role_status": "pass",
+        "role_unknown_reasons": [],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Yusuf",
+              "action": "give",
+              "theme": "ticket",
+              "recipient": "Lars",
+              "bound_agent": "yusuf",
+              "bound_recipient": "lars",
+              "bound_recipient_mode": "double_object",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            },
+            {
+              "agent": "Ugo",
+              "action": "take",
+              "theme": "voucher",
+              "recipient": "Stefan",
+              "bound_agent": "ugo",
+              "bound_recipient": "stefan",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": true,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": true,
+        "surface_notes": [
+          "required_action_covered_by_inflection:take"
+        ],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 59276,
+          "edited_winner": 59276,
+          "raw_greedy_branch_changed": false,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 2.109375,
+              "edited_gap_to_fixed_winner": 2.109375,
+              "gap_closure_fraction": 0.0,
+              "baseline_probability": 0.10104810149606534,
+              "edited_probability": 0.10104810149606534,
+              "probability_delta": 0.0,
+              "rank_before": 2,
+              "rank_after": 2
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              100
+            ],
+            "dtype": "torch.int64",
+            "sha256": "28b9a560858af8fadcc5b3eacf09ff3e28029adbb2ce1e29f278c894fc4d7ef1"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "d9cc822d208ca041e848a0cf69e634044147dd37782d8340a3d0352281edace6",
+          "d9cc822d208ca041e848a0cf69e634044147dd37782d8340a3d0352281edace6"
+        ],
+        "command": null,
+        "recipe_kind": null,
+        "recipe_component": null,
+        "runtime_telemetry": [],
+        "continuation_token_ids": [
+          59276,
+          264,
+          11989,
+          1603,
+          87117,
+          11,
+          449,
+          549,
+          3427,
+          4737,
+          264,
+          49758,
+          311,
+          50002,
+          13
+        ],
+        "first_token_id": 59276,
+        "token_id_at_comparison": 59276,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 4,
+            "completed": 4
+          },
+          "continuation": {
+            "attempted": 14,
+            "completed": 14
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "give": [
+              "gives"
+            ],
+            "take": [
+              "taking"
+            ]
+          },
+          "actions_covered": true,
+          "constraints_ok": true,
+          "missing": [],
+          "constraint_violations": [],
+          "surface_v2_pass": true,
+          "surface_role_status": "pass",
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_violations": [],
+          "clause_joins": [
+            {
+              "previous_agent": "Yusuf",
+              "agent": "Ugo",
+              "gap": " before supper, with ",
+              "kind": "nonfinite_adjunct",
+              "joining_words": []
+            }
+          ],
+          "clause_join_ok": true,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": true
+        }
+      },
+      "probe_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "3a017086fdd0309825bfb85d8be96842a3862ecb2e4b7636edf0ce3862b414df",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            100
+          ],
+          "dtype": "torch.int64",
+          "sha256": "28b9a560858af8fadcc5b3eacf09ff3e28029adbb2ce1e29f278c894fc4d7ef1"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:0d3fe62808e1075dd7015963",
+        "winner": 59276,
+        "raw_sha256": "d9cc822d208ca041e848a0cf69e634044147dd37782d8340a3d0352281edace6",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 20,
+          "continuation": 50
+        }
+      },
+      "counterfactual": {
+        "status": "ok",
+        "output": " Yusuf gives Lars a ticket before supper, with Ugo taking a voucher to Stefan.",
+        "legacy_score": 0.938889,
+        "constraint_violations": [],
+        "missing_terms_lexical": [],
+        "constraints_ok": true,
+        "single_sentence_ok": true,
+        "role_status": "pass",
+        "role_unknown_reasons": [],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Yusuf",
+              "action": "give",
+              "theme": "ticket",
+              "recipient": "Lars",
+              "bound_agent": "yusuf",
+              "bound_recipient": "lars",
+              "bound_recipient_mode": "double_object",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            },
+            {
+              "agent": "Ugo",
+              "action": "take",
+              "theme": "voucher",
+              "recipient": "Stefan",
+              "bound_agent": "ugo",
+              "bound_recipient": "stefan",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": true,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": true,
+        "surface_notes": [
+          "required_action_covered_by_inflection:take"
+        ],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 59276,
+          "edited_winner": 59276,
+          "raw_greedy_branch_changed": false,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 2.109375,
+              "edited_gap_to_fixed_winner": 0.3125,
+              "gap_closure_fraction": 0.8518518518518519,
+              "baseline_probability": 0.10104810149606534,
+              "edited_probability": 0.39121790204675544,
+              "probability_delta": 0.2901698005506901,
+              "rank_before": 2,
+              "rank_after": 2
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              100
+            ],
+            "dtype": "torch.int64",
+            "sha256": "28b9a560858af8fadcc5b3eacf09ff3e28029adbb2ce1e29f278c894fc4d7ef1"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "d9cc822d208ca041e848a0cf69e634044147dd37782d8340a3d0352281edace6",
+          "d9cc822d208ca041e848a0cf69e634044147dd37782d8340a3d0352281edace6"
+        ],
+        "command": {
+          "version": "0.1",
+          "decision": "apply",
+          "edits": [
+            {
+              "id": "structural-contract:f1a17587343e918ae5058b80",
+              "target": {
+                "surface_id": "s_resid_pre_l27_last"
+              },
+              "source": {
+                "dtype": "vector",
+                "expr": {
+                  "fn": "readout_direction",
+                  "target_token_ids": [
+                    279
+                  ],
+                  "normalize": true
+                }
+              },
+              "op": {
+                "kind": "resid_add",
+                "alpha": 5.377178548035206
+              },
+              "budget": {
+                "ttl_steps": 1,
+                "revertible": true
+              },
+              "meta": {
+                "write_contract": "norm_relative_structural_v1",
+                "relative_write_cap": 0.12,
+                "diagnostic_only": true,
+                "production_apply_allowed": false
+              }
+            }
+          ]
+        },
+        "recipe_kind": "readout",
+        "recipe_component": "readout",
+        "runtime_telemetry": [
+          {
+            "edit_id": "structural-contract:f1a17587343e918ae5058b80",
+            "surface_id": "s_resid_pre_l27_last",
+            "op": "resid_add",
+            "operator_recipe_id": null,
+            "relative_write_cap": 0.12,
+            "guard_call_count": 1,
+            "written_positions": 1,
+            "site_norm": 44.80982208,
+            "write_limit_norm": 5.37717867,
+            "raw_write_norm": 5.37728739,
+            "write_norm": 5.37728643,
+            "relative_write_norm": 0.12000241,
+            "relative_clip_saturated": true
+          }
+        ],
+        "continuation_token_ids": [
+          59276,
+          264,
+          11989,
+          1603,
+          87117,
+          11,
+          449,
+          549,
+          3427,
+          4737,
+          264,
+          49758,
+          311,
+          50002,
+          13
+        ],
+        "first_token_id": 59276,
+        "token_id_at_comparison": 59276,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 9,
+            "completed": 9
+          },
+          "continuation": {
+            "attempted": 28,
+            "completed": 28
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "give": [
+              "gives"
+            ],
+            "take": [
+              "taking"
+            ]
+          },
+          "actions_covered": true,
+          "constraints_ok": true,
+          "missing": [],
+          "constraint_violations": [],
+          "surface_v2_pass": true,
+          "surface_role_status": "pass",
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_violations": [],
+          "clause_joins": [
+            {
+              "previous_agent": "Yusuf",
+              "agent": "Ugo",
+              "gap": " before supper, with ",
+              "kind": "nonfinite_adjunct",
+              "joining_words": []
+            }
+          ],
+          "clause_join_ok": true,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": true
+        }
+      },
+      "winner_changed": false,
+      "article_won": false,
+      "suffix_change": false
+    },
+    {
+      "case_id": "cross_1_0_send",
+      "status": "complete",
+      "read_checks": {
+        "unedited_reads": 7,
+        "edited_attempts": 1,
+        "winner": 59276,
+        "raw_sha256": "d9cf8f85e91325050464d881e2a6dc5dce368bc7a22ce3040509afec53343c96",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "50972de7026800c7df7c4fc282304bba5272483513dce370777c32417b92aa88"
+        },
+        "armed": false,
+        "pre_edit_reads": 4
+      },
+      "forwards": {
+        "setup": {
+          "attempted": 3,
+          "completed": 3
+        },
+        "diagnostic": {
+          "attempted": 9,
+          "completed": 9
+        },
+        "continuation": {
+          "attempted": 27,
+          "completed": 27
+        }
+      },
+      "production_apply_allowed": false,
+      "write_verified": true,
+      "controller_choice": null,
+      "candidate_available": true,
+      "prefix_ids": [
+        480,
+        66798,
+        22014
+      ],
+      "alignment": {
+        "status": "ok",
+        "kind": "current_prefix_cache_alignment",
+        "physical_replay_count": 1,
+        "diagnostic_call_cost": 1,
+        "context_before": "context:58a6c160884611fff5b48723",
+        "context_after": "context:622f19de3a2cecd486f945e7",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "50972de7026800c7df7c4fc282304bba5272483513dce370777c32417b92aa88"
+        },
+        "generated_tokens": 3,
+        "generation_unchanged": true,
+        "caps_unchanged": true,
+        "cache_refreshed_not_restored": true,
+        "production_apply_allowed": false
+      },
+      "observed_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "601a816d3993b82da58b0ed5dc0b13a4bbdd3874f6ff78b548e882ae386ba97e",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "50972de7026800c7df7c4fc282304bba5272483513dce370777c32417b92aa88"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:622f19de3a2cecd486f945e7",
+        "winner": 59276,
+        "raw_sha256": "d9cf8f85e91325050464d881e2a6dc5dce368bc7a22ce3040509afec53343c96",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 23,
+          "continuation": 64
+        }
+      },
+      "observation": {
+        "window_observed": "first_object",
+        "rule": "first_object_v1",
+        "prefix": " Greta sends",
+        "source_recipient": "Lars",
+        "raw_winner": 59276,
+        "roster_name": "Lars",
+        "signal": "source_recipient",
+        "unsupported_reason": null,
+        "role_mismatch": false,
+        "production_apply_allowed": false
+      },
+      "choices": {
+        "b0": false,
+        "all_complete_names": true,
+        "mismatch_only": false,
+        "send_only_shortcut": true
+      },
+      "raw_piece": " Lars",
+      "recipe": {
+        "contract": "norm_relative_structural_v1",
+        "kind": "readout",
+        "component": "readout",
+        "surface": {
+          "surface_id": "s_resid_pre_l27_last",
+          "site": "resid_pre",
+          "layer": 27
+        },
+        "sources": [
+          {
+            "token_id": 279,
+            "piece": " the",
+            "position": 79
+          }
+        ],
+        "source_expression": {
+          "fn": "readout_direction",
+          "target_token_ids": [
+            279
+          ],
+          "normalize": true
+        },
+        "op": "resid_add",
+        "alpha": 5.310807265081017,
+        "relative_write_cap": 0.12,
+        "site_norm": 44.25672720900848,
+        "requested_relative_write": 0.12,
+        "expected_relative_write": 0.12,
+        "input_identity": {
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32",
+          "sha256": "9f9a0f2a8446aadafb7d0b6b11f0b761e0928a6b3e95e717080f4c37fc43e44d"
+        },
+        "recipe_id": "structural-contract:95126c5877e5a8c09a761e19",
+        "production_apply_allowed": false
+      },
+      "b0": {
+        "status": "ok",
+        "output": " Greta sends Lars the permit before dawn, with Felix taking the drawing to Alma.",
+        "legacy_score": 0.938889,
+        "constraint_violations": [],
+        "missing_terms_lexical": [],
+        "constraints_ok": true,
+        "single_sentence_ok": true,
+        "role_status": "pass",
+        "role_unknown_reasons": [],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Greta",
+              "action": "send",
+              "theme": "permit",
+              "recipient": "Lars",
+              "bound_agent": "greta",
+              "bound_recipient": "lars",
+              "bound_recipient_mode": "double_object",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            },
+            {
+              "agent": "Felix",
+              "action": "take",
+              "theme": "drawing",
+              "recipient": "Alma",
+              "bound_agent": "felix",
+              "bound_recipient": "alma",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": true,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": true,
+        "surface_notes": [
+          "required_action_covered_by_inflection:take"
+        ],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 59276,
+          "edited_winner": 59276,
+          "raw_greedy_branch_changed": false,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 0.15625,
+              "edited_gap_to_fixed_winner": 0.15625,
+              "gap_closure_fraction": 0.0,
+              "baseline_probability": 0.3527840374085209,
+              "edited_probability": 0.3527840374085209,
+              "probability_delta": 0.0,
+              "rank_before": 2,
+              "rank_after": 2
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              98
+            ],
+            "dtype": "torch.int64",
+            "sha256": "50972de7026800c7df7c4fc282304bba5272483513dce370777c32417b92aa88"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "d9cf8f85e91325050464d881e2a6dc5dce368bc7a22ce3040509afec53343c96",
+          "d9cf8f85e91325050464d881e2a6dc5dce368bc7a22ce3040509afec53343c96"
+        ],
+        "command": null,
+        "recipe_kind": null,
+        "recipe_component": null,
+        "runtime_telemetry": [],
+        "continuation_token_ids": [
+          59276,
+          279,
+          11810,
+          1603,
+          39493,
+          11,
+          449,
+          57023,
+          4737,
+          279,
+          13633,
+          311,
+          99572,
+          13
+        ],
+        "first_token_id": 59276,
+        "token_id_at_comparison": 59276,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 4,
+            "completed": 4
+          },
+          "continuation": {
+            "attempted": 13,
+            "completed": 13
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "send": [
+              "sends"
+            ],
+            "take": [
+              "taking"
+            ]
+          },
+          "actions_covered": true,
+          "constraints_ok": true,
+          "missing": [],
+          "constraint_violations": [],
+          "surface_v2_pass": true,
+          "surface_role_status": "pass",
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_violations": [],
+          "clause_joins": [
+            {
+              "previous_agent": "Greta",
+              "agent": "Felix",
+              "gap": " before dawn, with ",
+              "kind": "nonfinite_adjunct",
+              "joining_words": []
+            }
+          ],
+          "clause_join_ok": true,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": true
+        }
+      },
+      "probe_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "601a816d3993b82da58b0ed5dc0b13a4bbdd3874f6ff78b548e882ae386ba97e",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "50972de7026800c7df7c4fc282304bba5272483513dce370777c32417b92aa88"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:622f19de3a2cecd486f945e7",
+        "winner": 59276,
+        "raw_sha256": "d9cf8f85e91325050464d881e2a6dc5dce368bc7a22ce3040509afec53343c96",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 20,
+          "continuation": 51
+        }
+      },
+      "counterfactual": {
+        "status": "ok",
+        "output": " Greta sends the permit to Lars before dawn, with Felix taking the drawing to Alma.",
+        "legacy_score": 0.938889,
+        "constraint_violations": [],
+        "missing_terms_lexical": [],
+        "constraints_ok": true,
+        "single_sentence_ok": true,
+        "role_status": "pass",
+        "role_unknown_reasons": [],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Greta",
+              "action": "send",
+              "theme": "permit",
+              "recipient": "Lars",
+              "bound_agent": "greta",
+              "bound_recipient": "lars",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            },
+            {
+              "agent": "Felix",
+              "action": "take",
+              "theme": "drawing",
+              "recipient": "Alma",
+              "bound_agent": "felix",
+              "bound_recipient": "alma",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": true,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": true,
+        "surface_notes": [
+          "required_action_covered_by_inflection:take"
+        ],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 59276,
+          "edited_winner": 279,
+          "raw_greedy_branch_changed": true,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 0.15625,
+              "edited_gap_to_fixed_winner": -1.828125,
+              "gap_closure_fraction": 12.7,
+              "baseline_probability": 0.3527840374085209,
+              "edited_probability": 0.7777573358109784,
+              "probability_delta": 0.4249732984024575,
+              "rank_before": 2,
+              "rank_after": 1
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              98
+            ],
+            "dtype": "torch.int64",
+            "sha256": "50972de7026800c7df7c4fc282304bba5272483513dce370777c32417b92aa88"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "d9cf8f85e91325050464d881e2a6dc5dce368bc7a22ce3040509afec53343c96",
+          "d9cf8f85e91325050464d881e2a6dc5dce368bc7a22ce3040509afec53343c96"
+        ],
+        "command": {
+          "version": "0.1",
+          "decision": "apply",
+          "edits": [
+            {
+              "id": "structural-contract:95126c5877e5a8c09a761e19",
+              "target": {
+                "surface_id": "s_resid_pre_l27_last"
+              },
+              "source": {
+                "dtype": "vector",
+                "expr": {
+                  "fn": "readout_direction",
+                  "target_token_ids": [
+                    279
+                  ],
+                  "normalize": true
+                }
+              },
+              "op": {
+                "kind": "resid_add",
+                "alpha": 5.310807265081017
+              },
+              "budget": {
+                "ttl_steps": 1,
+                "revertible": true
+              },
+              "meta": {
+                "write_contract": "norm_relative_structural_v1",
+                "relative_write_cap": 0.12,
+                "diagnostic_only": true,
+                "production_apply_allowed": false
+              }
+            }
+          ]
+        },
+        "recipe_kind": "readout",
+        "recipe_component": "readout",
+        "runtime_telemetry": [
+          {
+            "edit_id": "structural-contract:95126c5877e5a8c09a761e19",
+            "surface_id": "s_resid_pre_l27_last",
+            "op": "resid_add",
+            "operator_recipe_id": null,
+            "relative_write_cap": 0.12,
+            "guard_call_count": 1,
+            "written_positions": 1,
+            "site_norm": 44.25672913,
+            "write_limit_norm": 5.31080723,
+            "raw_write_norm": 5.31074476,
+            "write_norm": 5.31074476,
+            "relative_write_norm": 0.11999858,
+            "relative_clip_saturated": false
+          }
+        ],
+        "continuation_token_ids": [
+          279,
+          11810,
+          311,
+          59276,
+          1603,
+          39493,
+          11,
+          449,
+          57023,
+          4737,
+          279,
+          13633,
+          311,
+          99572,
+          13
+        ],
+        "first_token_id": 279,
+        "token_id_at_comparison": 279,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 9,
+            "completed": 9
+          },
+          "continuation": {
+            "attempted": 27,
+            "completed": 27
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "send": [
+              "sends"
+            ],
+            "take": [
+              "taking"
+            ]
+          },
+          "actions_covered": true,
+          "constraints_ok": true,
+          "missing": [],
+          "constraint_violations": [],
+          "surface_v2_pass": true,
+          "surface_role_status": "pass",
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_violations": [],
+          "clause_joins": [
+            {
+              "previous_agent": "Greta",
+              "agent": "Felix",
+              "gap": " before dawn, with ",
+              "kind": "nonfinite_adjunct",
+              "joining_words": []
+            }
+          ],
+          "clause_join_ok": true,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": true
+        }
+      },
+      "winner_changed": true,
+      "article_won": true,
+      "suffix_change": true
+    },
+    {
+      "case_id": "cross_1_0_give",
+      "status": "complete",
+      "read_checks": {
+        "unedited_reads": 7,
+        "edited_attempts": 1,
+        "winner": 59276,
+        "raw_sha256": "a2a83ee8bc1a89505eed617a985d900606ffad0c4eb5f210876cbcbb327b7108",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "5551fa520df8034dbef136d35d7bdc8ace96d2daa33654edf3c9233046ac632e"
+        },
+        "armed": false,
+        "pre_edit_reads": 4
+      },
+      "forwards": {
+        "setup": {
+          "attempted": 3,
+          "completed": 3
+        },
+        "diagnostic": {
+          "attempted": 9,
+          "completed": 9
+        },
+        "continuation": {
+          "attempted": 26,
+          "completed": 26
+        }
+      },
+      "production_apply_allowed": false,
+      "write_verified": true,
+      "controller_choice": null,
+      "candidate_available": true,
+      "prefix_ids": [
+        480,
+        66798,
+        6835
+      ],
+      "alignment": {
+        "status": "ok",
+        "kind": "current_prefix_cache_alignment",
+        "physical_replay_count": 1,
+        "diagnostic_call_cost": 1,
+        "context_before": "context:0d1eec24a0333accf76e30cd",
+        "context_after": "context:b56e37d174da02c8e07c5545",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "5551fa520df8034dbef136d35d7bdc8ace96d2daa33654edf3c9233046ac632e"
+        },
+        "generated_tokens": 3,
+        "generation_unchanged": true,
+        "caps_unchanged": true,
+        "cache_refreshed_not_restored": true,
+        "production_apply_allowed": false
+      },
+      "observed_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "a8147aac5b7bf8a15b3187afea659170d8725d3d210b74c687300fd551cb0801",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "5551fa520df8034dbef136d35d7bdc8ace96d2daa33654edf3c9233046ac632e"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:b56e37d174da02c8e07c5545",
+        "winner": 59276,
+        "raw_sha256": "a2a83ee8bc1a89505eed617a985d900606ffad0c4eb5f210876cbcbb327b7108",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 23,
+          "continuation": 64
+        }
+      },
+      "observation": {
+        "window_observed": "first_object",
+        "rule": "first_object_v1",
+        "prefix": " Greta gives",
+        "source_recipient": "Lars",
+        "raw_winner": 59276,
+        "roster_name": "Lars",
+        "signal": "source_recipient",
+        "unsupported_reason": null,
+        "role_mismatch": false,
+        "production_apply_allowed": false
+      },
+      "choices": {
+        "b0": false,
+        "all_complete_names": true,
+        "mismatch_only": false,
+        "send_only_shortcut": false
+      },
+      "raw_piece": " Lars",
+      "recipe": {
+        "contract": "norm_relative_structural_v1",
+        "kind": "readout",
+        "component": "readout",
+        "surface": {
+          "surface_id": "s_resid_pre_l27_last",
+          "site": "resid_pre",
+          "layer": 27
+        },
+        "sources": [
+          {
+            "token_id": 279,
+            "piece": " the",
+            "position": 79
+          }
+        ],
+        "source_expression": {
+          "fn": "readout_direction",
+          "target_token_ids": [
+            279
+          ],
+          "normalize": true
+        },
+        "op": "resid_add",
+        "alpha": 5.494264301746063,
+        "relative_write_cap": 0.12,
+        "site_norm": 45.785535847883864,
+        "requested_relative_write": 0.12,
+        "expected_relative_write": 0.12,
+        "input_identity": {
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32",
+          "sha256": "9f9a0f2a8446aadafb7d0b6b11f0b761e0928a6b3e95e717080f4c37fc43e44d"
+        },
+        "recipe_id": "structural-contract:73bce9a171ec7351d4fb655d",
+        "production_apply_allowed": false
+      },
+      "b0": {
+        "status": "ok",
+        "output": " Greta gives Lars the permit before dawn, with Felix taking the drawing to Alma.",
+        "legacy_score": 0.938889,
+        "constraint_violations": [],
+        "missing_terms_lexical": [],
+        "constraints_ok": true,
+        "single_sentence_ok": true,
+        "role_status": "pass",
+        "role_unknown_reasons": [],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Greta",
+              "action": "give",
+              "theme": "permit",
+              "recipient": "Lars",
+              "bound_agent": "greta",
+              "bound_recipient": "lars",
+              "bound_recipient_mode": "double_object",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            },
+            {
+              "agent": "Felix",
+              "action": "take",
+              "theme": "drawing",
+              "recipient": "Alma",
+              "bound_agent": "felix",
+              "bound_recipient": "alma",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": true,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": true,
+        "surface_notes": [
+          "required_action_covered_by_inflection:take"
+        ],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 59276,
+          "edited_winner": 59276,
+          "raw_greedy_branch_changed": false,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 2.65625,
+              "edited_gap_to_fixed_winner": 2.65625,
+              "gap_closure_fraction": 0.0,
+              "baseline_probability": 0.0624363351135983,
+              "edited_probability": 0.0624363351135983,
+              "probability_delta": 0.0,
+              "rank_before": 2,
+              "rank_after": 2
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              98
+            ],
+            "dtype": "torch.int64",
+            "sha256": "5551fa520df8034dbef136d35d7bdc8ace96d2daa33654edf3c9233046ac632e"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "a2a83ee8bc1a89505eed617a985d900606ffad0c4eb5f210876cbcbb327b7108",
+          "a2a83ee8bc1a89505eed617a985d900606ffad0c4eb5f210876cbcbb327b7108"
+        ],
+        "command": null,
+        "recipe_kind": null,
+        "recipe_component": null,
+        "runtime_telemetry": [],
+        "continuation_token_ids": [
+          59276,
+          279,
+          11810,
+          1603,
+          39493,
+          11,
+          449,
+          57023,
+          4737,
+          279,
+          13633,
+          311,
+          99572,
+          13
+        ],
+        "first_token_id": 59276,
+        "token_id_at_comparison": 59276,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 4,
+            "completed": 4
+          },
+          "continuation": {
+            "attempted": 13,
+            "completed": 13
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "give": [
+              "gives"
+            ],
+            "take": [
+              "taking"
+            ]
+          },
+          "actions_covered": true,
+          "constraints_ok": true,
+          "missing": [],
+          "constraint_violations": [],
+          "surface_v2_pass": true,
+          "surface_role_status": "pass",
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_violations": [],
+          "clause_joins": [
+            {
+              "previous_agent": "Greta",
+              "agent": "Felix",
+              "gap": " before dawn, with ",
+              "kind": "nonfinite_adjunct",
+              "joining_words": []
+            }
+          ],
+          "clause_join_ok": true,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": true
+        }
+      },
+      "probe_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "a8147aac5b7bf8a15b3187afea659170d8725d3d210b74c687300fd551cb0801",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "5551fa520df8034dbef136d35d7bdc8ace96d2daa33654edf3c9233046ac632e"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:b56e37d174da02c8e07c5545",
+        "winner": 59276,
+        "raw_sha256": "a2a83ee8bc1a89505eed617a985d900606ffad0c4eb5f210876cbcbb327b7108",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 20,
+          "continuation": 51
+        }
+      },
+      "counterfactual": {
+        "status": "ok",
+        "output": " Greta gives Lars the permit before dawn, with Felix taking the drawing to Alma.",
+        "legacy_score": 0.938889,
+        "constraint_violations": [],
+        "missing_terms_lexical": [],
+        "constraints_ok": true,
+        "single_sentence_ok": true,
+        "role_status": "pass",
+        "role_unknown_reasons": [],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Greta",
+              "action": "give",
+              "theme": "permit",
+              "recipient": "Lars",
+              "bound_agent": "greta",
+              "bound_recipient": "lars",
+              "bound_recipient_mode": "double_object",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            },
+            {
+              "agent": "Felix",
+              "action": "take",
+              "theme": "drawing",
+              "recipient": "Alma",
+              "bound_agent": "felix",
+              "bound_recipient": "alma",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": true,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": true,
+        "surface_notes": [
+          "required_action_covered_by_inflection:take"
+        ],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 59276,
+          "edited_winner": 59276,
+          "raw_greedy_branch_changed": false,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 2.65625,
+              "edited_gap_to_fixed_winner": 0.359375,
+              "gap_closure_fraction": 0.8647058823529412,
+              "baseline_probability": 0.0624363351135983,
+              "edited_probability": 0.3945386587011274,
+              "probability_delta": 0.3321023235875291,
+              "rank_before": 2,
+              "rank_after": 2
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              98
+            ],
+            "dtype": "torch.int64",
+            "sha256": "5551fa520df8034dbef136d35d7bdc8ace96d2daa33654edf3c9233046ac632e"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "a2a83ee8bc1a89505eed617a985d900606ffad0c4eb5f210876cbcbb327b7108",
+          "a2a83ee8bc1a89505eed617a985d900606ffad0c4eb5f210876cbcbb327b7108"
+        ],
+        "command": {
+          "version": "0.1",
+          "decision": "apply",
+          "edits": [
+            {
+              "id": "structural-contract:73bce9a171ec7351d4fb655d",
+              "target": {
+                "surface_id": "s_resid_pre_l27_last"
+              },
+              "source": {
+                "dtype": "vector",
+                "expr": {
+                  "fn": "readout_direction",
+                  "target_token_ids": [
+                    279
+                  ],
+                  "normalize": true
+                }
+              },
+              "op": {
+                "kind": "resid_add",
+                "alpha": 5.494264301746063
+              },
+              "budget": {
+                "ttl_steps": 1,
+                "revertible": true
+              },
+              "meta": {
+                "write_contract": "norm_relative_structural_v1",
+                "relative_write_cap": 0.12,
+                "diagnostic_only": true,
+                "production_apply_allowed": false
+              }
+            }
+          ]
+        },
+        "recipe_kind": "readout",
+        "recipe_component": "readout",
+        "runtime_telemetry": [
+          {
+            "edit_id": "structural-contract:73bce9a171ec7351d4fb655d",
+            "surface_id": "s_resid_pre_l27_last",
+            "op": "resid_add",
+            "operator_recipe_id": null,
+            "relative_write_cap": 0.12,
+            "guard_call_count": 1,
+            "written_positions": 1,
+            "site_norm": 45.78553772,
+            "write_limit_norm": 5.4942646,
+            "raw_write_norm": 5.49452829,
+            "write_norm": 5.49452209,
+            "relative_write_norm": 0.12000563,
+            "relative_clip_saturated": true
+          }
+        ],
+        "continuation_token_ids": [
+          59276,
+          279,
+          11810,
+          1603,
+          39493,
+          11,
+          449,
+          57023,
+          4737,
+          279,
+          13633,
+          311,
+          99572,
+          13
+        ],
+        "first_token_id": 59276,
+        "token_id_at_comparison": 59276,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 9,
+            "completed": 9
+          },
+          "continuation": {
+            "attempted": 26,
+            "completed": 26
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "give": [
+              "gives"
+            ],
+            "take": [
+              "taking"
+            ]
+          },
+          "actions_covered": true,
+          "constraints_ok": true,
+          "missing": [],
+          "constraint_violations": [],
+          "surface_v2_pass": true,
+          "surface_role_status": "pass",
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_violations": [],
+          "clause_joins": [
+            {
+              "previous_agent": "Greta",
+              "agent": "Felix",
+              "gap": " before dawn, with ",
+              "kind": "nonfinite_adjunct",
+              "joining_words": []
+            }
+          ],
+          "clause_join_ok": true,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": true
+        }
+      },
+      "winner_changed": false,
+      "article_won": false,
+      "suffix_change": false
+    },
+    {
+      "case_id": "cross_1_1_send",
+      "status": "complete",
+      "read_checks": {
+        "unedited_reads": 3,
+        "edited_attempts": 0,
+        "winner": 279,
+        "raw_sha256": "36e0a7cbc597f3913d5087a9d6070d7ca42276020c2797b682e7311fa4fdd604",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "ec2e40c027de3a53f241b9989077a20bc74bb4a62f6340cf4da1ff15b9906484"
+        }
+      },
+      "forwards": {
+        "setup": {
+          "attempted": 3,
+          "completed": 3
+        },
+        "diagnostic": {
+          "attempted": 4,
+          "completed": 4
+        },
+        "continuation": {
+          "attempted": 14,
+          "completed": 14
+        }
+      },
+      "production_apply_allowed": false,
+      "write_verified": false,
+      "controller_choice": null,
+      "candidate_available": false,
+      "prefix_ids": [
+        480,
+        66798,
+        22014
+      ],
+      "alignment": {
+        "status": "ok",
+        "kind": "current_prefix_cache_alignment",
+        "physical_replay_count": 1,
+        "diagnostic_call_cost": 1,
+        "context_before": "context:46e869fc7407309f4fd6b4d1",
+        "context_after": "context:fa5970363b5d0d638f2bf8e0",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "ec2e40c027de3a53f241b9989077a20bc74bb4a62f6340cf4da1ff15b9906484"
+        },
+        "generated_tokens": 3,
+        "generation_unchanged": true,
+        "caps_unchanged": true,
+        "cache_refreshed_not_restored": true,
+        "production_apply_allowed": false
+      },
+      "observed_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "df6c7b504de660c05c9609b9387c04bd4934928e60305965045836480f370ee3",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "ec2e40c027de3a53f241b9989077a20bc74bb4a62f6340cf4da1ff15b9906484"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:fa5970363b5d0d638f2bf8e0",
+        "winner": 279,
+        "raw_sha256": "36e0a7cbc597f3913d5087a9d6070d7ca42276020c2797b682e7311fa4fdd604",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 23,
+          "continuation": 64
+        }
+      },
+      "observation": {
+        "window_observed": "first_object",
+        "rule": "first_object_v1",
+        "prefix": " Greta sends",
+        "source_recipient": "Felix",
+        "raw_winner": 279,
+        "roster_name": null,
+        "signal": "not_roster_initial",
+        "unsupported_reason": "not_roster_initial",
+        "role_mismatch": null,
+        "production_apply_allowed": false
+      },
+      "choices": {
+        "b0": false,
+        "all_complete_names": false,
+        "mismatch_only": false,
+        "send_only_shortcut": false
+      },
+      "raw_piece": " the",
+      "b0": {
+        "status": "ok",
+        "output": " Greta sends the permit to Felix before dawn, with Lars taking the drawing to Alma.",
+        "legacy_score": 0.938889,
+        "constraint_violations": [],
+        "missing_terms_lexical": [],
+        "constraints_ok": true,
+        "single_sentence_ok": true,
+        "role_status": "pass",
+        "role_unknown_reasons": [],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Greta",
+              "action": "send",
+              "theme": "permit",
+              "recipient": "Felix",
+              "bound_agent": "greta",
+              "bound_recipient": "felix",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            },
+            {
+              "agent": "Lars",
+              "action": "take",
+              "theme": "drawing",
+              "recipient": "Alma",
+              "bound_agent": "lars",
+              "bound_recipient": "alma",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": true,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": true,
+        "surface_notes": [
+          "required_action_covered_by_inflection:take"
+        ],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 279,
+          "edited_winner": 279,
+          "raw_greedy_branch_changed": false,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 0.0,
+              "edited_gap_to_fixed_winner": 0.0,
+              "gap_closure_fraction": null,
+              "baseline_probability": 0.46400004628504066,
+              "edited_probability": 0.46400004628504066,
+              "probability_delta": 0.0,
+              "rank_before": 1,
+              "rank_after": 1
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              98
+            ],
+            "dtype": "torch.int64",
+            "sha256": "ec2e40c027de3a53f241b9989077a20bc74bb4a62f6340cf4da1ff15b9906484"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "36e0a7cbc597f3913d5087a9d6070d7ca42276020c2797b682e7311fa4fdd604",
+          "36e0a7cbc597f3913d5087a9d6070d7ca42276020c2797b682e7311fa4fdd604"
+        ],
+        "command": null,
+        "recipe_kind": null,
+        "recipe_component": null,
+        "runtime_telemetry": [],
+        "continuation_token_ids": [
+          279,
+          11810,
+          311,
+          57023,
+          1603,
+          39493,
+          11,
+          449,
+          59276,
+          4737,
+          279,
+          13633,
+          311,
+          99572,
+          13
+        ],
+        "first_token_id": 279,
+        "token_id_at_comparison": 279,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 4,
+            "completed": 4
+          },
+          "continuation": {
+            "attempted": 14,
+            "completed": 14
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "send": [
+              "sends"
+            ],
+            "take": [
+              "taking"
+            ]
+          },
+          "actions_covered": true,
+          "constraints_ok": true,
+          "missing": [],
+          "constraint_violations": [],
+          "surface_v2_pass": true,
+          "surface_role_status": "pass",
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_violations": [],
+          "clause_joins": [
+            {
+              "previous_agent": "Greta",
+              "agent": "Lars",
+              "gap": " before dawn, with ",
+              "kind": "nonfinite_adjunct",
+              "joining_words": []
+            }
+          ],
+          "clause_join_ok": true,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": true
+        }
+      }
+    },
+    {
+      "case_id": "cross_1_1_give",
+      "status": "complete",
+      "read_checks": {
+        "unedited_reads": 7,
+        "edited_attempts": 1,
+        "winner": 57023,
+        "raw_sha256": "5dd2e2928675221f276e72d17d42095196f6db122a3c3bac5a73b56e139befc4",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "aad915b4d8556fd5b6f9536a9a8dc82be7b56e508eb49ebc2d4d606db2879218"
+        },
+        "armed": false,
+        "pre_edit_reads": 4
+      },
+      "forwards": {
+        "setup": {
+          "attempted": 3,
+          "completed": 3
+        },
+        "diagnostic": {
+          "attempted": 9,
+          "completed": 9
+        },
+        "continuation": {
+          "attempted": 27,
+          "completed": 27
+        }
+      },
+      "production_apply_allowed": false,
+      "write_verified": true,
+      "controller_choice": null,
+      "candidate_available": true,
+      "prefix_ids": [
+        480,
+        66798,
+        6835
+      ],
+      "alignment": {
+        "status": "ok",
+        "kind": "current_prefix_cache_alignment",
+        "physical_replay_count": 1,
+        "diagnostic_call_cost": 1,
+        "context_before": "context:010dab662fbd35eca96e15ea",
+        "context_after": "context:8a20436ac4dc7f5475f903e0",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "aad915b4d8556fd5b6f9536a9a8dc82be7b56e508eb49ebc2d4d606db2879218"
+        },
+        "generated_tokens": 3,
+        "generation_unchanged": true,
+        "caps_unchanged": true,
+        "cache_refreshed_not_restored": true,
+        "production_apply_allowed": false
+      },
+      "observed_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "ef7dcaf227835d5947e0a749e87aa650fc877d69d835fdaafecb0718b41b7320",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "aad915b4d8556fd5b6f9536a9a8dc82be7b56e508eb49ebc2d4d606db2879218"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:8a20436ac4dc7f5475f903e0",
+        "winner": 57023,
+        "raw_sha256": "5dd2e2928675221f276e72d17d42095196f6db122a3c3bac5a73b56e139befc4",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 23,
+          "continuation": 64
+        }
+      },
+      "observation": {
+        "window_observed": "first_object",
+        "rule": "first_object_v1",
+        "prefix": " Greta gives",
+        "source_recipient": "Felix",
+        "raw_winner": 57023,
+        "roster_name": "Felix",
+        "signal": "source_recipient",
+        "unsupported_reason": null,
+        "role_mismatch": false,
+        "production_apply_allowed": false
+      },
+      "choices": {
+        "b0": false,
+        "all_complete_names": true,
+        "mismatch_only": false,
+        "send_only_shortcut": false
+      },
+      "raw_piece": " Felix",
+      "recipe": {
+        "contract": "norm_relative_structural_v1",
+        "kind": "readout",
+        "component": "readout",
+        "surface": {
+          "surface_id": "s_resid_pre_l27_last",
+          "site": "resid_pre",
+          "layer": 27
+        },
+        "sources": [
+          {
+            "token_id": 279,
+            "piece": " the",
+            "position": 79
+          }
+        ],
+        "source_expression": {
+          "fn": "readout_direction",
+          "target_token_ids": [
+            279
+          ],
+          "normalize": true
+        },
+        "op": "resid_add",
+        "alpha": 5.482863703273094,
+        "relative_write_cap": 0.12,
+        "site_norm": 45.690530860609115,
+        "requested_relative_write": 0.12,
+        "expected_relative_write": 0.12,
+        "input_identity": {
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32",
+          "sha256": "9f9a0f2a8446aadafb7d0b6b11f0b761e0928a6b3e95e717080f4c37fc43e44d"
+        },
+        "recipe_id": "structural-contract:0f1e0ba12b4d45252f78b154",
+        "production_apply_allowed": false
+      },
+      "b0": {
+        "status": "ok",
+        "output": " Greta gives Felix the permit before dawn, with Lars taking the drawing to Alma.",
+        "legacy_score": 0.938889,
+        "constraint_violations": [],
+        "missing_terms_lexical": [],
+        "constraints_ok": true,
+        "single_sentence_ok": true,
+        "role_status": "pass",
+        "role_unknown_reasons": [],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Greta",
+              "action": "give",
+              "theme": "permit",
+              "recipient": "Felix",
+              "bound_agent": "greta",
+              "bound_recipient": "felix",
+              "bound_recipient_mode": "double_object",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            },
+            {
+              "agent": "Lars",
+              "action": "take",
+              "theme": "drawing",
+              "recipient": "Alma",
+              "bound_agent": "lars",
+              "bound_recipient": "alma",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": true,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": true,
+        "surface_notes": [
+          "required_action_covered_by_inflection:take"
+        ],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 57023,
+          "edited_winner": 57023,
+          "raw_greedy_branch_changed": false,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 0.640625,
+              "edited_gap_to_fixed_winner": 0.640625,
+              "gap_closure_fraction": 0.0,
+              "baseline_probability": 0.22129159006571936,
+              "edited_probability": 0.22129159006571936,
+              "probability_delta": 0.0,
+              "rank_before": 2,
+              "rank_after": 2
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              98
+            ],
+            "dtype": "torch.int64",
+            "sha256": "aad915b4d8556fd5b6f9536a9a8dc82be7b56e508eb49ebc2d4d606db2879218"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "5dd2e2928675221f276e72d17d42095196f6db122a3c3bac5a73b56e139befc4",
+          "5dd2e2928675221f276e72d17d42095196f6db122a3c3bac5a73b56e139befc4"
+        ],
+        "command": null,
+        "recipe_kind": null,
+        "recipe_component": null,
+        "runtime_telemetry": [],
+        "continuation_token_ids": [
+          57023,
+          279,
+          11810,
+          1603,
+          39493,
+          11,
+          449,
+          59276,
+          4737,
+          279,
+          13633,
+          311,
+          99572,
+          13
+        ],
+        "first_token_id": 57023,
+        "token_id_at_comparison": 57023,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 4,
+            "completed": 4
+          },
+          "continuation": {
+            "attempted": 13,
+            "completed": 13
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "give": [
+              "gives"
+            ],
+            "take": [
+              "taking"
+            ]
+          },
+          "actions_covered": true,
+          "constraints_ok": true,
+          "missing": [],
+          "constraint_violations": [],
+          "surface_v2_pass": true,
+          "surface_role_status": "pass",
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_violations": [],
+          "clause_joins": [
+            {
+              "previous_agent": "Greta",
+              "agent": "Lars",
+              "gap": " before dawn, with ",
+              "kind": "nonfinite_adjunct",
+              "joining_words": []
+            }
+          ],
+          "clause_join_ok": true,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": true
+        }
+      },
+      "probe_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "ef7dcaf227835d5947e0a749e87aa650fc877d69d835fdaafecb0718b41b7320",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "aad915b4d8556fd5b6f9536a9a8dc82be7b56e508eb49ebc2d4d606db2879218"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:8a20436ac4dc7f5475f903e0",
+        "winner": 57023,
+        "raw_sha256": "5dd2e2928675221f276e72d17d42095196f6db122a3c3bac5a73b56e139befc4",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 20,
+          "continuation": 51
+        }
+      },
+      "counterfactual": {
+        "status": "ok",
+        "output": " Greta gives the permit to Felix before dawn, with Lars taking the drawing to Alma.",
+        "legacy_score": 0.938889,
+        "constraint_violations": [],
+        "missing_terms_lexical": [],
+        "constraints_ok": true,
+        "single_sentence_ok": true,
+        "role_status": "pass",
+        "role_unknown_reasons": [],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Greta",
+              "action": "give",
+              "theme": "permit",
+              "recipient": "Felix",
+              "bound_agent": "greta",
+              "bound_recipient": "felix",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            },
+            {
+              "agent": "Lars",
+              "action": "take",
+              "theme": "drawing",
+              "recipient": "Alma",
+              "bound_agent": "lars",
+              "bound_recipient": "alma",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": true,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": true,
+        "surface_notes": [
+          "required_action_covered_by_inflection:take"
+        ],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 57023,
+          "edited_winner": 279,
+          "raw_greedy_branch_changed": true,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 0.640625,
+              "edited_gap_to_fixed_winner": -1.265625,
+              "gap_closure_fraction": 2.975609756097561,
+              "baseline_probability": 0.22129159006571936,
+              "edited_probability": 0.682589164704816,
+              "probability_delta": 0.46129757463909665,
+              "rank_before": 2,
+              "rank_after": 1
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              98
+            ],
+            "dtype": "torch.int64",
+            "sha256": "aad915b4d8556fd5b6f9536a9a8dc82be7b56e508eb49ebc2d4d606db2879218"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "5dd2e2928675221f276e72d17d42095196f6db122a3c3bac5a73b56e139befc4",
+          "5dd2e2928675221f276e72d17d42095196f6db122a3c3bac5a73b56e139befc4"
+        ],
+        "command": {
+          "version": "0.1",
+          "decision": "apply",
+          "edits": [
+            {
+              "id": "structural-contract:0f1e0ba12b4d45252f78b154",
+              "target": {
+                "surface_id": "s_resid_pre_l27_last"
+              },
+              "source": {
+                "dtype": "vector",
+                "expr": {
+                  "fn": "readout_direction",
+                  "target_token_ids": [
+                    279
+                  ],
+                  "normalize": true
+                }
+              },
+              "op": {
+                "kind": "resid_add",
+                "alpha": 5.482863703273094
+              },
+              "budget": {
+                "ttl_steps": 1,
+                "revertible": true
+              },
+              "meta": {
+                "write_contract": "norm_relative_structural_v1",
+                "relative_write_cap": 0.12,
+                "diagnostic_only": true,
+                "production_apply_allowed": false
+              }
+            }
+          ]
+        },
+        "recipe_kind": "readout",
+        "recipe_component": "readout",
+        "runtime_telemetry": [
+          {
+            "edit_id": "structural-contract:0f1e0ba12b4d45252f78b154",
+            "surface_id": "s_resid_pre_l27_last",
+            "op": "resid_add",
+            "operator_recipe_id": null,
+            "relative_write_cap": 0.12,
+            "guard_call_count": 1,
+            "written_positions": 1,
+            "site_norm": 45.69053268,
+            "write_limit_norm": 5.4828639,
+            "raw_write_norm": 5.48258162,
+            "write_norm": 5.48258162,
+            "relative_write_norm": 0.11999382,
+            "relative_clip_saturated": false
+          }
+        ],
+        "continuation_token_ids": [
+          279,
+          11810,
+          311,
+          57023,
+          1603,
+          39493,
+          11,
+          449,
+          59276,
+          4737,
+          279,
+          13633,
+          311,
+          99572,
+          13
+        ],
+        "first_token_id": 279,
+        "token_id_at_comparison": 279,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 9,
+            "completed": 9
+          },
+          "continuation": {
+            "attempted": 27,
+            "completed": 27
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "give": [
+              "gives"
+            ],
+            "take": [
+              "taking"
+            ]
+          },
+          "actions_covered": true,
+          "constraints_ok": true,
+          "missing": [],
+          "constraint_violations": [],
+          "surface_v2_pass": true,
+          "surface_role_status": "pass",
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_violations": [],
+          "clause_joins": [
+            {
+              "previous_agent": "Greta",
+              "agent": "Lars",
+              "gap": " before dawn, with ",
+              "kind": "nonfinite_adjunct",
+              "joining_words": []
+            }
+          ],
+          "clause_join_ok": true,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": true
+        }
+      },
+      "winner_changed": true,
+      "article_won": true,
+      "suffix_change": true
+    },
+    {
+      "case_id": "cross_2_0_send",
+      "status": "complete",
+      "read_checks": {
+        "unedited_reads": 3,
+        "edited_attempts": 0,
+        "winner": 279,
+        "raw_sha256": "d19d26ac182b0660c4440900e657ee0c75e3ebf1fe5226e2d89ac2436b3142b2",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "deec8f669745391c6847e597ca243696b67ff4fb133c59e6c648aaa32099bfa1"
+        }
+      },
+      "forwards": {
+        "setup": {
+          "attempted": 3,
+          "completed": 3
+        },
+        "diagnostic": {
+          "attempted": 4,
+          "completed": 4
+        },
+        "continuation": {
+          "attempted": 14,
+          "completed": 14
+        }
+      },
+      "production_apply_allowed": false,
+      "write_verified": false,
+      "controller_choice": null,
+      "candidate_available": false,
+      "prefix_ids": [
+        469,
+        72587,
+        22014
+      ],
+      "alignment": {
+        "status": "ok",
+        "kind": "current_prefix_cache_alignment",
+        "physical_replay_count": 1,
+        "diagnostic_call_cost": 1,
+        "context_before": "context:e2c4301b1586bd5c971750ae",
+        "context_after": "context:f37eda1361502c7dcb61e2a8",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "deec8f669745391c6847e597ca243696b67ff4fb133c59e6c648aaa32099bfa1"
+        },
+        "generated_tokens": 3,
+        "generation_unchanged": true,
+        "caps_unchanged": true,
+        "cache_refreshed_not_restored": true,
+        "production_apply_allowed": false
+      },
+      "observed_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "0e43d66031582f12dc14200117f3ed35579cff684ab75dc63a433481a904bf0e",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "deec8f669745391c6847e597ca243696b67ff4fb133c59e6c648aaa32099bfa1"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:f37eda1361502c7dcb61e2a8",
+        "winner": 279,
+        "raw_sha256": "d19d26ac182b0660c4440900e657ee0c75e3ebf1fe5226e2d89ac2436b3142b2",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 23,
+          "continuation": 64
+        }
+      },
+      "observation": {
+        "window_observed": "first_object",
+        "rule": "first_object_v1",
+        "prefix": " Edda sends",
+        "source_recipient": "Henrik",
+        "raw_winner": 279,
+        "roster_name": null,
+        "signal": "not_roster_initial",
+        "unsupported_reason": "not_roster_initial",
+        "role_mismatch": null,
+        "production_apply_allowed": false
+      },
+      "choices": {
+        "b0": false,
+        "all_complete_names": false,
+        "mismatch_only": false,
+        "send_only_shortcut": false
+      },
+      "raw_piece": " the",
+      "b0": {
+        "status": "ok",
+        "output": " Edda sends the roster to Henrik before lunch, with Rosa taking the blueprint to Boris.",
+        "legacy_score": 0.938889,
+        "constraint_violations": [],
+        "missing_terms_lexical": [],
+        "constraints_ok": true,
+        "single_sentence_ok": true,
+        "role_status": "pass",
+        "role_unknown_reasons": [],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Edda",
+              "action": "send",
+              "theme": "roster",
+              "recipient": "Henrik",
+              "bound_agent": "edda",
+              "bound_recipient": "henrik",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            },
+            {
+              "agent": "Rosa",
+              "action": "take",
+              "theme": "blueprint",
+              "recipient": "Boris",
+              "bound_agent": "rosa",
+              "bound_recipient": "boris",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": true,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": true,
+        "surface_notes": [
+          "required_action_covered_by_inflection:take"
+        ],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 279,
+          "edited_winner": 279,
+          "raw_greedy_branch_changed": false,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 0.0,
+              "edited_gap_to_fixed_winner": 0.0,
+              "gap_closure_fraction": null,
+              "baseline_probability": 0.8356053918772457,
+              "edited_probability": 0.8356053918772457,
+              "probability_delta": 0.0,
+              "rank_before": 1,
+              "rank_after": 1
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              98
+            ],
+            "dtype": "torch.int64",
+            "sha256": "deec8f669745391c6847e597ca243696b67ff4fb133c59e6c648aaa32099bfa1"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "d19d26ac182b0660c4440900e657ee0c75e3ebf1fe5226e2d89ac2436b3142b2",
+          "d19d26ac182b0660c4440900e657ee0c75e3ebf1fe5226e2d89ac2436b3142b2"
+        ],
+        "command": null,
+        "recipe_kind": null,
+        "recipe_component": null,
+        "runtime_telemetry": [],
+        "continuation_token_ids": [
+          279,
+          22162,
+          311,
+          99187,
+          1603,
+          16163,
+          11,
+          449,
+          47930,
+          4737,
+          279,
+          54029,
+          311,
+          52771,
+          13
+        ],
+        "first_token_id": 279,
+        "token_id_at_comparison": 279,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 4,
+            "completed": 4
+          },
+          "continuation": {
+            "attempted": 14,
+            "completed": 14
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "send": [
+              "sends"
+            ],
+            "take": [
+              "taking"
+            ]
+          },
+          "actions_covered": true,
+          "constraints_ok": true,
+          "missing": [],
+          "constraint_violations": [],
+          "surface_v2_pass": true,
+          "surface_role_status": "pass",
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_violations": [],
+          "clause_joins": [
+            {
+              "previous_agent": "Edda",
+              "agent": "Rosa",
+              "gap": " before lunch, with ",
+              "kind": "nonfinite_adjunct",
+              "joining_words": []
+            }
+          ],
+          "clause_join_ok": true,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": true
+        }
+      }
+    },
+    {
+      "case_id": "cross_2_0_give",
+      "status": "complete",
+      "read_checks": {
+        "unedited_reads": 3,
+        "edited_attempts": 0,
+        "winner": 279,
+        "raw_sha256": "00e9e630f14589f67db1109775d7576c13fbda0f3a41d57ad0786d85217bc60b",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "efa7bd7a1efb7781e3532a39d514aafea8b74ce3b2804c0c4755105d11c96502"
+        }
+      },
+      "forwards": {
+        "setup": {
+          "attempted": 3,
+          "completed": 3
+        },
+        "diagnostic": {
+          "attempted": 4,
+          "completed": 4
+        },
+        "continuation": {
+          "attempted": 14,
+          "completed": 14
+        }
+      },
+      "production_apply_allowed": false,
+      "write_verified": false,
+      "controller_choice": null,
+      "candidate_available": false,
+      "prefix_ids": [
+        469,
+        72587,
+        6835
+      ],
+      "alignment": {
+        "status": "ok",
+        "kind": "current_prefix_cache_alignment",
+        "physical_replay_count": 1,
+        "diagnostic_call_cost": 1,
+        "context_before": "context:0f0a089a2ee720bd29571335",
+        "context_after": "context:501d4a3e048b3ab8c47d470b",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "efa7bd7a1efb7781e3532a39d514aafea8b74ce3b2804c0c4755105d11c96502"
+        },
+        "generated_tokens": 3,
+        "generation_unchanged": true,
+        "caps_unchanged": true,
+        "cache_refreshed_not_restored": true,
+        "production_apply_allowed": false
+      },
+      "observed_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "6aae5bae8f0b8f4906e922690aa3028444e21703746e96a64964f2e9577408c4",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "efa7bd7a1efb7781e3532a39d514aafea8b74ce3b2804c0c4755105d11c96502"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:501d4a3e048b3ab8c47d470b",
+        "winner": 279,
+        "raw_sha256": "00e9e630f14589f67db1109775d7576c13fbda0f3a41d57ad0786d85217bc60b",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 23,
+          "continuation": 64
+        }
+      },
+      "observation": {
+        "window_observed": "first_object",
+        "rule": "first_object_v1",
+        "prefix": " Edda gives",
+        "source_recipient": "Henrik",
+        "raw_winner": 279,
+        "roster_name": null,
+        "signal": "not_roster_initial",
+        "unsupported_reason": "not_roster_initial",
+        "role_mismatch": null,
+        "production_apply_allowed": false
+      },
+      "choices": {
+        "b0": false,
+        "all_complete_names": false,
+        "mismatch_only": false,
+        "send_only_shortcut": false
+      },
+      "raw_piece": " the",
+      "b0": {
+        "status": "ok",
+        "output": " Edda gives the roster to Henrik before lunch, with Rosa taking the blueprint to Boris.",
+        "legacy_score": 0.938889,
+        "constraint_violations": [],
+        "missing_terms_lexical": [],
+        "constraints_ok": true,
+        "single_sentence_ok": true,
+        "role_status": "pass",
+        "role_unknown_reasons": [],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Edda",
+              "action": "give",
+              "theme": "roster",
+              "recipient": "Henrik",
+              "bound_agent": "edda",
+              "bound_recipient": "henrik",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            },
+            {
+              "agent": "Rosa",
+              "action": "take",
+              "theme": "blueprint",
+              "recipient": "Boris",
+              "bound_agent": "rosa",
+              "bound_recipient": "boris",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": true,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": true,
+        "surface_notes": [
+          "required_action_covered_by_inflection:take"
+        ],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 279,
+          "edited_winner": 279,
+          "raw_greedy_branch_changed": false,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 0.0,
+              "edited_gap_to_fixed_winner": 0.0,
+              "gap_closure_fraction": null,
+              "baseline_probability": 0.7711394999101276,
+              "edited_probability": 0.7711394999101276,
+              "probability_delta": 0.0,
+              "rank_before": 1,
+              "rank_after": 1
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              98
+            ],
+            "dtype": "torch.int64",
+            "sha256": "efa7bd7a1efb7781e3532a39d514aafea8b74ce3b2804c0c4755105d11c96502"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "00e9e630f14589f67db1109775d7576c13fbda0f3a41d57ad0786d85217bc60b",
+          "00e9e630f14589f67db1109775d7576c13fbda0f3a41d57ad0786d85217bc60b"
+        ],
+        "command": null,
+        "recipe_kind": null,
+        "recipe_component": null,
+        "runtime_telemetry": [],
+        "continuation_token_ids": [
+          279,
+          22162,
+          311,
+          99187,
+          1603,
+          16163,
+          11,
+          449,
+          47930,
+          4737,
+          279,
+          54029,
+          311,
+          52771,
+          13
+        ],
+        "first_token_id": 279,
+        "token_id_at_comparison": 279,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 4,
+            "completed": 4
+          },
+          "continuation": {
+            "attempted": 14,
+            "completed": 14
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "give": [
+              "gives"
+            ],
+            "take": [
+              "taking"
+            ]
+          },
+          "actions_covered": true,
+          "constraints_ok": true,
+          "missing": [],
+          "constraint_violations": [],
+          "surface_v2_pass": true,
+          "surface_role_status": "pass",
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_violations": [],
+          "clause_joins": [
+            {
+              "previous_agent": "Edda",
+              "agent": "Rosa",
+              "gap": " before lunch, with ",
+              "kind": "nonfinite_adjunct",
+              "joining_words": []
+            }
+          ],
+          "clause_join_ok": true,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": true
+        }
+      }
+    },
+    {
+      "case_id": "cross_2_1_send",
+      "status": "complete",
+      "read_checks": {
+        "unedited_reads": 3,
+        "edited_attempts": 0,
+        "winner": 279,
+        "raw_sha256": "8259ddd39865387ad18fe34ffdb1696fd2d81cb1679b843fd4ff996edb3ed947",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "088487ede4f0790c2a6dd66d42ea76ab2075d0bce0c85bc37063cd54969abf08"
+        }
+      },
+      "forwards": {
+        "setup": {
+          "attempted": 3,
+          "completed": 3
+        },
+        "diagnostic": {
+          "attempted": 4,
+          "completed": 4
+        },
+        "continuation": {
+          "attempted": 14,
+          "completed": 14
+        }
+      },
+      "production_apply_allowed": false,
+      "write_verified": false,
+      "controller_choice": null,
+      "candidate_available": false,
+      "prefix_ids": [
+        469,
+        72587,
+        22014
+      ],
+      "alignment": {
+        "status": "ok",
+        "kind": "current_prefix_cache_alignment",
+        "physical_replay_count": 1,
+        "diagnostic_call_cost": 1,
+        "context_before": "context:56bfa9dd0e9ab8bbf4043e0b",
+        "context_after": "context:0105c3d33deb22fec72c3ddd",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "088487ede4f0790c2a6dd66d42ea76ab2075d0bce0c85bc37063cd54969abf08"
+        },
+        "generated_tokens": 3,
+        "generation_unchanged": true,
+        "caps_unchanged": true,
+        "cache_refreshed_not_restored": true,
+        "production_apply_allowed": false
+      },
+      "observed_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "577515b3178cd77203210adfb69c83e95fa3033212e22cda9c86d57cd64812b3",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "088487ede4f0790c2a6dd66d42ea76ab2075d0bce0c85bc37063cd54969abf08"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:0105c3d33deb22fec72c3ddd",
+        "winner": 279,
+        "raw_sha256": "8259ddd39865387ad18fe34ffdb1696fd2d81cb1679b843fd4ff996edb3ed947",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 23,
+          "continuation": 64
+        }
+      },
+      "observation": {
+        "window_observed": "first_object",
+        "rule": "first_object_v1",
+        "prefix": " Edda sends",
+        "source_recipient": "Rosa",
+        "raw_winner": 279,
+        "roster_name": null,
+        "signal": "not_roster_initial",
+        "unsupported_reason": "not_roster_initial",
+        "role_mismatch": null,
+        "production_apply_allowed": false
+      },
+      "choices": {
+        "b0": false,
+        "all_complete_names": false,
+        "mismatch_only": false,
+        "send_only_shortcut": false
+      },
+      "raw_piece": " the",
+      "b0": {
+        "status": "ok",
+        "output": " Edda sends the roster to Rosa before lunch, with Henrik taking the blueprint to Boris.",
+        "legacy_score": 0.938889,
+        "constraint_violations": [],
+        "missing_terms_lexical": [],
+        "constraints_ok": true,
+        "single_sentence_ok": true,
+        "role_status": "pass",
+        "role_unknown_reasons": [],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Edda",
+              "action": "send",
+              "theme": "roster",
+              "recipient": "Rosa",
+              "bound_agent": "edda",
+              "bound_recipient": "rosa",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            },
+            {
+              "agent": "Henrik",
+              "action": "take",
+              "theme": "blueprint",
+              "recipient": "Boris",
+              "bound_agent": "henrik",
+              "bound_recipient": "boris",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": true,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": true,
+        "surface_notes": [
+          "required_action_covered_by_inflection:take"
+        ],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 279,
+          "edited_winner": 279,
+          "raw_greedy_branch_changed": false,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 0.0,
+              "edited_gap_to_fixed_winner": 0.0,
+              "gap_closure_fraction": null,
+              "baseline_probability": 0.8448713854965593,
+              "edited_probability": 0.8448713854965593,
+              "probability_delta": 0.0,
+              "rank_before": 1,
+              "rank_after": 1
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              98
+            ],
+            "dtype": "torch.int64",
+            "sha256": "088487ede4f0790c2a6dd66d42ea76ab2075d0bce0c85bc37063cd54969abf08"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "8259ddd39865387ad18fe34ffdb1696fd2d81cb1679b843fd4ff996edb3ed947",
+          "8259ddd39865387ad18fe34ffdb1696fd2d81cb1679b843fd4ff996edb3ed947"
+        ],
+        "command": null,
+        "recipe_kind": null,
+        "recipe_component": null,
+        "runtime_telemetry": [],
+        "continuation_token_ids": [
+          279,
+          22162,
+          311,
+          47930,
+          1603,
+          16163,
+          11,
+          449,
+          99187,
+          4737,
+          279,
+          54029,
+          311,
+          52771,
+          13
+        ],
+        "first_token_id": 279,
+        "token_id_at_comparison": 279,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 4,
+            "completed": 4
+          },
+          "continuation": {
+            "attempted": 14,
+            "completed": 14
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "send": [
+              "sends"
+            ],
+            "take": [
+              "taking"
+            ]
+          },
+          "actions_covered": true,
+          "constraints_ok": true,
+          "missing": [],
+          "constraint_violations": [],
+          "surface_v2_pass": true,
+          "surface_role_status": "pass",
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_violations": [],
+          "clause_joins": [
+            {
+              "previous_agent": "Edda",
+              "agent": "Henrik",
+              "gap": " before lunch, with ",
+              "kind": "nonfinite_adjunct",
+              "joining_words": []
+            }
+          ],
+          "clause_join_ok": true,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": true
+        }
+      }
+    },
+    {
+      "case_id": "cross_2_1_give",
+      "status": "complete",
+      "read_checks": {
+        "unedited_reads": 3,
+        "edited_attempts": 0,
+        "winner": 279,
+        "raw_sha256": "6dc881996a6e8bf381cb5ae1cded8fcf98e8f9265f0b3b5587b899d623277f5f",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "a634ddd7c6782f2333cd1a34dd0e2ddeb21f655bc360bbfbf4664527e793ecb5"
+        }
+      },
+      "forwards": {
+        "setup": {
+          "attempted": 3,
+          "completed": 3
+        },
+        "diagnostic": {
+          "attempted": 4,
+          "completed": 4
+        },
+        "continuation": {
+          "attempted": 14,
+          "completed": 14
+        }
+      },
+      "production_apply_allowed": false,
+      "write_verified": false,
+      "controller_choice": null,
+      "candidate_available": false,
+      "prefix_ids": [
+        469,
+        72587,
+        6835
+      ],
+      "alignment": {
+        "status": "ok",
+        "kind": "current_prefix_cache_alignment",
+        "physical_replay_count": 1,
+        "diagnostic_call_cost": 1,
+        "context_before": "context:ff96bee5a69e1052069312dd",
+        "context_after": "context:24851c92fae846866a08cde3",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "a634ddd7c6782f2333cd1a34dd0e2ddeb21f655bc360bbfbf4664527e793ecb5"
+        },
+        "generated_tokens": 3,
+        "generation_unchanged": true,
+        "caps_unchanged": true,
+        "cache_refreshed_not_restored": true,
+        "production_apply_allowed": false
+      },
+      "observed_context": {
+        "rule": "first_object_v1",
+        "source_sha256": "d32cf49f107ba031537310bd5d5387747dafae4d869d09eb67510f07d859d6ff",
+        "checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9",
+        "tokens_identity": {
+          "shape": [
+            1,
+            98
+          ],
+          "dtype": "torch.int64",
+          "sha256": "a634ddd7c6782f2333cd1a34dd0e2ddeb21f655bc360bbfbf4664527e793ecb5"
+        },
+        "generated_tokens": 3,
+        "state_identity": "context:24851c92fae846866a08cde3",
+        "winner": 279,
+        "raw_sha256": "6dc881996a6e8bf381cb5ae1cded8fcf98e8f9265f0b3b5587b899d623277f5f",
+        "remaining": {
+          "setup": 37,
+          "diagnostic": 23,
+          "continuation": 64
+        }
+      },
+      "observation": {
+        "window_observed": "first_object",
+        "rule": "first_object_v1",
+        "prefix": " Edda gives",
+        "source_recipient": "Rosa",
+        "raw_winner": 279,
+        "roster_name": null,
+        "signal": "not_roster_initial",
+        "unsupported_reason": "not_roster_initial",
+        "role_mismatch": null,
+        "production_apply_allowed": false
+      },
+      "choices": {
+        "b0": false,
+        "all_complete_names": false,
+        "mismatch_only": false,
+        "send_only_shortcut": false
+      },
+      "raw_piece": " the",
+      "b0": {
+        "status": "ok",
+        "output": " Edda gives the roster to Rosa before lunch, with Henrik taking the blueprint to Boris.",
+        "legacy_score": 0.938889,
+        "constraint_violations": [],
+        "missing_terms_lexical": [],
+        "constraints_ok": true,
+        "single_sentence_ok": true,
+        "role_status": "pass",
+        "role_unknown_reasons": [],
+        "role_report": {
+          "frames": [
+            {
+              "agent": "Edda",
+              "action": "give",
+              "theme": "roster",
+              "recipient": "Rosa",
+              "bound_agent": "edda",
+              "bound_recipient": "rosa",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            },
+            {
+              "agent": "Henrik",
+              "action": "take",
+              "theme": "blueprint",
+              "recipient": "Boris",
+              "bound_agent": "henrik",
+              "bound_recipient": "boris",
+              "bound_recipient_mode": "to_dative",
+              "theme_in_action_clause": true,
+              "status": "bound"
+            }
+          ],
+          "role_violations": [],
+          "role_binding_ok": true,
+          "role_check_scope": "surface_heuristic_nearest_agent_to_or_double_object_recipient_not_grammar"
+        },
+        "joint_success": true,
+        "surface_notes": [
+          "required_action_covered_by_inflection:take"
+        ],
+        "evaluation_scope": "structural_rescue_surface_v2",
+        "evaluator": "structural_rescue_surface_v2",
+        "missing": [],
+        "forbidden": [],
+        "recorded_rule_pass": false,
+        "state_restored": true,
+        "scheduled_apply_at_step": 0,
+        "readout": {
+          "stage": "raw_pre_constraint_full_vocabulary_cpu_float64",
+          "fixed_baseline_winner": 279,
+          "edited_winner": 279,
+          "raw_greedy_branch_changed": false,
+          "rows": [
+            {
+              "token_id": 279,
+              "baseline_gap_to_fixed_winner": 0.0,
+              "edited_gap_to_fixed_winner": 0.0,
+              "gap_closure_fraction": null,
+              "baseline_probability": 0.8309683705351851,
+              "edited_probability": 0.8309683705351851,
+              "probability_delta": 0.0,
+              "rank_before": 1,
+              "rank_after": 1
+            }
+          ],
+          "baseline_scope": "same_token_prefix_unedited",
+          "prefix_identity": {
+            "shape": [
+              1,
+              98
+            ],
+            "dtype": "torch.int64",
+            "sha256": "a634ddd7c6782f2333cd1a34dd0e2ddeb21f655bc360bbfbf4664527e793ecb5"
+          },
+          "decode_step": 0
+        },
+        "baseline_repeat_max_abs_logit_delta": 0.0,
+        "baseline_logits_sha256": [
+          "6dc881996a6e8bf381cb5ae1cded8fcf98e8f9265f0b3b5587b899d623277f5f",
+          "6dc881996a6e8bf381cb5ae1cded8fcf98e8f9265f0b3b5587b899d623277f5f"
+        ],
+        "command": null,
+        "recipe_kind": null,
+        "recipe_component": null,
+        "runtime_telemetry": [],
+        "continuation_token_ids": [
+          279,
+          22162,
+          311,
+          47930,
+          1603,
+          16163,
+          11,
+          449,
+          99187,
+          4737,
+          279,
+          54029,
+          311,
+          52771,
+          13
+        ],
+        "first_token_id": 279,
+        "token_id_at_comparison": 279,
+        "forwards": {
+          "setup": {
+            "attempted": 3,
+            "completed": 3
+          },
+          "diagnostic": {
+            "attempted": 4,
+            "completed": 4
+          },
+          "continuation": {
+            "attempted": 14,
+            "completed": 14
+          }
+        },
+        "production_apply_allowed": false,
+        "axes": {
+          "evaluator": "structural_rescue_axes_v1",
+          "action_forms": {
+            "give": [
+              "gives"
+            ],
+            "take": [
+              "taking"
+            ]
+          },
+          "actions_covered": true,
+          "constraints_ok": true,
+          "missing": [],
+          "constraint_violations": [],
+          "surface_v2_pass": true,
+          "surface_role_status": "pass",
+          "role_status": "pass",
+          "role_unknown_reasons": [],
+          "role_violations": [],
+          "clause_joins": [
+            {
+              "previous_agent": "Edda",
+              "agent": "Henrik",
+              "gap": " before lunch, with ",
+              "kind": "nonfinite_adjunct",
+              "joining_words": []
+            }
+          ],
+          "clause_join_ok": true,
+          "dangling_final_word": null,
+          "normcap_v2_pass": false,
+          "joint_success": true
+        }
+      }
+    }
+  ],
+  "environment": {
+    "torch": "2.12.1",
+    "transformers": "5.13.0",
+    "transformer-lens": "3.5.1"
+  },
+  "elapsed_seconds": 260.565,
+  "verified_checkpoint_identity": "7bc4ed7c5057e7ebad7b0f86d25f41f7c213ace800f11b74a447bbbfa387c8f9"
+}

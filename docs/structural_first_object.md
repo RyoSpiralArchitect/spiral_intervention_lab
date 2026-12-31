@@ -1,5 +1,8 @@
 # First object: one recovered pair of deliveries, not a general selector
 
+[Follow-up: verb and recipient crossing](first_object_cross.md) measures the
+role rule and the verb shortcut on new prompts. Their choices diverge.
+
 2026-12-14. [Frozen protocol](structural_first_object_protocol.md) |
 [Manifest](../results/structural_first_object_20261214/manifest.json) |
 [Live local replay](../results/structural_first_object_20261214/results.json) |

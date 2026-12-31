@@ -41,6 +41,12 @@ The repo has now moved beyond the initial v0 scaffold. It includes the intervent
 
 Key current notes:
 
+- [Verb and recipient comparison](docs/first_object_cross.md)
+  On 12 new Llama prompts, choosing only mismatched complete names gives
+  12 structural passes vs 11 for a send-only rule and 10 without edits.
+  The four rules share measured branches. Both repairs involve the same
+  split-name recipient; neither restores the original purpose.
+
 - [First-object diagnostic](docs/structural_first_object.md)
   Before the first object, one bounded push toward ` the` restored both
   deliveries in a known Llama failure. It also changed two already-correct
