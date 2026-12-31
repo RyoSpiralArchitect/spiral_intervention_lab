@@ -198,3 +198,26 @@ def test_projection_does_not_count_incomplete_or_unmatched_pairs(tmp_path, failu
     with pytest.raises(ValueError):
         audit_first_object.audit(tmp_path)
 
+
+@pytest.mark.parametrize("change", ["deadline", "b0_write", "choice", "production"])
+def test_frozen_projection_requires_original_suffix_and_no_controller(tmp_path, change):
+    path = trial.ROOT / "results/structural_first_object_20261214"
+    (tmp_path / "manifest.json").write_bytes((path / "manifest.json").read_bytes())
+    run = json.loads((path / "results.json").read_bytes())
+    row = run["cases"][2]
+    edited = row["counterfactual"]
+    error = "unexpected controller or baseline write"
+    if change == "deadline":
+        assert edited["output"].count("before noon") == 2
+        edited["output"] = edited["output"].removesuffix(" before noon.") + "."
+        assert edited["output"].count("before noon") == 1
+        error = "not the frozen first-object results"
+    elif change == "b0_write":
+        row["b0"]["runtime_telemetry"] = edited["runtime_telemetry"]
+    elif change == "choice":
+        row["controller_choice"] = "selected"
+    else:
+        row["production_apply_allowed"] = True
+    (tmp_path / "results.json").write_text(json.dumps(run, indent=2) + "\n")
+    with pytest.raises(ValueError, match=error):
+        audit_first_object.audit(tmp_path)

@@ -1,8 +1,5 @@
 # First object: one recovered pair of deliveries, not a general selector
 
-Follow-up: verb and recipient crossing measures the
-role rule and the verb shortcut on new prompts. Their choices diverge.
-
 2026-12-14. [Frozen protocol](structural_first_object_protocol.md) |
 [Manifest](../results/structural_first_object_20261214/manifest.json) |
 [Live local replay](../results/structural_first_object_20261214/results.json) |
@@ -104,12 +101,16 @@ three unedited B0 reads, two repeated reads before intervention, two packet
 canaries and the edited read. One failed optional canary poisons the pair
 even when the underlying packet builder catches the exception.
 
-Offline audit, no model loading:
+Offline audit of the published manifest and results only, no model loading:
 
 ```sh
 python3 -B -m scripts.audit_first_object results/structural_first_object_20261214 \
   --out /tmp/first-object-projection-new.json
 ```
+
+For the exact manifest, use the [frozen source](https://github.com/RyoSpiralArchitect/spiral_intervention_lab/tree/fed925dacb264ef9d5cd734baaad616cb8a43e0f).
+The current checkout includes later audit fixes. Preparing it creates a
+new code digest, not a replacement for the recorded run.
 
 Independent reproduction only, with the matching local checkpoint and a
 **new** output directory. Inspect the printed digest and manifest before
