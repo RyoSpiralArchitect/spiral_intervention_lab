@@ -1,6 +1,8 @@
 from collections import Counter
 from itertools import product
 import json
+import os
+from pathlib import Path
 
 import pytest
 
@@ -113,6 +115,24 @@ def test_frozen_noun_study_reprojects_without_a_worker():
     assert report["by_block"]["1"]["common_support"]["badge"]["inputs"] == 0
     assert len(report["anchors"]) == 8
     assert all(a["raw_readout_equal"] and a["b0_equal"] for a in report["anchors"].values())
+
+
+def test_frozen_noun_token_audit_and_suffix_corruption(tmp_path):
+    local = os.environ.get("SIL_AUDIT_TOKENIZER_JSON")
+    if not local:
+        pytest.skip("set SIL_AUDIT_TOKENIZER_JSON to verify the local study tokenizer")
+    tokenizer = Path(local)
+    directory = study.ROOT / "results/first_object_nouns_20261216"
+    assert audit.project(directory, tokenizer) == json.loads((directory / "projection.json").read_bytes())
+
+    run = json.loads((directory / "results.json").read_bytes())
+    suffix = run["cases"][0]["counterfactual"]["continuation_token_ids"]
+    assert len(suffix) > 1 and suffix[-1] != study.cross.trial.ARTICLE_ID
+    suffix[-1] = study.cross.trial.ARTICLE_ID
+    (tmp_path / "manifest.json").write_bytes((directory / "manifest.json").read_bytes())
+    (tmp_path / "results.json").write_text(json.dumps(run))
+    with pytest.raises(ValueError, match="different output token IDs"):
+        audit.project(tmp_path, tokenizer)
 
 
 def test_incomplete_or_unverified_study_cannot_be_projected():

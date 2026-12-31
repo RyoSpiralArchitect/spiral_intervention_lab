@@ -85,8 +85,6 @@ next comparison would hold the generated first clause fixed and examine
 the choice after *taking*: does the destination still lose to possession
 with badge? Keep that fixed-prefix diagnostic separate from natural
 generation and from the question of what a controller could predict.
-The fixed-prefix follow-up measures that local
-choice on both first-clause forms and reproduces all three failures.
 
 ## Scope and verification
 
@@ -114,6 +112,14 @@ PYTHONNOUSERSITE=1 python3 -B -m scripts.audit_first_object_nouns \
   --out "$NEW_AUDIT"
 cmp "$NEW_AUDIT" results/first_object_nouns_20261216/projection.json
 ~~~
+
+To run the optional decoding and corrupted-suffix regression test, set
+`SIL_AUDIT_TOKENIZER_JSON="$LLAMA_PATH/tokenizer.json"` when running pytest.
+It uses the same local tokenizer as the CLI, without model weights.
+
+For the exact manifest, use the [frozen source](https://github.com/RyoSpiralArchitect/spiral_intervention_lab/tree/045491720d36cc63f516d03156b7d38fa43b4a9b).
+The current checkout includes later audit fixes. Preparing it creates a
+new code digest, not a replacement for the recorded run.
 
 For a separately authorized replication use a fresh directory:
 
