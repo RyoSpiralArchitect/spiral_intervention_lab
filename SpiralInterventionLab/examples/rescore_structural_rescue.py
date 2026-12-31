@@ -44,8 +44,19 @@ def load_run(path: Path):
     if len(set(keys)) != len(keys) or keys != [item["case_id"] for item in observed]:
         raise ValueError("cohort mismatch; never drop or replace cases")
     policies = ["b0"] if screen else r["policies_requested"]
-    if (not screen and m["policies"] != policies) or len(set(policies)) != len(policies):
+    if not policies or policies[0] != "b0" or len(set(policies)) != len(policies):
         raise ValueError("policies differ from the frozen study")
+    if not screen and m["policies"] != policies:
+        # The legacy datasheet manifest listed available policies. Its separate
+        # execution plan froze the subset actually requested for this cohort.
+        plan_path = path / "execution_plan.json"
+        if (m.get("version") != "structural_rescue_v2_norm_relative_contract_datasheet"
+                or not set(policies) < set(m["policies"]) or not plan_path.is_file()):
+            raise ValueError("policies differ from the frozen study")
+        plan = json.loads(plan_path.read_bytes())
+        if (plan.get("manifest_sha256") != sha(manifest) or plan.get("policies") != policies
+                or plan.get("case_ids") != keys or r.get("case_ids_requested") != keys):
+            raise ValueError("policy subset not bound to the legacy execution plan")
     identity = {"run": path.name, "manifest_sha256": sha(manifest), "results_sha256": sha(results)}
     return identity, m, r, frozen, observed, policies
 

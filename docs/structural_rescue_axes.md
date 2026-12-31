@@ -246,6 +246,12 @@ python3 -B -m scripts.audit_structural_rescue_timing "$control" \
   --out results/structural_rescue_timing_recheck.json
 ```
 
+The [frozen script](https://github.com/RyoSpiralArchitect/spiral_intervention_lab/blob/b12579e15ee4706b5dac739b04976610084aba7a/scripts/audit_structural_rescue_timing.py)
+reproduces the published `audit_sha256`. The current reader reports
+`missing_continuation_ids` for older advice lacking saved token IDs, without
+inferring a generated marker from the text. Rechecking the Dec 12 lineage
+above changes only the script's own digest, not the measurements.
+
 ### Memory follow-up, outside the frozen run
 
 The failed allocation (751.50 MiB) equals one FP16 matrix of shape

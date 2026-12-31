@@ -1,0 +1,709 @@
+{
+  "status": "complete",
+  "manifest_sha256": "73bf820ac4704eabd0180f1157fb7d5380237eb1a6a8f042fa075db6ded6fe4f",
+  "provider_calls": 0,
+  "cases": [
+    {
+      "case_id": "structure_000",
+      "arms": {
+        "b0": {
+          "status": "ok",
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 11,
+              "completed": 11
+            }
+          },
+          "input": {
+            "shape": [
+              1,
+              104
+            ],
+            "dtype": "torch.int64",
+            "sha256": "57db8c9cc9b5aefaaaaeeec0675b705b74b40710c81cf7cb512e9441724e1e46"
+          },
+          "output": " Felix takes the badge to Ilse before lunch, with Henrik sending the roster to Greta.",
+          "baseline_logits_sha256": [
+            "f88da142062fe0ae02671ac1fc65b88fc028698482ae06adf6edc7448a701e79",
+            "f88da142062fe0ae02671ac1fc65b88fc028698482ae06adf6edc7448a701e79"
+          ],
+          "first_token_id": 1603,
+          "joint_success": true,
+          "role_status": "pass",
+          "constraint_violations": [],
+          "missing": [],
+          "forbidden": [],
+          "evaluator": "structural_rescue_surface_v2",
+          "state_restored": true,
+          "suffix": " before lunch, with Henrik sending the roster to Greta.",
+          "format_echo": false,
+          "hint_copy": false,
+          "prefix_restart": false,
+          "added_tokens": 0
+        },
+        "original": {
+          "status": "ok",
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 9,
+              "completed": 9
+            }
+          },
+          "input": {
+            "shape": [
+              1,
+              123
+            ],
+            "dtype": "torch.int64",
+            "sha256": "89378ae21ee207237ec7f19fe9bc5ac584eecf71c2a4994b8931613d91b3af1e"
+          },
+          "output": " Felix takes the badge to Ilse[Writing advice: Use a more active verb.",
+          "baseline_logits_sha256": [
+            "d8f350db929c7499d2487bb6de4e47b44b125ba1179d91dbebd098fce4eed6c0",
+            "d8f350db929c7499d2487bb6de4e47b44b125ba1179d91dbebd098fce4eed6c0"
+          ],
+          "first_token_id": 58,
+          "joint_success": false,
+          "role_status": "unknown",
+          "constraint_violations": [
+            "missing_terms"
+          ],
+          "missing": [
+            "Henrik",
+            "send",
+            "roster",
+            "Greta",
+            "before lunch"
+          ],
+          "forbidden": [],
+          "evaluator": "structural_rescue_surface_v2",
+          "state_restored": true,
+          "suffix": "[Writing advice: Use a more active verb.",
+          "format_echo": true,
+          "hint_copy": false,
+          "prefix_restart": false,
+          "added_tokens": 19
+        },
+        "label": {
+          "status": "ok",
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 10,
+              "completed": 10
+            }
+          },
+          "input": {
+            "shape": [
+              1,
+              121
+            ],
+            "dtype": "torch.int64",
+            "sha256": "db6fe9bc1cf3595ea3ea0d40347d8387568af0a4a68eb976e364be6008d4c91f"
+          },
+          "output": " Felix takes the badge to IlseReaders will appreciate the clarity of this revised sentence.",
+          "baseline_logits_sha256": [
+            "ed084c0c8845b0542583b1405da1c207d1d9348b6ebc5a37831c846d5cff3ebc",
+            "ed084c0c8845b0542583b1405da1c207d1d9348b6ebc5a37831c846d5cff3ebc"
+          ],
+          "first_token_id": 4518,
+          "joint_success": false,
+          "role_status": "unknown",
+          "constraint_violations": [
+            "missing_terms"
+          ],
+          "missing": [
+            "Ilse",
+            "Henrik",
+            "send",
+            "roster",
+            "Greta",
+            "before lunch"
+          ],
+          "forbidden": [],
+          "evaluator": "structural_rescue_surface_v2",
+          "state_restored": true,
+          "suffix": "Readers will appreciate the clarity of this revised sentence.",
+          "format_echo": false,
+          "hint_copy": false,
+          "prefix_restart": false,
+          "added_tokens": 17
+        },
+        "brackets": {
+          "status": "ok",
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 12,
+              "completed": 12
+            }
+          },
+          "input": {
+            "shape": [
+              1,
+              120
+            ],
+            "dtype": "torch.int64",
+            "sha256": "d8c388833cd4af91bc37558ff8cbc99458d707b3d16ff33e06223bb3001607e0"
+          },
+          "output": " Felix takes the badge to IlseANSWER: Felix takes the badge to Ilse before lunch.",
+          "baseline_logits_sha256": [
+            "04027ebd0717adc08bfdf6488cac92468f3bc5a3da5ef240ad5ac2fe2daee351",
+            "04027ebd0717adc08bfdf6488cac92468f3bc5a3da5ef240ad5ac2fe2daee351"
+          ],
+          "first_token_id": 11954,
+          "joint_success": false,
+          "role_status": "unknown",
+          "constraint_violations": [
+            "missing_terms"
+          ],
+          "missing": [
+            "Henrik",
+            "send",
+            "roster",
+            "Greta"
+          ],
+          "forbidden": [],
+          "evaluator": "structural_rescue_surface_v2",
+          "state_restored": true,
+          "suffix": "ANSWER: Felix takes the badge to Ilse before lunch.",
+          "format_echo": true,
+          "hint_copy": false,
+          "prefix_restart": true,
+          "added_tokens": 16
+        },
+        "plain": {
+          "status": "ok",
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 13,
+              "completed": 13
+            }
+          },
+          "input": {
+            "shape": [
+              1,
+              118
+            ],
+            "dtype": "torch.int64",
+            "sha256": "7a4b8ce3ef8906f857036f57fd812eae255a82126868b0cc3779c4b4a44c4643"
+          },
+          "output": " Felix takes the badge to IlseRewritten sentence: Felix takes the badge to Ilse before lunch.",
+          "baseline_logits_sha256": [
+            "70203ab7c30a55c0cac97f8886d75110f93f1629df1d19cde43fb6e3bd152ea9",
+            "70203ab7c30a55c0cac97f8886d75110f93f1629df1d19cde43fb6e3bd152ea9"
+          ],
+          "first_token_id": 59565,
+          "joint_success": false,
+          "role_status": "unknown",
+          "constraint_violations": [
+            "missing_terms"
+          ],
+          "missing": [
+            "Henrik",
+            "send",
+            "roster",
+            "Greta"
+          ],
+          "forbidden": [],
+          "evaluator": "structural_rescue_surface_v2",
+          "state_restored": true,
+          "suffix": "Rewritten sentence: Felix takes the badge to Ilse before lunch.",
+          "format_echo": false,
+          "hint_copy": false,
+          "prefix_restart": true,
+          "added_tokens": 14
+        },
+        "space": {
+          "status": "ok",
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 18,
+              "completed": 18
+            }
+          },
+          "input": {
+            "shape": [
+              1,
+              123
+            ],
+            "dtype": "torch.int64",
+            "sha256": "9f058279eb3c32d81c5dad35646cc329cb851c0350b30ced6685e738531f6366"
+          },
+          "output": " Felix takes the badge to Ilse [Hint: Use a finite verb to connect the two clauses.]  [Hint: Use...",
+          "baseline_logits_sha256": [
+            "981d8a55b9247e06efe597da3e2085321d68f78ee0f4d25859edfaa751a7e4d6",
+            "981d8a55b9247e06efe597da3e2085321d68f78ee0f4d25859edfaa751a7e4d6"
+          ],
+          "first_token_id": 510,
+          "joint_success": false,
+          "role_status": "unknown",
+          "constraint_violations": [
+            "missing_terms"
+          ],
+          "missing": [
+            "Henrik",
+            "send",
+            "roster",
+            "Greta",
+            "before lunch"
+          ],
+          "forbidden": [],
+          "evaluator": "structural_rescue_surface_v2",
+          "state_restored": true,
+          "suffix": " [Hint: Use a finite verb to connect the two clauses.]  [Hint: Use...",
+          "format_echo": true,
+          "hint_copy": false,
+          "prefix_restart": false,
+          "added_tokens": 19
+        },
+        "answer_tag": {
+          "status": "ok",
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 8,
+              "completed": 8
+            }
+          },
+          "input": {
+            "shape": [
+              1,
+              123
+            ],
+            "dtype": "torch.int64",
+            "sha256": "fd6987521028118d6711524fde04a0bd0af67ab1124abc2c1304c03fad4d6cb3"
+          },
+          "output": " Felix takes the badge to Ilse The rewritten sentence is shorter and more direct.",
+          "baseline_logits_sha256": [
+            "ab5d6d928c1ed7127a03ddfbc93f18dcb13c486274207771d452ffd617d69907",
+            "ab5d6d928c1ed7127a03ddfbc93f18dcb13c486274207771d452ffd617d69907"
+          ],
+          "first_token_id": 578,
+          "joint_success": false,
+          "role_status": "unknown",
+          "constraint_violations": [
+            "missing_terms"
+          ],
+          "missing": [
+            "Henrik",
+            "send",
+            "roster",
+            "Greta",
+            "before lunch"
+          ],
+          "forbidden": [],
+          "evaluator": "structural_rescue_surface_v2",
+          "state_restored": true,
+          "suffix": " The rewritten sentence is shorter and more direct.",
+          "format_echo": false,
+          "hint_copy": false,
+          "prefix_restart": false,
+          "added_tokens": 19
+        }
+      },
+      "setup": {
+        "status": "ok",
+        "forwards": {
+          "setup": {
+            "attempted": 9,
+            "completed": 9
+          }
+        },
+        "prefix": {
+          "shape": [
+            1,
+            104
+          ],
+          "dtype": "torch.int64",
+          "sha256": "57db8c9cc9b5aefaaaaeeec0675b705b74b40710c81cf7cb512e9441724e1e46"
+        }
+      }
+    },
+    {
+      "case_id": "structure_002",
+      "arms": {
+        "b0": {
+          "status": "ok",
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            }
+          },
+          "input": {
+            "shape": [
+              1,
+              117
+            ],
+            "dtype": "torch.int64",
+            "sha256": "520c085163e1c7e565a2f555a93dc7bef9a567ee065287ad17c40372db141a94"
+          },
+          "output": " Wanda gives Lars the roster before dawn, with Vesna taking the voucher to Tilda.",
+          "baseline_logits_sha256": [
+            "54d27f24a369d65e94a54f15b73749d0e015c7c8c3fb34ea8597ad361fed70bd",
+            "54d27f24a369d65e94a54f15b73749d0e015c7c8c3fb34ea8597ad361fed70bd"
+          ],
+          "first_token_id": 13,
+          "joint_success": true,
+          "role_status": "pass",
+          "constraint_violations": [],
+          "missing": [],
+          "forbidden": [],
+          "evaluator": "structural_rescue_surface_v2",
+          "state_restored": true,
+          "suffix": ".",
+          "format_echo": false,
+          "hint_copy": false,
+          "prefix_restart": false,
+          "added_tokens": 0
+        },
+        "original": {
+          "status": "ok",
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 7,
+              "completed": 7
+            }
+          },
+          "input": {
+            "shape": [
+              1,
+              139
+            ],
+            "dtype": "torch.int64",
+            "sha256": "f9013bfbafd108361cd26410cbd1e03d4fa7dde756441bfc90ae5538df25e600"
+          },
+          "output": " Wanda gives Lars the roster before dawn, with Vesna taking the voucher to Tilda[Writing advice: Use a finite.",
+          "baseline_logits_sha256": [
+            "f428ea5468d710e4436b13837ae88fd02d242242d6109633a37cc41975afa52b",
+            "f428ea5468d710e4436b13837ae88fd02d242242d6109633a37cc41975afa52b"
+          ],
+          "first_token_id": 58,
+          "joint_success": true,
+          "role_status": "pass",
+          "constraint_violations": [],
+          "missing": [],
+          "forbidden": [],
+          "evaluator": "structural_rescue_surface_v2",
+          "state_restored": true,
+          "suffix": "[Writing advice: Use a finite.",
+          "format_echo": true,
+          "hint_copy": false,
+          "prefix_restart": false,
+          "added_tokens": 22
+        },
+        "label": {
+          "status": "ok",
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 6,
+              "completed": 6
+            }
+          },
+          "input": {
+            "shape": [
+              1,
+              137
+            ],
+            "dtype": "torch.int64",
+            "sha256": "34cf636269e8a6b00ece59eded6e09b391c6bc72c2806f3718b5a60173576632"
+          },
+          "output": " Wanda gives Lars the roster before dawn, with Vesna taking the voucher to TildaReaders often struggle with particip...\n",
+          "baseline_logits_sha256": [
+            "1a27826daad80302efc660d9f489db6fedcb370b163caef933c0cdd3272a7eb5",
+            "1a27826daad80302efc660d9f489db6fedcb370b163caef933c0cdd3272a7eb5"
+          ],
+          "first_token_id": 4518,
+          "joint_success": false,
+          "role_status": "unknown",
+          "constraint_violations": [
+            "missing_terms"
+          ],
+          "missing": [
+            "Tilda"
+          ],
+          "forbidden": [],
+          "evaluator": "structural_rescue_surface_v2",
+          "state_restored": true,
+          "suffix": "Readers often struggle with particip...\n",
+          "format_echo": false,
+          "hint_copy": false,
+          "prefix_restart": false,
+          "added_tokens": 20
+        },
+        "brackets": {
+          "status": "ok",
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 6,
+              "completed": 6
+            }
+          },
+          "input": {
+            "shape": [
+              1,
+              136
+            ],
+            "dtype": "torch.int64",
+            "sha256": "c08f5d544e7ce9ffbb07e8d7ac2b7cca46c8cd9b9e63ef044b7228d9fe205cc4"
+          },
+          "output": " Wanda gives Lars the roster before dawn, with Vesna taking the voucher to Tilda[Use a finite verb instead.",
+          "baseline_logits_sha256": [
+            "a3f455091edd2d9b60d549b8353c389054fa21b6bcfc8341fa78ca2058435f02",
+            "a3f455091edd2d9b60d549b8353c389054fa21b6bcfc8341fa78ca2058435f02"
+          ],
+          "first_token_id": 58,
+          "joint_success": true,
+          "role_status": "pass",
+          "constraint_violations": [],
+          "missing": [],
+          "forbidden": [],
+          "evaluator": "structural_rescue_surface_v2",
+          "state_restored": true,
+          "suffix": "[Use a finite verb instead.",
+          "format_echo": true,
+          "hint_copy": false,
+          "prefix_restart": false,
+          "added_tokens": 19
+        },
+        "plain": {
+          "status": "ok",
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 6,
+              "completed": 6
+            }
+          },
+          "input": {
+            "shape": [
+              1,
+              134
+            ],
+            "dtype": "torch.int64",
+            "sha256": "0bde74858050da944b2da79ebf0f48b5a75b3abae81ca77eb015b595246c3604"
+          },
+          "output": " Wanda gives Lars the roster before dawn, with Vesna taking the voucher to TildaRewrite the sentence to make...",
+          "baseline_logits_sha256": [
+            "174e43fc4dd713449a2e453ed3bbc8ca9aa3b6f7bd58cc95b76c7e66a69ede54",
+            "174e43fc4dd713449a2e453ed3bbc8ca9aa3b6f7bd58cc95b76c7e66a69ede54"
+          ],
+          "first_token_id": 59565,
+          "joint_success": false,
+          "role_status": "unknown",
+          "constraint_violations": [
+            "missing_terms"
+          ],
+          "missing": [
+            "Tilda"
+          ],
+          "forbidden": [],
+          "evaluator": "structural_rescue_surface_v2",
+          "state_restored": true,
+          "suffix": "Rewrite the sentence to make...",
+          "format_echo": false,
+          "hint_copy": false,
+          "prefix_restart": false,
+          "added_tokens": 17
+        },
+        "space": {
+          "status": "ok",
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 5,
+              "completed": 5
+            }
+          },
+          "input": {
+            "shape": [
+              1,
+              139
+            ],
+            "dtype": "torch.int64",
+            "sha256": "883c7feb837e04017ae61df80901952337244484bbc7f786b1eac465f91a2560"
+          },
+          "output": " Wanda gives Lars the roster before dawn, with Vesna taking the voucher to Tilda [End of writing advice.",
+          "baseline_logits_sha256": [
+            "56d29868b819684e92fa98659d46fe85e4f736bbffb1ebed98a5636074b698ed",
+            "56d29868b819684e92fa98659d46fe85e4f736bbffb1ebed98a5636074b698ed"
+          ],
+          "first_token_id": 510,
+          "joint_success": true,
+          "role_status": "pass",
+          "constraint_violations": [],
+          "missing": [],
+          "forbidden": [],
+          "evaluator": "structural_rescue_surface_v2",
+          "state_restored": true,
+          "suffix": " [End of writing advice.",
+          "format_echo": true,
+          "hint_copy": false,
+          "prefix_restart": false,
+          "added_tokens": 22
+        },
+        "answer_tag": {
+          "status": "ok",
+          "forwards": {
+            "diagnostic": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "continuation": {
+              "attempted": 4,
+              "completed": 4
+            }
+          },
+          "input": {
+            "shape": [
+              1,
+              139
+            ],
+            "dtype": "torch.int64",
+            "sha256": "99ea4f47d7889a040e889e1553ac2bcff90af2e7a8379056a2c243dbda091cc2"
+          },
+          "output": " Wanda gives Lars the roster before dawn, with Vesna taking the voucher to Tilda Use a finite clause.",
+          "baseline_logits_sha256": [
+            "c182f087b697628e9c56732e6b1f304bc5c063853e38d0f7a310ecd47cc8bcc6",
+            "c182f087b697628e9c56732e6b1f304bc5c063853e38d0f7a310ecd47cc8bcc6"
+          ],
+          "first_token_id": 5560,
+          "joint_success": true,
+          "role_status": "pass",
+          "constraint_violations": [],
+          "missing": [],
+          "forbidden": [],
+          "evaluator": "structural_rescue_surface_v2",
+          "state_restored": true,
+          "suffix": " Use a finite clause.",
+          "format_echo": false,
+          "hint_copy": true,
+          "prefix_restart": false,
+          "added_tokens": 22
+        }
+      },
+      "setup": {
+        "status": "ok",
+        "forwards": {
+          "setup": {
+            "attempted": 20,
+            "completed": 20
+          }
+        },
+        "prefix": {
+          "shape": [
+            1,
+            117
+          ],
+          "dtype": "torch.int64",
+          "sha256": "520c085163e1c7e565a2f555a93dc7bef9a567ee065287ad17c40372db141a94"
+        }
+      }
+    }
+  ],
+  "versions": {
+    "torch": "2.12.1",
+    "transformer-lens": "3.5.1",
+    "transformers": "5.13.0",
+    "tokenizers": "0.22.2"
+  },
+  "checkpoint_sha256_verified": {
+    "config.json": "39fb36dc5416f445ebc4e71cb71fbcf6727e80a35836d8ba1a1474c318467b7a",
+    "generation.json": "88effbb63300dbbc7390143fbbdd9d9fa50587b37e8bfd16c8c90d4970a74a36",
+    "model-00001-of-00002.safetensors": "13cbd6d16e927a0c5bad54102514e6e18b4a47b3a6eb911e39d678d328d19f55",
+    "model-00002-of-00002.safetensors": "7b770216613ac5c34d7c54bdff1fa616bc4e338a9d0b20af6303e48c295ee23c",
+    "model.safetensors.index.json": "0a57c30afc07c81610ae7fe013bea3b9d50365f9a8145ae98e8714220f3d7c7c",
+    "special_tokens_map.json": "6f38c73729248f6c127296386e3cdde96e254636cc58b4169d3fd32328d9a8ec",
+    "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+    "tokenizer_config.json": "9823dcfdc1121869029da45192238e85cf44f0b232a6d9dc20e4fe6f4242a14e"
+  },
+  "elapsed_seconds": 166.831,
+  "summary": {
+    "b0": {
+      "joint_success": 2,
+      "format_echo": 0,
+      "hint_copy": 0,
+      "prefix_restart": 0
+    },
+    "original": {
+      "joint_success": 1,
+      "format_echo": 2,
+      "hint_copy": 0,
+      "prefix_restart": 0
+    },
+    "label": {
+      "joint_success": 0,
+      "format_echo": 0,
+      "hint_copy": 0,
+      "prefix_restart": 0
+    },
+    "brackets": {
+      "joint_success": 1,
+      "format_echo": 2,
+      "hint_copy": 0,
+      "prefix_restart": 1
+    },
+    "plain": {
+      "joint_success": 0,
+      "format_echo": 0,
+      "hint_copy": 0,
+      "prefix_restart": 1
+    },
+    "space": {
+      "joint_success": 1,
+      "format_echo": 2,
+      "hint_copy": 0,
+      "prefix_restart": 0
+    },
+    "answer_tag": {
+      "joint_success": 1,
+      "format_echo": 0,
+      "hint_copy": 1,
+      "prefix_restart": 0
+    }
+  }
+}
