@@ -1,0 +1,183 @@
+{
+  "scope": "post_hoc_saved_branch_projection_not_live_policy",
+  "total_cases": 4,
+  "manifest_sha256": "110ff81b7eed024bc46cd0487e3dd64bbc78578d2d5b209cf7b898ddc934c0a2",
+  "results_sha256": "565dbb0f45c7f5ec3df9e62baa1d04ddf051fcf0f9ff60f58a03a61fa467e9f7",
+  "new_model_calls": 0,
+  "production_apply_allowed": false,
+  "semantic_scope": "not_inferred_from_deadline_counts",
+  "projections": {
+    "b0": {
+      "would_probe": [],
+      "axes_pass": 3,
+      "literal_normcap_pass": 2,
+      "axes_rescues": [],
+      "axes_regressions": [],
+      "new_deadline_repetitions": []
+    },
+    "all_complete_names": {
+      "would_probe": [
+        "structure_008",
+        "structure_002",
+        "structure_005"
+      ],
+      "axes_pass": 4,
+      "literal_normcap_pass": 2,
+      "axes_rescues": [
+        "structure_008"
+      ],
+      "axes_regressions": [],
+      "new_deadline_repetitions": [
+        "structure_005"
+      ]
+    },
+    "mismatch_only": {
+      "would_probe": [
+        "structure_008"
+      ],
+      "axes_pass": 4,
+      "literal_normcap_pass": 2,
+      "axes_rescues": [
+        "structure_008"
+      ],
+      "axes_regressions": [],
+      "new_deadline_repetitions": []
+    },
+    "send_only_shortcut": {
+      "would_probe": [
+        "structure_008"
+      ],
+      "axes_pass": 4,
+      "literal_normcap_pass": 2,
+      "axes_rescues": [
+        "structure_008"
+      ],
+      "axes_regressions": [],
+      "new_deadline_repetitions": []
+    }
+  },
+  "cases": [
+    {
+      "case_id": "structure_008",
+      "signal": "other_roster_name",
+      "b0": {
+        "axes_pass": false,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "partially_bound",
+            "form": null
+          },
+          {
+            "status": "action_missing",
+            "form": null
+          }
+        ]
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "structure_002",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ]
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": false,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "structure_005",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": true,
+        "literal_normcap_pass": true,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "bound",
+            "form": "double_object"
+          }
+        ]
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_normcap_pass": true,
+        "deadline_mentions": 2,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "to_dative"
+          },
+          {
+            "status": "bound",
+            "form": "to_dative"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "structure_009",
+      "signal": "ambiguous_or_split",
+      "b0": {
+        "axes_pass": true,
+        "literal_normcap_pass": true,
+        "deadline_mentions": 1,
+        "deliveries": [
+          {
+            "status": "bound",
+            "form": "double_object"
+          },
+          {
+            "status": "bound",
+            "form": "double_object"
+          }
+        ]
+      },
+      "counterfactual": null
+    }
+  ]
+}

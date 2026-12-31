@@ -2,7 +2,8 @@
 
 2026-12-14. Proposal after [the channel and timing audit](structural_rescue_axes.md).
 No new generation, provider request, permission, or change to a frozen score.
-The proposed tests below have not run.
+The original proposal below predates the experiments. [First-object results](structural_first_object.md)
+now cover steps 1-2 only; the after-comma and selector comparisons are still proposals.
 
 ## Same decision, not new independent cases
 
