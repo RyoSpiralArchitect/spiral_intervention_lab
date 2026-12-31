@@ -87,6 +87,27 @@ def test_choice_alone_does_not_certify_a_write():
     assert "target_reached" not in partial
 
 
+def test_dec13_study_reports_legacy_advice_without_inferring_ids_from_text():
+    control = ROOT / "structural_rescue_verb_control_20261212"
+    spec = json.loads((control / "manifest.json").read_bytes())
+    rows = json.loads((control / "results.json").read_bytes())["cases"]
+    study = ROOT / "structural_rescue_matched_v1_20261213_attempt2"
+    report = timing.study_observations(study, spec, rows, SimpleNamespace(decode=lambda ids: str(ids)))
+    first, second, third, *missing = report["cases"]
+    assert first["advice"] == {"status": "missing_continuation_ids", "recorded_pass": False}
+    assert second["advice"] == {"status": "error"}
+    assert third["advice"] == {"status": "incomplete"}
+    assert len(missing) == 9 and all(item["status"] == "not_started" for item in missing)
+
+
+@pytest.mark.parametrize("ids", [[], [2]])
+def test_invalid_advice_ids_are_not_legacy_missing_evidence(ids):
+    arm = {"status": "ok", "selection": {"status": "selected"}, "prompt_hint": "Use.",
+           "continuation_token_ids": ids, "first_token_id": 1}
+    with pytest.raises(ValueError, match="invalid advice continuation"):
+        timing.inspect_advice(None, "A", arm)
+
+
 def test_reencoding_same_text_is_not_sufficient_to_identify_next_token():
     tokenizer = SimpleNamespace(
         encode=lambda text, add_special_tokens: SimpleNamespace(ids=[1] if text == "Q" else [2]),
