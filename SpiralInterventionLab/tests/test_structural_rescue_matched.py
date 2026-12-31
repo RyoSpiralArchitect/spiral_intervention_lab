@@ -51,6 +51,32 @@ def test_audit_reproduces_published_bytes_and_refuses_overwrite(tmp_path):
         audit.main(args)
 
 
+def test_legacy_datasheet_subset_is_bound_to_its_execution_plan(tmp_path):
+    archive = ROOT / "structural_rescue_datasheet_20261106"
+    result = audit.rescore(archive)
+    assert len(result["cases"]) == 7
+    assert list(result["summary"]) == ["b0", "fixed_readout", "controller"]
+    for name in ("manifest.json", "results.json"):
+        (tmp_path / name).write_bytes((archive / name).read_bytes())
+    with pytest.raises(ValueError, match="policies"):
+        audit.rescore(tmp_path)
+    plan = json.loads((archive / "execution_plan.json").read_bytes())
+    for key, value in (("manifest_sha256", "drift"), ("case_ids", plan["case_ids"][::-1]),
+                       ("policies", ["b0", "controller"])):
+        (tmp_path / "execution_plan.json").write_text(json.dumps({**plan, key: value}))
+        with pytest.raises(ValueError, match="execution plan"):
+            audit.rescore(tmp_path)
+    manifest = json.loads((archive / "manifest.json").read_bytes())
+    altered = json.dumps({**manifest, "version": "structure_only_matched_v1"}).encode()
+    (tmp_path / "manifest.json").write_bytes(altered)
+    for name in ("results.json", "execution_plan.json"):
+        original = json.loads((archive / name).read_bytes())
+        original["manifest_sha256"] = hashlib.sha256(altered).hexdigest()
+        (tmp_path / name).write_text(json.dumps(original))
+    with pytest.raises(ValueError, match="policies"):
+        audit.rescore(tmp_path)
+
+
 @pytest.mark.parametrize("tamper", ["manifest", "prompt", "cohort"])
 def test_audit_rejects_unbound_rows(tmp_path, tamper):
     origin = ROOT / "structural_rescue_b0_preview_v4_20261111"

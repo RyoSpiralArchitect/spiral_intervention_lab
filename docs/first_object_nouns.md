@@ -115,6 +115,16 @@ PYTHONNOUSERSITE=1 python3 -B -m scripts.audit_first_object_nouns \
 cmp "$NEW_AUDIT" results/first_object_nouns_20261216/projection.json
 ~~~
 
+To run the optional decoding and corrupted-suffix regression test, set
+`SIL_AUDIT_TOKENIZER_JSON="$LLAMA_PATH/tokenizer.json"` when running pytest.
+It uses the same local tokenizer as the CLI, without model weights.
+
+For the exact manifest, use the [frozen source](https://github.com/RyoSpiralArchitect/spiral_intervention_lab/tree/045491720d36cc63f516d03156b7d38fa43b4a9b).
+The current checkout can audit the saved branches, but it cannot prepare
+this historical run. It recomputes the parent length study from source;
+the later audit changes trigger `length study changed` before any new
+manifest is written. Use the linked revision for both commands below.
+
 For a separately authorized replication use a fresh directory:
 
 ~~~sh

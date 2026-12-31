@@ -128,7 +128,13 @@ def inspect_advice(tokenizer, prefix: str, arm: dict | None):
         return {"status": status}
     if not arm.get("prompt_hint"):
         raise ValueError("selected advice missing")
-    suffix = tokenizer.decode(arm["continuation_token_ids"], skip_special_tokens=False)
+    ids = arm.get("continuation_token_ids")
+    if ids is None:
+        # Earlier successful branches stored text, not the generated token IDs.
+        return {"status": "missing_continuation_ids", "recorded_pass": arm["joint_success"]}
+    if not ids or ("first_token_id" in arm and arm["first_token_id"] != ids[0]):
+        raise ValueError("invalid advice continuation IDs")
+    suffix = tokenizer.decode(ids, skip_special_tokens=False)
     if prefix + suffix != arm["output"]:
         raise ValueError("advice branch does not match its generated suffix")
     marker = re.search(r"\[(Writing advice|Note):", suffix, re.I)
