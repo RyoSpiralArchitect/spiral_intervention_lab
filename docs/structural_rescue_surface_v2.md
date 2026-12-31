@@ -66,6 +66,12 @@ without pre-roll, the v2 runner now requests logits without activation
 caching. Normal decoding, active edits, scored branches and trace reads
 retain the original cache path.
 
+The [offline B1 presentation comparison](../results/structure_b1_formats_20261213/report.md)
+reused the two validated hints at their recorded boundaries. None of
+six formats beat the original. In the late-boundary case, generated
+advice passed the surface judge even though B0 needed only a period.
+These are separate diagnostics, not additional valid live pairs.
+
 The invocation below documents the frozen protocol, not a resume command.
 Do not rerun into either attempt directory or silently repeat paid calls.
 The hash belongs to the archived source, not the current checkout. The
