@@ -90,8 +90,8 @@ The comparison separates the role rule from a *send* shortcut, not from
 token count, name identity or block effects. The two fixes are not two
 independent replications.
 
-The follow-up study holds verb and template
-fixed within matched name swaps and varies
+A follow-up could hold verb and template
+fixed within matched name swaps and vary
 recipient / second-agent lengths independently (1/1, 1/2, 2/1, 2/2) across
 new pairs. Freeze the split-name shortcut in advance. A correct complete
 recipient cannot itself be split: on complete winners with a split expected
@@ -117,8 +117,13 @@ python3 -B -m scripts.audit_first_object_cross results/first_object_cross_202612
   --tokenizer-json "$LLAMA_PATH/tokenizer.json" --out /tmp/new-cross-audit.json
 ```
 
-Omit `--tokenizer-json` for the four frozen projections alone. For a
-separate reproduction, use a new directory and the digest printed by prepare:
+Omit `--tokenizer-json` for the four frozen projections alone. The tokenizer
+check also reconstructs roster membership from the recorded winner.
+
+For the exact manifest, use the [frozen source](https://github.com/RyoSpiralArchitect/spiral_intervention_lab/tree/e9e81e25a56f1c4da4bf53ab1b33a9c7ae75da5f).
+The current checkout includes later audit fixes. Preparing it creates a
+new code digest, not a replacement for the recorded run.
+For a separate reproduction, use a new directory and the digest printed by prepare:
 
 ```sh
 export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
