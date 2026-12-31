@@ -118,8 +118,10 @@ To run the optional decoding and corrupted-suffix regression test, set
 It uses the same local tokenizer as the CLI, without model weights.
 
 For the exact manifest, use the [frozen source](https://github.com/RyoSpiralArchitect/spiral_intervention_lab/tree/045491720d36cc63f516d03156b7d38fa43b4a9b).
-The current checkout includes later audit fixes. Preparing it creates a
-new code digest, not a replacement for the recorded run.
+The current checkout can audit the saved branches, but it cannot prepare
+this historical run. It recomputes the parent length study from source;
+the later audit changes trigger `length study changed` before any new
+manifest is written. Use the linked revision for both commands below.
 
 For a separately authorized replication use a fresh directory:
 
