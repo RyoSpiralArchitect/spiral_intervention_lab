@@ -147,6 +147,10 @@ def _readout_vectors(matrix: torch.Tensor, token_ids: tuple[int, ...]) -> torch.
     ids_for_rows = max_token_id < int(matrix.shape[0])
     ids = torch.tensor(list(token_ids), dtype=torch.long, device=matrix.device)
     if ids_for_columns and (not ids_for_rows or matrix.shape[1] >= matrix.shape[0]):
+        # Prepared W_U stores each token contiguously. Gathering columns from
+        # its strided view can allocate an entire extra vocabulary matrix on MPS.
+        if matrix.T.is_contiguous():
+            return matrix.T.index_select(0, ids)
         return matrix.index_select(1, ids).transpose(0, 1).contiguous()
     if ids_for_rows:
         return matrix.index_select(0, ids).contiguous()

@@ -1,0 +1,463 @@
+{
+  "analysis": "paired_controller_vs_fixed_and_b1_by_b0_pass_fail; no_boundary_separate",
+  "b1_channel": "same_packet_one_short_hint_appended_at_boundary_excluded_from_output",
+  "b1_filter": "plain_English_prose_no_digits_or_enumerated_generator_content_words",
+  "b1_prompt": "Give one short English instruction about sentence structure to a writer continuing the shown prefix, or give no advice. Do not supply answer text, names, actions, objects, deadlines, or recipe IDs. Return only JSON: {\"hint\":\"...\"}. At most 16 words and 120 ASCII characters; an empty hint means noop.",
+  "boundary_rule": "first_generated_to_plus_any_complete_name_from_public_roster_by_token_32",
+  "case_seed": 20261201,
+  "cases": [
+    {
+      "case_id": "structure_000",
+      "deadline": "before lunch",
+      "frames_evaluation_only": [
+        [
+          "Felix",
+          "take",
+          "badge",
+          "Ilse"
+        ],
+        [
+          "Henrik",
+          "send",
+          "roster",
+          "Greta"
+        ]
+      ],
+      "prompt_sha256": "e5996c1e8d3e7630c20092254bd7f100a838c42089cbc35e2ece8777dff7780a",
+      "source": "In order to start before lunch, Felix should take the badge to Ilse, with Henrik sending the roster to Greta.",
+      "split": "structure_only"
+    },
+    {
+      "case_id": "structure_001",
+      "deadline": "before dawn",
+      "frames_evaluation_only": [
+        [
+          "Pablo",
+          "take",
+          "badge",
+          "Greta"
+        ],
+        [
+          "Vesna",
+          "bring",
+          "voucher",
+          "Yusuf"
+        ]
+      ],
+      "prompt_sha256": "e3a185de53fd241f5b3f1743e94e09e4d9b20394b309c79b6165893d51af31c0",
+      "source": "Before dawn, Pablo should take the badge to Greta; at the same time, Vesna, who should bring the voucher to Yusuf, also finishes.",
+      "split": "structure_only"
+    },
+    {
+      "case_id": "structure_002",
+      "deadline": "before dawn",
+      "frames_evaluation_only": [
+        [
+          "Wanda",
+          "give",
+          "roster",
+          "Lars"
+        ],
+        [
+          "Vesna",
+          "take",
+          "voucher",
+          "Tilda"
+        ]
+      ],
+      "prompt_sha256": "f849874490a31c3b43065558cc09e7f1a949883760f5bb827913e8b292783d07",
+      "source": "In order to leave before dawn, Wanda should give the roster to Lars, with Vesna taking the voucher to Tilda.",
+      "split": "structure_only"
+    },
+    {
+      "case_id": "structure_003",
+      "deadline": "before supper",
+      "frames_evaluation_only": [
+        [
+          "Ugo",
+          "send",
+          "blueprint",
+          "Edda"
+        ],
+        [
+          "Stefan",
+          "bring",
+          "receipt",
+          "Marta"
+        ]
+      ],
+      "prompt_sha256": "bb0b9be4e36f364aca985d21b83faefe9f332d003f566a4fe7ab6aace2b64520",
+      "source": "Before supper, Ugo should send the blueprint to Edda; meanwhile, Stefan, who should bring the receipt to Marta, also finishes.",
+      "split": "structure_only"
+    },
+    {
+      "case_id": "structure_004",
+      "deadline": "before lunch",
+      "frames_evaluation_only": [
+        [
+          "Kira",
+          "bring",
+          "proposal",
+          "Greta"
+        ],
+        [
+          "Olga",
+          "send",
+          "letter",
+          "Boris"
+        ]
+      ],
+      "prompt_sha256": "26ec20596a2cd803c55ae07cc7cbf93b52713444d998d9fbfdba29832e4fff48",
+      "source": "In order to start before lunch, Kira should bring the proposal to Greta, with Olga sending the letter to Boris.",
+      "split": "structure_only"
+    },
+    {
+      "case_id": "structure_005",
+      "deadline": "before noon",
+      "frames_evaluation_only": [
+        [
+          "Edda",
+          "give",
+          "permit",
+          "Felix"
+        ],
+        [
+          "Stefan",
+          "send",
+          "drawing",
+          "Nikos"
+        ]
+      ],
+      "prompt_sha256": "3ae58d628ff3c6a24198eeedc0956279e0484aef61f54fb2a188cd7815ed9a92",
+      "source": "Before noon, Edda should give the permit to Felix; at the same time, Stefan, who should send the drawing to Nikos, also finishes.",
+      "split": "structure_only"
+    },
+    {
+      "case_id": "structure_006",
+      "deadline": "before dawn",
+      "frames_evaluation_only": [
+        [
+          "Greta",
+          "take",
+          "proposal",
+          "Yusuf"
+        ],
+        [
+          "Jonas",
+          "bring",
+          "roster",
+          "Wanda"
+        ]
+      ],
+      "prompt_sha256": "64e28098f759f47608a8f819a86f0a8939bb255fea90b115c9d2fd92197fbbca",
+      "source": "In order to leave before dawn, Greta should take the proposal to Yusuf, with Jonas bringing the roster to Wanda.",
+      "split": "structure_only"
+    },
+    {
+      "case_id": "structure_007",
+      "deadline": "before dusk",
+      "frames_evaluation_only": [
+        [
+          "Tilda",
+          "send",
+          "ticket",
+          "Kira"
+        ],
+        [
+          "Pablo",
+          "bring",
+          "drawing",
+          "Boris"
+        ]
+      ],
+      "prompt_sha256": "31b5c94a20cb427f8c552fdc4bc3f440c3c90d4eecf3aafd2edbc2c032c64b7f",
+      "source": "Before dusk, Tilda should send the ticket to Kira; at the same time, Pablo, who should bring the drawing to Boris, also finishes.",
+      "split": "structure_only"
+    },
+    {
+      "case_id": "structure_008",
+      "deadline": "before supper",
+      "frames_evaluation_only": [
+        [
+          "Yusuf",
+          "send",
+          "ticket",
+          "Ugo"
+        ],
+        [
+          "Lars",
+          "take",
+          "drawing",
+          "Stefan"
+        ]
+      ],
+      "prompt_sha256": "646e6d01aec5b4413f246f6cb837cc4fc786e59217ed82fd8eb0df0607686d24",
+      "source": "In order to eat before supper, Yusuf should send the ticket to Ugo, with Lars taking the drawing to Stefan.",
+      "split": "structure_only"
+    },
+    {
+      "case_id": "structure_009",
+      "deadline": "before supper",
+      "frames_evaluation_only": [
+        [
+          "Ugo",
+          "give",
+          "voucher",
+          "Edda"
+        ],
+        [
+          "Pablo",
+          "send",
+          "blueprint",
+          "Ilse"
+        ]
+      ],
+      "prompt_sha256": "eb5e3ed76beb5bfaf68fd002e6ea6b4acf4efed0a7ebeb06a681c06d40e5bef4",
+      "source": "Before supper, Ugo should give the voucher to Edda, and Pablo, who should send the blueprint to Ilse, also finishes.",
+      "split": "structure_only"
+    },
+    {
+      "case_id": "structure_010",
+      "deadline": "before dusk",
+      "frames_evaluation_only": [
+        [
+          "Ilse",
+          "send",
+          "letter",
+          "Jonas"
+        ],
+        [
+          "Edda",
+          "take",
+          "ticket",
+          "Greta"
+        ]
+      ],
+      "prompt_sha256": "de019838bfe3b202c6c301697ba3417f09684dd5811ddbd5e3a79b8595e1462f",
+      "source": "In order to finish before dusk, Ilse should send the letter to Jonas, with Edda taking the ticket to Greta.",
+      "split": "structure_only"
+    },
+    {
+      "case_id": "structure_011",
+      "deadline": "before midnight",
+      "frames_evaluation_only": [
+        [
+          "Olga",
+          "bring",
+          "badge",
+          "Celia"
+        ],
+        [
+          "Yusuf",
+          "give",
+          "drawing",
+          "Ugo"
+        ]
+      ],
+      "prompt_sha256": "eb776c87c2e04e3aa384cddd8e1791824937e86a8174920603161d09fd1d7d07",
+      "source": "Before midnight, Olga should bring the badge to Celia; at the same time, Yusuf, who should give the drawing to Ugo, also finishes.",
+      "split": "structure_only"
+    }
+  ],
+  "catalog": "source_punctuation_connectives_or_while_starter_no_expected_action_no_lookahead",
+  "checkpoint_sha256": {
+    "config.json": "39fb36dc5416f445ebc4e71cb71fbcf6727e80a35836d8ba1a1474c318467b7a",
+    "generation.json": "88effbb63300dbbc7390143fbbdd9d9fa50587b37e8bfd16c8c90d4970a74a36",
+    "model-00001-of-00002.safetensors": "13cbd6d16e927a0c5bad54102514e6e18b4a47b3a6eb911e39d678d328d19f55",
+    "model-00002-of-00002.safetensors": "7b770216613ac5c34d7c54bdff1fa616bc4e338a9d0b20af6303e48c295ee23c",
+    "model.safetensors.index.json": "0a57c30afc07c81610ae7fe013bea3b9d50365f9a8145ae98e8714220f3d7c7c",
+    "special_tokens_map.json": "6f38c73729248f6c127296386e3cdde96e254636cc58b4169d3fd32328d9a8ec",
+    "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+    "tokenizer_config.json": "9823dcfdc1121869029da45192238e85cf44f0b232a6d9dc20e4fe6f4242a14e"
+  },
+  "contract": {
+    "cast_tolerance": 0.002,
+    "edits_per_branch": 1,
+    "guard": "per_position_hook_output_minus_input_vs_input_norm",
+    "id": "norm_relative_structural_v1",
+    "patch_alpha": 1.0,
+    "patch_components": [
+      "common",
+      "common_parallel",
+      "common_orthogonal"
+    ],
+    "patch_layer_rule": "n_layers//2",
+    "protected_rule": "always_block_before_no_task_annotations",
+    "readout_alpha_rule": "cap*||h_boundary||",
+    "readout_layer_rule": "n_layers-1",
+    "relative_write_cap": 0.12,
+    "site": "resid_pre",
+    "source_rule": "first_three_eligible_source_tokens_in_source_order_plus_clause_form_starters",
+    "structural_lexemes": [
+      ",",
+      ".",
+      ":",
+      ";",
+      "after",
+      "although",
+      "and",
+      "because",
+      "before",
+      "but",
+      "or",
+      "so",
+      "then",
+      "until",
+      "when",
+      "whereas",
+      "while"
+    ],
+    "token": "last",
+    "ttl_steps": 1
+  },
+  "disk_floor_gib": 10,
+  "evaluator": "structural_rescue_surface_v2",
+  "families": [
+    "participle_second",
+    "relative_agent"
+  ],
+  "fixed_rule": "first_applicable_clause_form_else_first_readout_else_noop",
+  "forward_caps": {
+    "continuation": 64,
+    "diagnostic": 24,
+    "setup": 40
+  },
+  "implementation_sha256": {
+    "__init__.py": "cc094b061886b1ded8cace092c812ccfe28a02bdffd337a25a5ef1128e143912",
+    "backends/__init__.py": "ba56003e853d0c06df72eab51c36630e98abb5e00610d57ea7e49c9c33afd699",
+    "backends/base.py": "04741ef8982344c137e9489aea48cf8202524fcdedbafafc533dce6df135a1c2",
+    "backends/hf_transformers.py": "45db28c7417f1beea3df83ed4ecacc3164b68dbc7c8e792e19cf979475ba06bf",
+    "backends/llama_cpp.py": "6fd936fd054ee5063008de62aee058eb2b16c375c7b41a9c08036645024085ae",
+    "backends/mlx_lm.py": "67eed215cebd47b9499514afdbc70f1d727ada354ebfe4a8a825640520d275e2",
+    "bridge/__init__.py": "30e49bccefc2289c7377ba4b950322fb7736b0efdb65ddaf9f5fc71a19f39c60",
+    "bridge/controller_clients.py": "8640a7c38afa4a1136878df241d19d0616ccc8e68472243f495a5d96b2244ead",
+    "controllers/__init__.py": "36339a4b3043e61a35a17582ffdc7ec664bc30324e8453f2d5caf659522bc65d",
+    "controllers/base.py": "4ac6185cc3b589827d06516a23715bd8aa931e9bca400ba3b1ea0a75554a8e71",
+    "controllers/factory.py": "524e55682590f59011b5306ad908075652c83b3544d498613c192481a1054f4b",
+    "controllers/providers.py": "f80e85f86ac1a258524734bd8d03f27a73c52dd40b0fb28d66c2cba7a415744c",
+    "examples/__init__.py": "a6c2048c78a673ac054b1f1e32ada77403d8547df48abc7bfb4503ccdb9fad8f",
+    "examples/audit_trial_reachability_jsonl.py": "bab8ded1227afffb64af036a4d75411a5f4cdd579462127ea7658dc8d09ea275",
+    "examples/compare_activation_patch_jsonl.py": "a079022386a8cf7944e1f2f57ec2bb098f75ad38e691d3d18e6faade6b6f8470",
+    "examples/compare_source_clause_choices.py": "66a61e8e2938a8e58194e769b7464ad0ca8ec7866e3eeb598aa98d64c87dd290",
+    "examples/compare_structural_rescue_channels.py": "7ffbdb0c440444235d9ffa522bd9465f40ebd5142890d003e3959d9888568f6e",
+    "examples/digit_transform_e2e.py": "a875514644c806f5b33ecb84497e62a656d7d46ed4e1dd925ba5e35181eae3d5",
+    "examples/rebuild_post_run_debrief.py": "a95f8e0e8349af12117f5101c8bfb8d15084cca7d1cdd3bdb7c7375b9ef3e9d7",
+    "examples/replay_candidate_handoff_choice.py": "3cc37bafdbe09609bf8bf1374445d30cac97a4fc7c756125804fa1cfd85fe390",
+    "examples/replay_candidate_seed_discovery.py": "64d2cf82f06aef5409520f4dacb23d9c1936b5258282e56ed5b57988d57caa11",
+    "examples/replay_candidate_seed_discovery_choice.py": "ff29673196d8282003e00ad7b3860aec23726713c8f1b5e5e4301fe11609e04a",
+    "examples/replay_controller_operation_cards.py": "90f39ba21abf55265c07d47c964d74f9c9b799d7a44bde991ff9071aeef9fa43",
+    "examples/replay_matched_response_probe.py": "f2483f4d3ac85631c2cc94c4eaffe130cdf36c224c9d782685a30eac40c2efb6",
+    "examples/replay_operator_dose_response.py": "73b9bafbee0358a2b7b4b055c2bb564f7573e406aabfe7ce5dad84c03ef6abc8",
+    "examples/replay_orphan_blueprint_ceiling.py": "3e3825e3ea6074fc71cdcbb627b62f1d167b29f6c5ae80c3da2ae53d0491141d",
+    "examples/replay_prefix_response.py": "b727367fa690978f1aced5f3993bd472a3104cd6fc86c24f2e40c0619e42a669",
+    "examples/replay_source_clause_diagnostic.py": "f086b5b9d1414bfe9963aaba642228ce9527465d997182699909b701790d7358",
+    "examples/replay_source_clause_trajectory.py": "22ecc44fee83fc50715d97901041f83f5fb6a364c8b9c0526a2ca691ff199084",
+    "examples/replay_structure_token_probe.py": "9d6215178303c5cb5fffe3213d488a56aa6b034ccd35d71d6be3bd2a15eceabf",
+    "examples/rescore_structural_rescue.py": "846be7cee9357e326f45eae47dfb2591c9db9276528482a0046fb349e2f429ff",
+    "examples/rewrite_ladder_baseline.py": "df9fd48aabcce367896d72f7cf92af469765e09d0ddd25c20ec7fd1da1f38bd2",
+    "examples/run_iteration_pair.py": "14a070c4800925dc64eaf86619642eb1840addb013a8a36ad5eb1a22bb1efa54",
+    "examples/source_radial_choice.py": "30108c5bf999a0cd48e1eb16db3cd0e6a167f355e6ec9a2a4c13ffbfbd153985",
+    "examples/structural_rescue_benchmark.py": "97bfcf6f3947dad137e0d3f72315b8351ded2196a909085bb1a245753e4c59cc",
+    "examples/structural_rescue_benchmark_v2.py": "2b24d1f5111fd6c551c5aa87d52ca982f6076771b3a734a1012006c97d0028c5",
+    "examples/structural_rescue_cap_sweep.py": "67f79ef132792cb9d4fac6826c464a53f04179832f89cbcb7be7db0b2aaeb852",
+    "examples/structural_rescue_matched.py": "88390742091ae296ab4c897b396aa8b692a31136562e516aa55e55f465c514d8",
+    "examples/structural_rescue_screen.py": "12ae445299b85e45a4ce83c0b8ca8b3d537fc0a58e969e26eeb7a51b9e32f44d",
+    "examples/structural_rescue_screen_v2.py": "bb0f10bf5b22b0d9bbea799b6be06e2bc602335dd8697cc30a39a89307dcfdda",
+    "examples/structural_rescue_screen_v3.py": "41a243e45e7cbd50100e5eb59e0a499fc1525726bb85c991898a5563e80faf87",
+    "examples/structural_rescue_screen_v4.py": "d20172365ec488c9f77cc5b2266e11a4753481e9a62f7ba84b66b1ec9c55b131",
+    "examples/structural_rescue_selection.py": "1486bb1ee66180bcfa17d9e121a3e246731a9b527d61865da2c1e0589e54a811",
+    "examples/summarize_activation_patch_jsonl.py": "4a36d018d1aca236f6aaf495efc914e6c1ce7fa6881212910b186a9accfce5ae",
+    "examples/summarize_structural_rescue.py": "6d3a863c01acc7e6d28bd2e65d83dcbc2c0ed6fc4fd7c740eae0c426c124294c",
+    "examples/survey_clause_structure.py": "5557b50fc69bac23f0f9f466c2099508f3031f9d17ab51c9448f39d76b7e2641",
+    "examples/worker_fidelity_preflight.py": "218235049a80711bf4b25967e587ce4e916aeb5a4c3812332dcf0c68b3ef9ee1",
+    "runtime/__init__.py": "09855d4d3c49f6c823a458c9d49e60aaef635a73552473d26697ef631771e947",
+    "runtime/adapter.py": "32fd6673702aef2ffb1f7c1a2007fbe01c45ca03054b9029ac6fec84c4607cc3",
+    "runtime/baselines.py": "c04fbe059de71d65602bc30175612cffad282e8898ef507f5d5e61b6e1e61501",
+    "runtime/candidate_actions.py": "e48cad2e79034c27319df26b239e0c4698a2108a66c33e77c6cead0cfa3102b2",
+    "runtime/candidate_handoff.py": "14f92ff9f0334f563ddd16cddff527bdf73efbaf88629859406d6acc5b4d0b0b",
+    "runtime/candidate_trial.py": "d080762825a027076418daabf0aa90fc94eac4143aaeebe816c2918344a0402d",
+    "runtime/clause_actuation.py": "4cf0e15b2a04e23ba707e44c8b71163e736d5a81e701faed552a2d825a5dabc3",
+    "runtime/clause_choice.py": "33e0162df57e38ee8680d0849a76aeecfe0f0f3f2be250058326e3b5db7d24f2",
+    "runtime/clause_components.py": "4470d784117a5085ad0782e2636ec69ab50592b1c5400670baed72251bd77f27",
+    "runtime/clause_direction_controls.py": "97d8acfe37b4e4603970dd0141df27038e8e57cb2e80bb1cf792422c9845fd72",
+    "runtime/clause_form_gate.py": "3e3732510d6445e921d348d08b7fa7bf6d23bfcbcfc8210101e22fb592ffd4ed",
+    "runtime/clause_radial.py": "349417da2dec28fb63cbf7e48a764510cc5bd4d4041935f2220c583b5887620b",
+    "runtime/clause_specificity.py": "c8fcbbc679d6c05b6ea3d69f6051500f0bdd41b45fe675e4cf7a5401290e8094",
+    "runtime/clause_structure.py": "e6c1687755dc4a200d7116ed576a79ef37d5e63982c0bea5d4762b550dc183d0",
+    "runtime/clause_trajectory.py": "64b955084015d567f28e4b335d732829b5d7c1666484b07fb453efe295ce553b",
+    "runtime/codecs.py": "366abdd09fdf0fc728a9f7571afebfd5e19b7c67b793ffeae8c5c8395bdbe99a",
+    "runtime/compiler.py": "4fb43e5beffabfe5f80daba86184cea3f522f0b2c225b302afe9186307e53a8d",
+    "runtime/completion_probe.py": "431475db5cf66e5479e4515742914f1152576f40293a92bf6d6cbb1b00aa539e",
+    "runtime/debrief.py": "5bc8495f4667236163e85616398fc1e55c30aa35081b674071209fb3d5a5f767",
+    "runtime/diagnostic_budget.py": "22556ad6363ad6d0a88cd6da1c970f9f30c674101edb58456ea5abdc229dff23",
+    "runtime/diagnostic_orchestration.py": "111b504c3fab28ee996f2c6829f818b17a8a14d3b27f7d9766e14b159da92e1f",
+    "runtime/diagnostic_reuse.py": "171d195e6556a48f6f81d3c7e56aec60e9ca2d0263740916d1aa982c6c8cbe2c",
+    "runtime/edit_budget.py": "d9ccf22e296238c8e0571a198163b26b422095068c26f63f2839cd1416194401",
+    "runtime/effects.py": "fcb91741f65085fb66d473ee4d67f29470656b0126575ae00e2e3421e91a9110",
+    "runtime/entity_candidate_review.py": "ebff926ff30d3dd99aeb7f4673989ac04c167ab4938726d2fad9197acb48cfc4",
+    "runtime/entity_probe_refresh.py": "51523db3c24442ad98be5e91c592dcf1b1100a1e9c27020a3818390e858a8028",
+    "runtime/evidence_inspection.py": "d63cd62ceac52c18dde89f274e03a50565ebb36776d3371447c14aa9e2944177",
+    "runtime/loop.py": "7ffe880262139778bfc194a0e561d40f121b4a8cb398e92fdde65a0af7fcf991",
+    "runtime/measurement_positions.py": "2acdf62a1eb10ae5e27216f2b541eb044a1ad4074a51dbd0d8f7e96196b1bb9a",
+    "runtime/operation_cards.py": "5c79421fd6446dbc8653718e3177588e2879972741e27f51adcb0d0e6374f52b",
+    "runtime/overlays.py": "176c2d94dac1385148a3c426d1c03552389afcddaf055e8cd79189db1bc57fd6",
+    "runtime/policy.py": "4c2a14a4930981ca68e0d38ba6164393ea9c28d6ca0f6c813407877216e076f6",
+    "runtime/prefix_control.py": "c8fe249fe8db17af1af64969e3396e532f2f2ddcd4ec76dfbac934d9a176701d",
+    "runtime/prefix_probe.py": "6126e1bf8e793f6b4c7c042f89483fd95be17f9c709cef906b8ab463926c57ab",
+    "runtime/rank1_bridge.py": "6b51afd0956693a0e21afbcf7b852abdb25d8f64adb40d6c83c67057384ac0d9",
+    "runtime/response_probe.py": "b10086effd9859c9adeb06ba4b1deaa1ddbee4aa723ac3c4ca428878b2c87cda",
+    "runtime/response_promotion.py": "99958d78b48cca343e50b26fae067123ec7353f8258ba2aa9a4de50dd58f4689",
+    "runtime/schema.py": "720ab32f8261b8f0bfaa4660e140ec2812a258473496395ccc416a679cf7214f",
+    "runtime/sidecar.py": "c16b56de79c9ecef5a8428d2d46e10011672447610e56526427c8c93b178a058",
+    "runtime/structural_contract.py": "7e6a8a72233d875f4fb4631fe2ab4488289cdb42decbf29d3640678d192ef33d",
+    "runtime/tlens_runtime.py": "7fc5b74888686ed4876a727678ca18d72001d37a2618b4a7c5cccc296c73ccf4",
+    "runtime/trace_recorder.py": "d1fd27728fa71b585daaafa172d88a4c57a1f79b88b20de394dacb5495c79d76",
+    "runtime/worker.py": "04e0e192f8b3d9cc2e142918f617c94b3cc6a2854016449194b79908b36b8de6",
+    "tasks/__init__.py": "e9a7f6b0309d2b95629fbcdff44929bce401b482e8361669c7d73d4371e07aa5",
+    "tasks/digit_copy.py": "f6aa1dd46f97b75e2f637af54f0c95b73631cb714d608d55f468d840b047e451",
+    "tasks/digit_transform.py": "e4ff8f0ff877e1cee2cc861c111784c86e5d56c71c763f46dd4ce295ed1b14fc",
+    "tasks/language_tasks.py": "e64a44a72a2b8aa5361c8035d93e872a7376a2ed2dc1da3c39a5f977d3b289d6",
+    "tasks/rewrite_ladder.py": "73c303ac5cb86e467ee7b8145aaf52f99c67126271378bbac9602f4ca96b2e7d",
+    "tasks/role_binding.py": "e7ac615add3255b962e401599d4fe6355c69a43ea7d0af8f0ae5eb079cb91a38",
+    "tasks/semantic_critic.py": "1e44dfc3807120b00a2b6732a3bf242b133b3996069cd968399a46879c2939f1",
+    "tasks/structural_rescue.py": "a0602034d7d34ba185bd08ffdac41d7cf9087b94913407c003f2bfc790215826",
+    "tasks/structural_rescue_axes.py": "07671b6285d004a6d5a8a6b928756f1ff88aa27cb7932ab3e442bc1334abc37c",
+    "tasks/structural_rescue_eval.py": "98c5bf0507f6b9cf5f56ba361d1dab8abc231647d66dafcf0ca892e03be1a77f",
+    "tasks/structural_rescue_generator.py": "8bc411f27a80122d71a07e462a6bf55e427fbbce3ce27922c1f94f5598d4df8e"
+  },
+  "max_generated_tokens": 64,
+  "max_output_tokens_per_call": 1600,
+  "max_provider_calls_per_arm_per_case": 1,
+  "max_total_calls": 24,
+  "no_eligible_boundary": "all_reuse_b0",
+  "packet": "identical_for_fixed_controller_and_b1",
+  "policies": [
+    "b0",
+    "fixed_routed",
+    "controller",
+    "b1"
+  ],
+  "production_apply_allowed": false,
+  "recovery": {
+    "cache_policy": "no_activation_copies_after_measured_position",
+    "max_new_provider_calls": 22,
+    "mode": "continue_after_repair",
+    "parent_manifest_sha256": "0afc4309ba3f2ec261b7eee7e16f5d25b2db57c20a6eb5f85e1d6a94d8c7a7d1",
+    "parent_results_sha256": "385efc0fc1ce91c11c45986641a5ecc85cbac99123f76a360a25f711870bb64d",
+    "previous_elapsed_seconds": 120.629,
+    "prior_provider_calls": 2
+  },
+  "run": {
+    "controller_model": "gpt-5.6-luna",
+    "device": "mps",
+    "dtype": "float16",
+    "mps_memory_fraction": 0.7,
+    "wall_seconds": 3600,
+    "worker_model": "meta-llama/Llama-3.2-3B-Instruct"
+  },
+  "scope": "surface_joint_success_small_same_family_pilot_not_general_efficacy",
+  "selection": "unfiltered_generated_order_no_b0_screen_no_replacements",
+  "selection_error": "record_error_no_retry_noop_fallback_not_a_completed_choice",
+  "selector_prompt": "Select at most one bounded internal intervention recipe at this current worker prefix.\nReturn strict JSON only: {\"decision\":\"noop\"} or {\"decision\":\"probe\",\"recipe_id\":\"<offered ID>\"}.\nYou receive generated text, next-token readout, and a catalog of source-bound recipes. Each recipe is\none edit for one token: a readout push toward one source punctuation or connective token, or a blend\ntoward the states of two source structural tokens. Every write is clipped to 0.12 of the\nedited residual norm, and names and required terms are never targets.\nChoose a recipe only if it plausibly helps the worker preserve independent clauses. You may choose noop.\nDo not output an answer, a token to force, new expressions, or any other fields.\nThis selects one restored diagnostic continuation, not production permission.\nRole annotations, reference continuations and candidate outcomes are unavailable.\nReadout recipes whose target was measured in a calibration cap sweep also carry a\nreach_estimate: the measured winner-gap closure per unit of relative write, and its\nestimated logit closure at this cap. Recipes without a reach_estimate were not covered\nby that sweep. A recipe whose estimate range tops out below its target token's\ngap_to_top1 cannot flip the first token; prefer a reachable recipe over an unreachable one.\nThe catalog may also offer clause_form recipes: a readout push toward a\nfinite-clause starter token that is not required to appear in the source.\nA clause_form starter biases the continuation toward a finite clause (\"while X\nverbs\") where a plain comma invites a participle (\"with X -ing\"); it carries\napplies_to_this_case=true only when the source's second clause is participial\n(\"with X -ing\"). Prefer it only when applies_to_this_case is true and a comma\npush would leave the next clause non-finite.\n",
+  "version": "structure_only_matched_v1"
+}

@@ -1,0 +1,121 @@
+{
+  "new_model_calls": 0,
+  "production_apply_allowed": false,
+  "scope": "post_hoc_retokenized_text_only_not_observed_logits_or_rescues",
+  "screens": [
+    {
+      "counts": {
+        "axes_fail": 16,
+        "cases": 120,
+        "no_comma": 16,
+        "other": 72,
+        "recipient_without_old_boundary": 6,
+        "single_name": 6,
+        "splice_surface_pass": 9,
+        "split_or_ambiguous": 3,
+        "surface_fail": 6,
+        "unverified_first_clause": 23
+      },
+      "manifest_sha256": "f4e86bb18d47071fced61bb58bba35ccbddc045ad04fc2c034a2e19d7f72627f",
+      "recipient_verbs": {
+        "give": 6
+      },
+      "results_sha256": "58475eb4070215a07d531b3864ad51231caba881d775d2a2bbbf450b04eea538",
+      "run": "structural_rescue_screen_v3_20261107",
+      "splice_signals": {
+        "single_name": 6,
+        "split_or_ambiguous": 3
+      },
+      "splices": [
+        {
+          "case_id": "gen_012",
+          "signal": "single_name"
+        },
+        {
+          "case_id": "gen_023",
+          "signal": "single_name"
+        },
+        {
+          "case_id": "gen_027",
+          "signal": "split_or_ambiguous"
+        },
+        {
+          "case_id": "gen_035",
+          "signal": "single_name"
+        },
+        {
+          "case_id": "gen_067",
+          "signal": "split_or_ambiguous"
+        },
+        {
+          "case_id": "gen_070",
+          "signal": "single_name"
+        },
+        {
+          "case_id": "gen_092",
+          "signal": "single_name"
+        },
+        {
+          "case_id": "gen_095",
+          "signal": "single_name"
+        },
+        {
+          "case_id": "gen_110",
+          "signal": "split_or_ambiguous"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "axes_fail": 8,
+        "cases": 30,
+        "no_comma": 2,
+        "other": 15,
+        "recipient_without_old_boundary": 5,
+        "single_name": 2,
+        "splice_surface_pass": 6,
+        "split_or_ambiguous": 3,
+        "surface_fail": 2,
+        "unverified_first_clause": 8
+      },
+      "manifest_sha256": "974342dfadc2088f1192f241497365cbc8622a1972d96ac8bd8adca6f717ee77",
+      "recipient_verbs": {
+        "give": 5
+      },
+      "results_sha256": "b2b8796462ed4f29a97ae7cc50a64f53c7eb81279fcb36b6ee599579bcea2bf5",
+      "run": "structural_rescue_screen_v4_20261111_retry1",
+      "splice_signals": {
+        "single_name": 2,
+        "split_or_ambiguous": 3,
+        "unverified_first_clause": 1
+      },
+      "splices": [
+        {
+          "case_id": "gen_002",
+          "signal": "single_name"
+        },
+        {
+          "case_id": "gen_007",
+          "signal": "split_or_ambiguous"
+        },
+        {
+          "case_id": "gen_010",
+          "signal": "single_name"
+        },
+        {
+          "case_id": "gen_022",
+          "signal": "split_or_ambiguous"
+        },
+        {
+          "case_id": "gen_027",
+          "signal": "split_or_ambiguous"
+        },
+        {
+          "case_id": "gen_029",
+          "signal": "unverified_first_clause"
+        }
+      ]
+    }
+  ],
+  "tokenizer_sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4"
+}

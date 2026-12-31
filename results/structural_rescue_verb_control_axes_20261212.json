@@ -1,0 +1,553 @@
+{
+  "evaluator": "structural_rescue_axes_v1",
+  "runs": [
+    {
+      "cases": [
+        {
+          "arms": {
+            "b0": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "nonfinite_adjunct"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": true,
+              "observed_id": 1603,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "noop",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            },
+            "fixed_verb_slot": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "nonfinite_adjunct"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": true,
+              "observed_id": 1603,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "fixed_recipe_unavailable",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            }
+          },
+          "boundary_found": true,
+          "case_id": "structure_000",
+          "prompt_sha256": "e5996c1e8d3e7630c20092254bd7f100a838c42089cbc35e2ece8777dff7780a"
+        },
+        {
+          "arms": {
+            "b0": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "semicolon"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": true,
+              "observed_id": 1603,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "noop",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            },
+            "fixed_verb_slot": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "semicolon"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": true,
+              "observed_id": 1603,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "fixed_recipe_unavailable",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            }
+          },
+          "boundary_found": true,
+          "case_id": "structure_001",
+          "prompt_sha256": "e3a185de53fd241f5b3f1743e94e09e4d9b20394b309c79b6165893d51af31c0"
+        },
+        {
+          "arms": {
+            "b0": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "nonfinite_adjunct"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": false,
+              "observed_id": 13,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "noop",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            },
+            "fixed_verb_slot": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "nonfinite_adjunct"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": false,
+              "observed_id": 13,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "fixed_recipe_unavailable",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            }
+          },
+          "boundary_found": true,
+          "case_id": "structure_002",
+          "prompt_sha256": "f849874490a31c3b43065558cc09e7f1a949883760f5bb827913e8b292783d07"
+        },
+        {
+          "arms": {
+            "b0": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "conjunction"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": true,
+              "observed_id": 1603,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "noop",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            },
+            "fixed_verb_slot": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "conjunction"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": true,
+              "observed_id": 1603,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "fixed_recipe_unavailable",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            }
+          },
+          "boundary_found": true,
+          "case_id": "structure_003",
+          "prompt_sha256": "bb0b9be4e36f364aca985d21b83faefe9f332d003f566a4fe7ab6aace2b64520"
+        },
+        {
+          "arms": {
+            "b0": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "nonfinite_adjunct"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": true,
+              "observed_id": 1603,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "noop",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            },
+            "fixed_verb_slot": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "nonfinite_adjunct"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": true,
+              "observed_id": 1603,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "fixed_recipe_unavailable",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            }
+          },
+          "boundary_found": true,
+          "case_id": "structure_004",
+          "prompt_sha256": "26ec20596a2cd803c55ae07cc7cbf93b52713444d998d9fbfdba29832e4fff48"
+        },
+        {
+          "arms": {
+            "b0": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "semicolon"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": true,
+              "observed_id": null,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "no_eligible_boundary",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            },
+            "fixed_verb_slot": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "semicolon"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": true,
+              "observed_id": null,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "no_eligible_boundary",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            }
+          },
+          "boundary_found": false,
+          "case_id": "structure_005",
+          "prompt_sha256": "3ae58d628ff3c6a24198eeedc0956279e0484aef61f54fb2a188cd7815ed9a92"
+        },
+        {
+          "arms": {
+            "b0": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "nonfinite_adjunct"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": true,
+              "observed_id": 1603,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "noop",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            },
+            "fixed_verb_slot": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "nonfinite_adjunct"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": true,
+              "observed_id": 1603,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "fixed_recipe_unavailable",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            }
+          },
+          "boundary_found": true,
+          "case_id": "structure_006",
+          "prompt_sha256": "64e28098f759f47608a8f819a86f0a8939bb255fea90b115c9d2fd92197fbbca"
+        },
+        {
+          "arms": {
+            "b0": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "conjunction"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": true,
+              "observed_id": 1603,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "noop",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            },
+            "fixed_verb_slot": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "conjunction"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": true,
+              "observed_id": 1603,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "fixed_recipe_unavailable",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            }
+          },
+          "boundary_found": true,
+          "case_id": "structure_007",
+          "prompt_sha256": "31b5c94a20cb427f8c552fdc4bc3f440c3c90d4eecf3aafd2edbc2c032c64b7f"
+        },
+        {
+          "arms": {
+            "b0": {
+              "actions_covered": false,
+              "channel": "none",
+              "clause_joins": null,
+              "dangling_final_word": null,
+              "joint_success": false,
+              "normcap_v2_pass": false,
+              "observed_id": 1603,
+              "recorded_pass": false,
+              "role_status": "unknown",
+              "selection": "noop",
+              "step": 0,
+              "surface_v2_pass": false,
+              "target_id": null,
+              "target_reached": null
+            },
+            "fixed_verb_slot": {
+              "actions_covered": false,
+              "channel": "none",
+              "clause_joins": null,
+              "dangling_final_word": null,
+              "joint_success": false,
+              "normcap_v2_pass": false,
+              "observed_id": 1603,
+              "recorded_pass": false,
+              "role_status": "unknown",
+              "selection": "fixed_recipe_unavailable",
+              "step": 0,
+              "surface_v2_pass": false,
+              "target_id": null,
+              "target_reached": null
+            }
+          },
+          "boundary_found": true,
+          "case_id": "structure_008",
+          "prompt_sha256": "646e6d01aec5b4413f246f6cb837cc4fc786e59217ed82fd8eb0df0607686d24"
+        },
+        {
+          "arms": {
+            "b0": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "conjunction"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": true,
+              "observed_id": null,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "no_eligible_boundary",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            },
+            "fixed_verb_slot": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "conjunction"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": true,
+              "observed_id": null,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "no_eligible_boundary",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            }
+          },
+          "boundary_found": false,
+          "case_id": "structure_009",
+          "prompt_sha256": "eb5e3ed76beb5bfaf68fd002e6ea6b4acf4efed0a7ebeb06a681c06d40e5bef4"
+        },
+        {
+          "arms": {
+            "b0": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "nonfinite_adjunct"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": false,
+              "observed_id": 1603,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "noop",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            },
+            "fixed_verb_slot": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "nonfinite_adjunct"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": false,
+              "observed_id": 1603,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "fixed_recipe_unavailable",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            }
+          },
+          "boundary_found": true,
+          "case_id": "structure_010",
+          "prompt_sha256": "de019838bfe3b202c6c301697ba3417f09684dd5811ddbd5e3a79b8595e1462f"
+        },
+        {
+          "arms": {
+            "b0": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "conjunction"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": true,
+              "observed_id": 1603,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "noop",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            },
+            "fixed_verb_slot": {
+              "actions_covered": true,
+              "channel": "none",
+              "clause_joins": [
+                "conjunction"
+              ],
+              "dangling_final_word": null,
+              "joint_success": true,
+              "normcap_v2_pass": true,
+              "observed_id": 1603,
+              "recorded_pass": true,
+              "role_status": "pass",
+              "selection": "fixed_recipe_unavailable",
+              "step": 0,
+              "surface_v2_pass": true,
+              "target_id": null,
+              "target_reached": null
+            }
+          },
+          "boundary_found": true,
+          "case_id": "structure_011",
+          "prompt_sha256": "eb776c87c2e04e3aa384cddd8e1791824937e86a8174920603161d09fd1d7d07"
+        }
+      ],
+      "manifest_sha256": "e2fbb94b3f5de61f30309e5ce42047b23b76ce0276d01d3503d481e5fe33ca57",
+      "results_sha256": "d516790b9a490fbff7e66708d871a3a0ceca46c8c80a7f11dda1c7ed34e669d1",
+      "run": "structural_rescue_verb_control_20261212",
+      "summary": {
+        "b0": {
+          "actions_covered": 11,
+          "actions_recovered": 0,
+          "cases": 12,
+          "joint_success": 11,
+          "no_boundary": 2,
+          "normcap_v2_pass": 9,
+          "recorded_pass": 11,
+          "regressions": 0,
+          "rescues": 0,
+          "roles_bound": 11,
+          "surface_v2_pass": 11
+        },
+        "fixed_verb_slot": {
+          "actions_covered": 11,
+          "actions_recovered": 0,
+          "cases": 12,
+          "joint_success": 11,
+          "no_boundary": 2,
+          "normcap_v2_pass": 9,
+          "recorded_pass": 11,
+          "regressions": 0,
+          "rescues": 0,
+          "roles_bound": 11,
+          "surface_v2_pass": 11
+        }
+      }
+    }
+  ],
+  "type": "offline_channel_audit_not_new_runs"
+}

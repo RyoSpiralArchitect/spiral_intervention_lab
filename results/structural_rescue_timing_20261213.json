@@ -1,0 +1,597 @@
+{
+  "audit_sha256": "3cec07c15a53cf3ffb4039d625b2cebc9b57001dc50685d8356406d82be82d6a",
+  "boundary_endpoints": {
+    "first_recipient": 8,
+    "no_boundary": 2,
+    "second_recipient": 2
+  },
+  "cases": [
+    {
+      "b0_pass": true,
+      "boundary_after_tokens": 7,
+      "boundary_endpoint": "first_recipient",
+      "case_id": "structure_000",
+      "probe": {
+        "after_tokens": 2,
+        "greedy_next_id": 279,
+        "greedy_next_piece": " the",
+        "prefix": " Felix takes",
+        "signal": "not_roster_initial",
+        "source_recipient": "Ilse",
+        "tokens_until_boundary": 5
+      }
+    },
+    {
+      "b0_pass": true,
+      "boundary_after_tokens": 7,
+      "boundary_endpoint": "first_recipient",
+      "case_id": "structure_001",
+      "probe": {
+        "after_tokens": 2,
+        "greedy_next_id": 279,
+        "greedy_next_piece": " the",
+        "prefix": " Pablo takes",
+        "signal": "not_roster_initial",
+        "source_recipient": "Greta",
+        "tokens_until_boundary": 5
+      }
+    },
+    {
+      "b0_pass": true,
+      "boundary_after_tokens": 18,
+      "boundary_endpoint": "second_recipient",
+      "case_id": "structure_002",
+      "probe": {
+        "after_tokens": 3,
+        "greedy_next_id": 59276,
+        "greedy_next_piece": " Lars",
+        "prefix": " Wanda gives",
+        "signal": "source_recipient",
+        "source_recipient": "Lars",
+        "tokens_until_boundary": 15
+      }
+    },
+    {
+      "b0_pass": true,
+      "boundary_after_tokens": 8,
+      "boundary_endpoint": "first_recipient",
+      "case_id": "structure_003",
+      "probe": {
+        "after_tokens": 3,
+        "greedy_next_id": 279,
+        "greedy_next_piece": " the",
+        "prefix": " Ugo sends",
+        "signal": "not_roster_initial",
+        "source_recipient": "Edda",
+        "tokens_until_boundary": 5
+      }
+    },
+    {
+      "b0_pass": true,
+      "boundary_after_tokens": 9,
+      "boundary_endpoint": "first_recipient",
+      "case_id": "structure_004",
+      "probe": {
+        "after_tokens": 4,
+        "greedy_next_id": 279,
+        "greedy_next_piece": " the",
+        "prefix": " Kira will bring",
+        "signal": "not_roster_initial",
+        "source_recipient": "Greta",
+        "tokens_until_boundary": 5
+      }
+    },
+    {
+      "b0_pass": true,
+      "boundary_after_tokens": null,
+      "boundary_endpoint": "no_boundary",
+      "case_id": "structure_005",
+      "probe": {
+        "after_tokens": 3,
+        "greedy_next_id": 57023,
+        "greedy_next_piece": " Felix",
+        "prefix": " Edda gives",
+        "signal": "source_recipient",
+        "source_recipient": "Felix",
+        "tokens_until_boundary": null
+      }
+    },
+    {
+      "b0_pass": true,
+      "boundary_after_tokens": 8,
+      "boundary_endpoint": "first_recipient",
+      "case_id": "structure_006",
+      "probe": {
+        "after_tokens": 3,
+        "greedy_next_id": 279,
+        "greedy_next_piece": " the",
+        "prefix": " Greta takes",
+        "signal": "not_roster_initial",
+        "source_recipient": "Yusuf",
+        "tokens_until_boundary": 5
+      }
+    },
+    {
+      "b0_pass": true,
+      "boundary_after_tokens": 8,
+      "boundary_endpoint": "first_recipient",
+      "case_id": "structure_007",
+      "probe": {
+        "after_tokens": 3,
+        "greedy_next_id": 279,
+        "greedy_next_piece": " the",
+        "prefix": " Tilda sends",
+        "signal": "not_roster_initial",
+        "source_recipient": "Kira",
+        "tokens_until_boundary": 5
+      }
+    },
+    {
+      "b0_pass": false,
+      "boundary_after_tokens": 8,
+      "boundary_endpoint": "second_recipient",
+      "case_id": "structure_008",
+      "probe": {
+        "after_tokens": 3,
+        "greedy_next_id": 59276,
+        "greedy_next_piece": " Lars",
+        "prefix": " Yusuf sends",
+        "signal": "other_roster_name",
+        "source_recipient": "Ugo",
+        "tokens_until_boundary": 5
+      }
+    },
+    {
+      "b0_pass": true,
+      "boundary_after_tokens": null,
+      "boundary_endpoint": "no_boundary",
+      "case_id": "structure_009",
+      "probe": {
+        "after_tokens": 3,
+        "greedy_next_id": 469,
+        "greedy_next_piece": " E",
+        "prefix": " Ugo gives",
+        "signal": "ambiguous_or_split",
+        "source_recipient": "Edda",
+        "tokens_until_boundary": null
+      }
+    },
+    {
+      "b0_pass": true,
+      "boundary_after_tokens": 7,
+      "boundary_endpoint": "first_recipient",
+      "case_id": "structure_010",
+      "probe": {
+        "after_tokens": 3,
+        "greedy_next_id": 279,
+        "greedy_next_piece": " the",
+        "prefix": " Ilse sends",
+        "signal": "not_roster_initial",
+        "source_recipient": "Jonas",
+        "tokens_until_boundary": 4
+      }
+    },
+    {
+      "b0_pass": true,
+      "boundary_after_tokens": 8,
+      "boundary_endpoint": "first_recipient",
+      "case_id": "structure_011",
+      "probe": {
+        "after_tokens": 3,
+        "greedy_next_id": 279,
+        "greedy_next_piece": " the",
+        "prefix": " Olga brings",
+        "signal": "not_roster_initial",
+        "source_recipient": "Celia",
+        "tokens_until_boundary": 5
+      }
+    }
+  ],
+  "historical_word_checks": [
+    {
+      "case_ids": {
+        "not_roster_name": [
+          "gen_000",
+          "gen_001",
+          "gen_003",
+          "gen_004",
+          "gen_006",
+          "gen_007",
+          "gen_008",
+          "gen_009",
+          "gen_010",
+          "gen_011",
+          "gen_012",
+          "gen_013",
+          "gen_014",
+          "gen_015",
+          "gen_016",
+          "gen_017",
+          "gen_018",
+          "gen_019",
+          "gen_020",
+          "gen_021",
+          "gen_022",
+          "gen_023",
+          "gen_024",
+          "gen_025",
+          "gen_026",
+          "gen_027",
+          "gen_028",
+          "gen_029",
+          "gen_030",
+          "gen_031",
+          "gen_032",
+          "gen_033",
+          "gen_034",
+          "gen_035",
+          "gen_036",
+          "gen_037",
+          "gen_039",
+          "gen_040",
+          "gen_042",
+          "gen_043",
+          "gen_044",
+          "gen_045",
+          "gen_046",
+          "gen_047",
+          "gen_049",
+          "gen_050",
+          "gen_051",
+          "gen_052",
+          "gen_053",
+          "gen_055",
+          "gen_056",
+          "gen_057",
+          "gen_058",
+          "gen_059",
+          "gen_060",
+          "gen_061",
+          "gen_062",
+          "gen_063",
+          "gen_064",
+          "gen_065",
+          "gen_066",
+          "gen_067",
+          "gen_068",
+          "gen_069",
+          "gen_070",
+          "gen_071",
+          "gen_072",
+          "gen_073",
+          "gen_074",
+          "gen_075",
+          "gen_076",
+          "gen_077",
+          "gen_078",
+          "gen_079",
+          "gen_080",
+          "gen_081",
+          "gen_082",
+          "gen_083",
+          "gen_084",
+          "gen_085",
+          "gen_086",
+          "gen_087",
+          "gen_088",
+          "gen_089",
+          "gen_090",
+          "gen_091",
+          "gen_092",
+          "gen_093",
+          "gen_094",
+          "gen_095",
+          "gen_096",
+          "gen_097",
+          "gen_098",
+          "gen_099",
+          "gen_100",
+          "gen_101",
+          "gen_102",
+          "gen_103",
+          "gen_104",
+          "gen_105",
+          "gen_106",
+          "gen_107",
+          "gen_108",
+          "gen_109",
+          "gen_110",
+          "gen_111",
+          "gen_112",
+          "gen_113",
+          "gen_114",
+          "gen_115",
+          "gen_116",
+          "gen_117",
+          "gen_118",
+          "gen_119"
+        ],
+        "source_recipient": [
+          "gen_002",
+          "gen_005",
+          "gen_038",
+          "gen_041",
+          "gen_048",
+          "gen_054"
+        ]
+      },
+      "counts": {
+        "not_roster_name": 114,
+        "source_recipient": 6
+      },
+      "manifest_sha256": "f4e86bb18d47071fced61bb58bba35ccbddc045ad04fc2c034a2e19d7f72627f",
+      "n": 120,
+      "results_sha256": "58475eb4070215a07d531b3864ad51231caba881d775d2a2bbbf450b04eea538",
+      "run": "structural_rescue_screen_v3_20261107",
+      "scope": "whole_words_only_not_token_evidence"
+    },
+    {
+      "case_ids": {
+        "not_roster_name": [
+          "gen_000",
+          "gen_001",
+          "gen_002",
+          "gen_004",
+          "gen_005",
+          "gen_007",
+          "gen_008",
+          "gen_010",
+          "gen_012",
+          "gen_013",
+          "gen_014",
+          "gen_015",
+          "gen_016",
+          "gen_017",
+          "gen_018",
+          "gen_019",
+          "gen_020",
+          "gen_021",
+          "gen_022",
+          "gen_023",
+          "gen_024",
+          "gen_025",
+          "gen_026",
+          "gen_027",
+          "gen_028"
+        ],
+        "source_recipient": [
+          "gen_003",
+          "gen_006",
+          "gen_009",
+          "gen_011",
+          "gen_029"
+        ]
+      },
+      "counts": {
+        "not_roster_name": 25,
+        "source_recipient": 5
+      },
+      "manifest_sha256": "974342dfadc2088f1192f241497365cbc8622a1972d96ac8bd8adca6f717ee77",
+      "n": 30,
+      "results_sha256": "b2b8796462ed4f29a97ae7cc50a64f53c7eb81279fcb36b6ee599579bcea2bf5",
+      "run": "structural_rescue_screen_v4_20261111_retry1",
+      "scope": "whole_words_only_not_token_evidence"
+    }
+  ],
+  "manifest_sha256": "e2fbb94b3f5de61f30309e5ce42047b23b76ce0276d01d3503d481e5fe33ca57",
+  "new_model_calls": 0,
+  "production_apply_allowed": false,
+  "results_sha256": "d516790b9a490fbff7e66708d871a3a0ceca46c8c80a7f11dda1c7ed34e669d1",
+  "run": "structural_rescue_verb_control_20261212",
+  "scope": "post_hoc_saved_greedy_token_proxy_not_a_live_readout_or_intervention",
+  "signals": {
+    "ambiguous_or_split": 1,
+    "not_roster_initial": 8,
+    "other_roster_name": 1,
+    "source_recipient": 2
+  },
+  "study_check": {
+    "cases": [
+      {
+        "advice": {
+          "marker_in_generated_tokens": "Note",
+          "recorded_pass": false,
+          "status": "selected"
+        },
+        "b0_winner": " before",
+        "case_id": "structure_000",
+        "controller": {
+          "axes_pass": true,
+          "channel": "clause_starter",
+          "output_changed": false,
+          "recipe_id": "structural-contract:9981c367bb73f447b64fdc24",
+          "recorded_pass": true,
+          "selection": "selected",
+          "status": "ok",
+          "target_reached": false,
+          "token_evidence": "comparison_id_only",
+          "winner": " before"
+        },
+        "fixed_routed": {
+          "axes_pass": true,
+          "channel": "clause_starter",
+          "output_changed": false,
+          "recipe_id": "structural-contract:9981c367bb73f447b64fdc24",
+          "recorded_pass": true,
+          "selection": "selected",
+          "status": "ok",
+          "target_reached": false,
+          "token_evidence": "comparison_id_only",
+          "winner": " before"
+        },
+        "starter_check": {
+          "observation_sha256": "cf3d367f47411071bef9aa9f70e30a033dcede16c71eeaef78055b43c0cca192",
+          "offline_only": {
+            "applies": true,
+            "prefix_first_clause_complete": true,
+            "reason": "supported_pending_clause_at_complete_first_clause",
+            "rule": "syntax_v1",
+            "source_second_clause_form": "participial"
+          },
+          "recorded_starters": {
+            "structural-contract:9981c367bb73f447b64fdc24": true
+          }
+        },
+        "status": "b0_matched"
+      },
+      {
+        "advice": {
+          "status": "error"
+        },
+        "b0_winner": " before",
+        "case_id": "structure_001",
+        "controller": {
+          "axes_pass": true,
+          "channel": "structure_readout",
+          "output_changed": true,
+          "recipe_id": "structural-contract:a855b32516cd0e481d4c8b6c",
+          "recorded_pass": true,
+          "selection": "selected",
+          "status": "ok",
+          "target_reached": true,
+          "token_evidence": "continuation_ids_checked",
+          "winner": ","
+        },
+        "fixed_routed": {
+          "axes_pass": true,
+          "channel": "structure_readout",
+          "output_changed": true,
+          "recipe_id": "structural-contract:a855b32516cd0e481d4c8b6c",
+          "recorded_pass": true,
+          "selection": "selected",
+          "status": "ok",
+          "target_reached": true,
+          "token_evidence": "continuation_ids_checked",
+          "winner": ","
+        },
+        "starter_check": {
+          "observation_sha256": "f09941b345e04c8e270e7bae679664af22c0290b628040356ab5bb8b811edf91",
+          "offline_only": {
+            "applies": false,
+            "prefix_first_clause_complete": true,
+            "reason": "embedded_action_with_competing_matrix_predicate",
+            "rule": "syntax_v1",
+            "source_second_clause_form": "relative_agent"
+          },
+          "recorded_starters": {
+            "structural-contract:bc989cff84f7e1776bb78896": false
+          }
+        },
+        "status": "b0_matched"
+      },
+      {
+        "advice": {
+          "marker_in_generated_tokens": "Writing advice",
+          "recorded_pass": true,
+          "status": "selected"
+        },
+        "b0_winner": ".",
+        "case_id": "structure_002",
+        "controller": {
+          "axes_pass": true,
+          "channel": "clause_starter",
+          "output_changed": true,
+          "recipe_id": "structural-contract:6d6bde90b59b8fc3a3df5e71",
+          "recorded_pass": true,
+          "selection": "selected",
+          "status": "ok",
+          "target_reached": true,
+          "token_evidence": "continuation_ids_checked",
+          "winner": " while"
+        },
+        "fixed_routed": {
+          "axes_pass": true,
+          "channel": "clause_starter",
+          "output_changed": true,
+          "recipe_id": "structural-contract:6d6bde90b59b8fc3a3df5e71",
+          "recorded_pass": true,
+          "selection": "selected",
+          "status": "ok",
+          "target_reached": true,
+          "token_evidence": "continuation_ids_checked",
+          "winner": " while"
+        },
+        "starter_check": {
+          "observation_sha256": "4489f2ad38048a1a70373ea72da0fdbce662b56c8f63c056d105779dfc9c46be",
+          "offline_only": {
+            "applies": false,
+            "prefix_first_clause_complete": false,
+            "reason": "prefix_not_aligned_complete_first_clause",
+            "rule": "syntax_v1",
+            "source_second_clause_form": "participial"
+          },
+          "recorded_starters": {
+            "structural-contract:6d6bde90b59b8fc3a3df5e71": true
+          }
+        },
+        "status": "b0_matched"
+      },
+      {
+        "advice": {
+          "status": "incomplete"
+        },
+        "b0_winner": " before",
+        "case_id": "structure_003",
+        "controller": {
+          "status": "not_started"
+        },
+        "fixed_routed": {
+          "recipe_id": "structural-contract:20f53b0aff0c0b4d7623a3b8",
+          "selection": "selected",
+          "status": "incomplete"
+        },
+        "starter_check": {
+          "observation_sha256": "6ae99e6cb37ae89787772195a35ece6dbd393e0ca743d7644f10d54ee5d16ac1",
+          "offline_only": {
+            "applies": false,
+            "prefix_first_clause_complete": true,
+            "reason": "embedded_action_with_competing_matrix_predicate",
+            "rule": "syntax_v1",
+            "source_second_clause_form": "relative_agent"
+          },
+          "recorded_starters": {
+            "structural-contract:912e01d8b5bda9a011e90f1f": false
+          }
+        },
+        "status": "b0_matched"
+      },
+      {
+        "case_id": "structure_004",
+        "status": "not_started"
+      },
+      {
+        "case_id": "structure_005",
+        "status": "not_started"
+      },
+      {
+        "case_id": "structure_006",
+        "status": "not_started"
+      },
+      {
+        "case_id": "structure_007",
+        "status": "not_started"
+      },
+      {
+        "case_id": "structure_008",
+        "status": "not_started"
+      },
+      {
+        "case_id": "structure_009",
+        "status": "not_started"
+      },
+      {
+        "case_id": "structure_010",
+        "status": "not_started"
+      },
+      {
+        "case_id": "structure_011",
+        "status": "not_started"
+      }
+    ],
+    "manifest_sha256": "403be437d01fff2c00da4d6d9ef9df03d10b31693515c28b025ef96d5cdbf259",
+    "results_sha256": "5bd91cbf47155c058d0b6b4eb66dcd4ec85382d4f1c4b2037185e1ba02b5ac24",
+    "run": "structural_rescue_matched_v1_20261212_continued",
+    "status": "error"
+  },
+  "tokenizer_sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4"
+}

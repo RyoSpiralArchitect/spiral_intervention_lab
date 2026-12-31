@@ -41,6 +41,19 @@ The repo has now moved beyond the initial v0 scaffold. It includes the intervent
 
 Key current notes:
 
+- [`docs/structural_rescue_axes.md`](docs/structural_rescue_axes.md)
+  Historical sensitivity check separating inflection, role binding and clause
+  joins. On the 12 selected v3 cases, B0 passes 8 and the controller 11
+  under the combined check. Two rescues used privileged verb pushes; one
+  used comma alone. Split names previously hid the direct option on both
+  observed comma-based verb repairs across v3/v4. The fresh unfiltered
+  control gave B0 11/12 but no eligible verb edits. The Dec 12 four-arm run stopped
+  on its fourth case (`structure_003`) with MPS memory exhaustion.
+  Fixed and Luna chose the same three completed edits, changing two outputs;
+  all three baselines already passed. A [token timing audit](results/structural_rescue_timing_20261213.json)
+  places a role mismatch five tokens before the public boundary in the
+  sole B0 failure. This is retrospective, not a demonstrated repair.
+
 - [Versioned rescore and structure-only comparison](docs/structural_rescue_surface_v2.md)
   Of ten historical controller rescues in the selected 12-case cohort, four
   survive corrected surface scoring. Two pushed expected verbs; two used
