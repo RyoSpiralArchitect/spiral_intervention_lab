@@ -41,6 +41,12 @@ The repo has now moved beyond the initial v0 scaffold. It includes the intervent
 
 Key current notes:
 
+- [First-object diagnostic](docs/structural_first_object.md)
+  Before the first object, one bounded push toward ` the` restored both
+  deliveries in a known Llama failure. It also changed two already-correct
+  controls, adding a repeated deadline in one. The original purpose was not
+  recovered. This is a development replay, not a controller or production win.
+
 - [`docs/structural_rescue_axes.md`](docs/structural_rescue_axes.md)
   Historical sensitivity check separating inflection, role binding and clause
   joins. On the 12 selected v3 cases, B0 passes 8 and the controller 11
