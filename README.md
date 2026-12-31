@@ -41,6 +41,12 @@ The repo has now moved beyond the initial v0 scaffold. It includes the intervent
 
 Key current notes:
 
+- [Second-object window after taking](docs/taking_window.md)
+  Holding the archived first clause fixed, one local write repaired two
+  of the three remaining badge failures. The third started farther from
+  an article win despite a larger response. This is a fixed-prefix
+  diagnostic, not natural generation or a two-edit policy result.
+
 - [Second-item crossing](docs/first_object_nouns.md)
   With both middle names held at one token, varying badge / voucher /
   permit gave 14/24 structural passes without edits and 21/24 on shared

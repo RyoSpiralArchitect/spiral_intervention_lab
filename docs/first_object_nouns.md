@@ -85,7 +85,7 @@ next comparison would hold the generated first clause fixed and examine
 the choice after *taking*: does the destination still lose to possession
 with badge? Keep that fixed-prefix diagnostic separate from natural
 generation and from the question of what a controller could predict.
-The fixed-prefix follow-up measures that local
+The [fixed-prefix follow-up](taking_window.md) measures that local
 choice on both first-clause forms and reproduces all three failures.
 
 ## Scope and verification
