@@ -84,6 +84,13 @@ def test_frozen_inputs_but_no_inference_is_not_a_negative_measurement():
     manifest = (RECEIPT / "manifest.json").read_bytes()
     assert study.cross.sha(manifest) == audit.FROZEN_SHA
     assert json.loads(manifest)["cases"] == json.loads(json.dumps(study.cohort()))
+    stopped = json.loads((RECEIPT / "results.json").read_bytes())
+    assert stopped["manifest_sha256"] == audit.FROZEN_SHA
+    assert (stopped["status"], stopped["error_type"], stopped["error"]) == (
+        "error", "ForwardLimit", "disk_below_predeclared_10_gib_floor")
+    first, = stopped["cases"]
+    assert first["forwards"] == {} and first["write_verified"] is False
+    assert stopped["provider_calls"] == 0 and not {"b0", "counterfactual"}.intersection(first)
     with pytest.raises(ValueError, match="complete offline run"):
         audit.project(RECEIPT)
 
@@ -108,6 +115,15 @@ def test_completed_length_cross_keeps_downstream_repairs_out_of_primary_endpoint
     assert Counter(row["winner_kind"] for row in saved["cases"] if row["article_rescue"]) == {
         "source_recipient": 3, "wrong_second_agent": 1,
     }
+
+
+def test_missing_first_continuation_cannot_reduce_the_total_by_25():
+    completed = study.ROOT / "results/first_object_lengths_20261216"
+    plan, run = [json.loads((completed / name).read_bytes()) for name in ("manifest.json", "results.json")]
+    first = run["cases"][0]
+    assert first["forwards"].pop("continuation") == {"attempted": 25, "completed": 25}
+    with pytest.raises(ValueError, match="forward totals differ from final branch"):
+        audit.summarize(plan, run)
 
 
 def test_discriminating_rescue_requires_an_actual_failure_with_the_second_agent():

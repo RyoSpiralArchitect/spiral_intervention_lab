@@ -91,14 +91,19 @@ def advice(packet, provider):
     return hint, trace
 
 
-@contextmanager
 def hint_context(worker, meter, hint):
-    if not hint:
+    return presentation_context(worker, meter, "\n[Writing advice: " + hint + "]\n" if hint else "")
+
+
+@contextmanager
+def presentation_context(worker, meter, text):
+    """Insert one context-only segment; the live hint format is fixed above."""
+    if not text:
         yield
         return
     segments, packet, length = list(worker._segments), worker._last_packet, meter.boundary_length
     try:
-        if not worker.append_prompt_hint("\n[Writing advice: " + hint + "]\n"):
+        if not worker.append_prompt_hint(text):
             raise ValueError("empty_hint_tokens")
         meter.boundary_length = worker._current_token_tensor().shape[-1]
         yield

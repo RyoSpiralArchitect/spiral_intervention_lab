@@ -132,6 +132,10 @@ PYTHONNOUSERSITE=1 python3 -B -m scripts.audit_first_object_lengths \
 cmp /tmp/new-first-object-lengths-audit.json results/first_object_lengths_20261216/projection.json
 ~~~
 
+For the exact manifest, use the [frozen source](https://github.com/RyoSpiralArchitect/spiral_intervention_lab/tree/5240740404650a0eb2f5bbab625c9d668f1d82c3).
+The current checkout includes later audit fixes. Preparing it creates a
+new code digest, not a replacement for the recorded run.
+
 Use a fresh directory for a separately authorized run. The SHA-256 below
 is that of the first manifest, not a digest chosen after inspecting answers.
 The runner rejects any difference in the generated and stored manifests.

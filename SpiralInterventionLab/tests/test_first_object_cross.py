@@ -80,6 +80,16 @@ def test_prospective_choices_frozen_before_any_branch(
     if raw is None:
         assert row["observation"]["signal"] == "no_window"
         assert set(row["forwards"]) == {"setup"}
+        plan = {"forward_caps_shared_per_case": cross.bench.Meter.FORWARD_CAPS}
+        row.update(status="complete", case_id=case["case_id"])
+        analysis.check_row(case, row, plan, "fixture")
+        for field in ("unedited_reads", "pre_edit_reads"):
+            altered = dict(row, read_checks={**row["read_checks"], field: 1})
+            with pytest.raises(ValueError, match="invalid unavailable branch"):
+                analysis.check_row(case, altered, plan, "fixture")
+        row["forwards"].clear()
+        with pytest.raises(ValueError, match="invalid no-window forward totals"):
+            analysis.check_row(case, row, plan, "fixture")
 
 
 RECEIPT = cross.trial.ROOT / "results/first_object_cross_20261214"
@@ -118,4 +128,34 @@ def test_cross_audit_rejects_missing_or_mismatched_evidence(fault):
     else:
         first["observation"]["roster_name"] = "Ugo"
     with pytest.raises(ValueError):
+        analysis.summarize(plan, run)
+
+
+@pytest.mark.parametrize("fault,reason", [
+    ("missing_phase", "forward totals differ"),
+    ("bad_cumulative", "continuation count differs"),
+    ("bad_baseline", "continuation count differs"),
+    ("diagnostic", "disagree with boundary reads"),
+    ("b0_write", "unexpected baseline write"),
+    ("article", "article cannot be a roster initial"),
+])
+def test_cross_rejects_misreported_branch_evidence(fault, reason):
+    plan, run = [json.loads((RECEIPT / name).read_bytes()) for name in ("manifest.json", "results.json")]
+    row = run["cases"][0]
+    if fault == "missing_phase":
+        del row["forwards"]["continuation"]
+    elif fault == "bad_cumulative":
+        for item in (row, row["counterfactual"]):
+            item["forwards"]["continuation"] = {"attempted": 21, "completed": 21}
+    elif fault == "bad_baseline":
+        row["b0"]["forwards"]["continuation"] = {"attempted": 6, "completed": 6}
+    elif fault == "diagnostic":
+        for item in (row, row["counterfactual"]):
+            item["forwards"]["diagnostic"] = {"attempted": 8, "completed": 8}
+    elif fault == "b0_write":
+        row["b0"]["runtime_telemetry"] = row["counterfactual"]["runtime_telemetry"]
+    else:
+        article = next(r for r in run["cases"] if r["observed_context"]["winner"] == 279)
+        article["observation"].update(signal="ambiguous_or_split", unsupported_reason="ambiguous_or_split")
+    with pytest.raises(ValueError, match=reason):
         analysis.summarize(plan, run)

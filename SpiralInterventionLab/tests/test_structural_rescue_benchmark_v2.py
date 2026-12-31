@@ -422,7 +422,8 @@ def test_pre_model_failure_is_persisted_without_any_provider_call(tmp_path):
     digest = hashlib.sha256((output / "manifest.json").read_bytes()).hexdigest()
     checkpoint = tmp_path / "checkpoint.json"
     checkpoint.write_text(json.dumps({"checkpoint_sha256": {"config.json": "hash"}}))
-    with patch.object(v2, "verify_checkpoint", side_effect=ValueError("checkpoint_mismatch")), \
+    with patch("shutil.disk_usage", return_value=SimpleNamespace(free=20 * 2**30)), \
+            patch.object(v2, "verify_checkpoint", side_effect=ValueError("checkpoint_mismatch")), \
             patch.object(v2, "create_controller_provider") as provider:
         with pytest.raises(ValueError, match="checkpoint_mismatch"):
             v2.main(["--run", "--output-dir", str(output), "--manifest-sha256", digest,

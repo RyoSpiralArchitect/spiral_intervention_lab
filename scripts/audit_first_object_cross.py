@@ -20,6 +20,37 @@ def score(task, arm):
             "deadline_mentions": audit.count_phrase(arm["output"], task.case.deadline)}
 
 
+def check_branch_counts(row, caps):
+    """Each arm snapshots a shared meter. The boundary read supplied its first token."""
+    counts = row["forwards"]
+    arms = [row["b0"]]
+    if "counterfactual" in row:
+        arms.append(row["counterfactual"])
+    if counts != arms[-1].get("forwards"):
+        raise ValueError("forward totals differ from final branch")
+    # One alignment precedes the guarded reads; pre-edit reads follow B0.
+    checks = row["read_checks"]
+    diagnostic = 1 + checks["unedited_reads"] + checks["edited_attempts"]
+    baseline = diagnostic - checks["edited_attempts"] - checks.get("pre_edit_reads", 0)
+    if (counts.get("diagnostic", {}).get("attempted") != diagnostic
+            or arms[0]["forwards"].get("diagnostic", {}).get("attempted") != baseline
+            or counts.get("setup") != arms[0]["forwards"].get("setup")):
+        raise ValueError("forward counts disagree with boundary reads")
+    continuation = 0
+    for arm in arms:
+        ids = arm["continuation_token_ids"]
+        if not ids:
+            raise ValueError("missing boundary token")
+        continuation += len(ids) - 1
+        snapshot = arm["forwards"]
+        for phase, meter in snapshot.items():
+            if (phase not in caps or not 0 < meter["attempted"] == meter["completed"] <= caps[phase]
+                    or meter["attempted"] > counts.get(phase, {}).get("attempted", 0)):
+                raise ValueError("forward budget mismatch")
+        if snapshot.get("continuation", {}).get("attempted", 0) != continuation:
+            raise ValueError("continuation count differs from generated tokens")
+
+
 def check_row(case, row, plan, checkpoint):
     task = cross.task_from(case)
     obs, choices, b0 = row["observation"], row["choices"], row["b0"]
@@ -33,24 +64,32 @@ def check_row(case, row, plan, checkpoint):
             or row["production_apply_allowed"] is not False or b0["command"] is not None
             or b0["status"] != "ok" or b0["production_apply_allowed"] is not False):
         raise ValueError("unverified decision or branch")
-    if obs["signal"] != "no_window" and not {"setup", "diagnostic"} <= row["forwards"].keys():
-        raise ValueError("missing forward accounting")
-    for phase, counts in row["forwards"].items():
-        if not 0 < counts["attempted"] == counts["completed"] <= plan["forward_caps_shared_per_case"][phase]:
-            raise ValueError("forward budget mismatch")
     for arm in [b0] + ([row["counterfactual"]] if paired else []):
         if len(row["prefix_ids"]) + len(arm["continuation_token_ids"]) > 64:
             raise ValueError("generation cap mismatch")
     if obs["signal"] == "no_window":
-        if paired or "observed_context" in row or not obs["unsupported_reason"]:
+        if (paired or "observed_context" in row or not obs["unsupported_reason"] or b0.get("runtime_telemetry")
+                or checks["unedited_reads"] != 0 or checks.get("pre_edit_reads", 0) != 0):
             raise ValueError("invalid unavailable branch")
+        # Without a boundary there is no diagnostic read or branch snapshot.
+        expected = {"setup": len(row["prefix_ids"]), "continuation": len(b0["continuation_token_ids"])}
+        if row["forwards"] != {phase: {"attempted": n, "completed": n} for phase, n in expected.items() if n}:
+            raise ValueError("invalid no-window forward totals")
+        if any(n > plan["forward_caps_shared_per_case"][phase] for phase, n in expected.items()):
+            raise ValueError("forward budget mismatch")
         return
+    if (b0.get("runtime_telemetry") != []
+            or row["forwards"].get("setup", {}).get("attempted") != len(row["prefix_ids"])):
+        raise ValueError("unexpected baseline write or missing forward accounting")
+    check_branch_counts(row, plan["forward_caps_shared_per_case"])
     ctx = row["observed_context"]
     first = _FIRST.match(case["source"])
     name = obs["roster_name"]
     expected = None if name is None else name != first["recipient"]
     signal = "other_roster_name" if expected else "source_recipient"
     signals = {"ambiguous_or_split", "not_roster_initial"} if name is None else {signal}
+    if ctx["winner"] == cross.trial.ARTICLE_ID and obs["signal"] != "not_roster_initial":
+        raise ValueError("article cannot be a roster initial")
     if (ctx["checkpoint_identity"] != checkpoint or ctx["source_sha256"] != cross.sha(case["source"].encode())
             or not 0 < ctx["generated_tokens"] == len(row["prefix_ids"]) <= plan["predicate_search_limit"]
             or checks["winner"] != ctx["winner"] or ctx["winner"] != obs["raw_winner"]
@@ -139,6 +178,8 @@ def token_check(plan, run, tokenizer_json):
     if digest != plan["checkpoint_sha256"]["tokenizer.json"]:
         raise ValueError("different tokenizer")
     tokenizer = Tokenizer.from_file(str(tokenizer_json))
+    roster = tuple((name, tuple(tokenizer.encode(" " + name, add_special_tokens=False).ids))
+                   for name in sorted(cross.NAMES))
     details, split_rule, mismatch_rule = [], [], []
     verified = 0
     for case, row in zip(plan["cases"], run["cases"], strict=True):
@@ -149,6 +190,12 @@ def token_check(plan, run, tokenizer_json):
             raise ValueError("different input token IDs")
         if tokenizer.decode(row["prefix_ids"]) != row["observation"]["prefix"]:
             raise ValueError("different predicate prefix")
+        if ctx:
+            first = _FIRST.match(case["source"])
+            slot = cross.FirstObjectWindow(first["agent"], first["action"], first["recipient"], roster)
+            if (slot.observe(row["observation"]["prefix"], ctx["winner"]) != row["observation"]
+                    or tokenizer.decode([ctx["winner"]]) != row["raw_piece"]):
+                raise ValueError("winner disagrees with tokenizer roster")
         for key in ("b0", "counterfactual"):
             if key not in row:
                 continue

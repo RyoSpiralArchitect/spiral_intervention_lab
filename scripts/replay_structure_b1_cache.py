@@ -36,41 +36,44 @@ def check_hinted_input(stage, tokens, identities):
             raise ValueError(f"{stage}: different hinted prefix")
 
 
-def inputs():
+def source_study():
     if sha(ORIGIN / "results.json") != RECEIPT:
         raise ValueError("source receipt changed")
     receipt = json.loads((ORIGIN / "results.json").read_bytes())
     if sha(ORIGIN / "manifest.json") != receipt["manifest_sha256"]:
         raise ValueError("source manifest changed")
     spec = json.loads((ORIGIN / "manifest.json").read_bytes())
+    if spec["forward_caps"] != bench.Meter.FORWARD_CAPS:
+        raise ValueError("forward caps changed")
+    return spec, receipt
+
+
+def inputs():
+    spec, receipt = source_study()
     row = receipt["cases"][2]
     case = spec["cases"][2]
     b1 = row["policies"]["b1"]
     if (case["case_id"] != row["case_id"] or row["case_id"] != "structure_002"
             or "MPS backend out of memory" not in b1["error"]
-            or b1["selection"]["status"] != "selected" or not b1["prompt_hint"]
-            or spec["forward_caps"] != bench.Meter.FORWARD_CAPS):
+            or b1["selection"]["status"] != "selected" or not b1["prompt_hint"]):
         raise ValueError("expected the frozen interrupted B1 branch")
     return spec, row, bench.SurfaceV2Env(task_from(case).case)
 
 
-def run(args, report, persist, deadline):
-    spec, row, task = inputs()
-    profile = spec["run"]
-    meter = bench.Meter(None, deadline=deadline, disk_path=args.output_dir,
-                        disk_floor_gib=spec["disk_floor_gib"])
-    meter.check_limits()
-    report["checkpoint_sha256_verified"] = bench.verify_checkpoint(
-        args.worker_model_path, spec["checkpoint_sha256"])
+def load_model(path, profile):
     torch.set_default_device("cpu")
     torch.set_num_threads(4)
     torch.mps.set_per_process_memory_fraction(profile["mps_memory_fraction"])
-    model = bench.load_worker_model(profile["worker_model"], model_path=args.worker_model_path,
+    model = bench.load_worker_model(profile["worker_model"], model_path=path,
         device=profile["device"], dtype=profile["dtype"], hf_offline=True, mps_mode="conservative")
     bench._release_memory()
     bench.prepare_unembed_storage(model)
     torch.mps.synchronize()
     bench._release_memory()
+    return model
+
+
+def build_worker(model, task):
     layers = [model.cfg.n_layers // 2, model.cfg.n_layers - 1]
     surfaces = [s for s in bench.build_default_activation_surface_catalog(model, layers=layers)
                 if s["target"]["site"] == "resid_pre" and s["target"]["token"]["mode"] == "last"]
@@ -79,6 +82,34 @@ def run(args, report, persist, deadline):
         clause_structure_diagnostics=True, clause_structure_operator_diagnostics=True,
         max_diagnostic_calls_per_run=12)
     worker.reset(prompt)
+    return worker
+
+
+def align_boundary(worker, meter, row, record):
+    while not worker.done() and len(worker._output_token_ids()) < 32:
+        worker.step()
+        if bench.matched.BOUNDARY.search(worker.final_text()):
+            break
+    prefix = bench.tensor_identity(worker._current_token_tensor())
+    # Keep the observed identity even when validation or the diagnostic fails.
+    record["prefix"] = prefix
+    if prefix != row["tokens_identity"] or worker.final_text() != row["prefix"]:
+        raise ValueError("different prefix")
+    meter.boundary_length = prefix["shape"][-1]
+    bench.clause_specificity.align_cache(worker)
+    observation = worker.request_controller_diagnostics(bench.clause_structure.offer(worker)["request"])[0]
+    if observation["status"] != "ok":
+        raise ValueError("diagnostic unavailable")
+
+
+def run(args, report, persist, deadline):
+    spec, row, task = inputs()
+    meter = bench.Meter(None, deadline=deadline, disk_path=args.output_dir,
+                        disk_floor_gib=spec["disk_floor_gib"])
+    meter.check_limits()
+    report["checkpoint_sha256_verified"] = bench.verify_checkpoint(
+        args.worker_model_path, spec["checkpoint_sha256"])
+    worker = build_worker(load_model(args.worker_model_path, spec["run"]), task)
     meter.worker = worker
     runtime = worker.runtime_state
     original = runtime.run_with_cache
@@ -98,18 +129,7 @@ def run(args, report, persist, deadline):
     runtime.run_with_cache = sample
     try:
         with meter.install():
-            while not worker.done() and len(worker._output_token_ids()) < 32:
-                worker.step()
-                if bench.matched.BOUNDARY.search(worker.final_text()):
-                    break
-            report["prefix"] = bench.tensor_identity(worker._current_token_tensor())
-            if report["prefix"] != row["tokens_identity"] or worker.final_text() != row["prefix"]:
-                raise ValueError("different prefix")
-            meter.boundary_length = report["prefix"]["shape"][-1]
-            bench.clause_specificity.align_cache(worker)
-            observation = worker.request_controller_diagnostics(bench.clause_structure.offer(worker)["request"])[0]
-            if observation["status"] != "ok":
-                raise ValueError("diagnostic unavailable")
+            align_boundary(worker, meter, row, report)
             report["forwards"][stage] = deepcopy(meter.counts)
             before = bench.state_identity(worker)
             persist()
