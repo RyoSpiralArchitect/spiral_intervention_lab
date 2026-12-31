@@ -89,7 +89,9 @@ immediately before continuing. That changes context placement and is
 
 ## Reproduce offline
 
-Use the implementation at local commit `4de34d0` and an unused directory.
+Use the [frozen implementation at 4de34d0](https://github.com/RyoSpiralArchitect/spiral_intervention_lab/tree/4de34d0e1a4ab01321424d79aa7cb58dc5046091)
+and an unused directory. Later code retains the measured prefix even if
+boundary validation fails; it cannot run under the historical code hash.
 The [runner](../../scripts/compare_structure_b1_formats.py) refuses a
 changed plan and refuses to overwrite results, including failed attempts.
 

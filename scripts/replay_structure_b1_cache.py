@@ -85,12 +85,14 @@ def build_worker(model, task):
     return worker
 
 
-def align_boundary(worker, meter, row):
+def align_boundary(worker, meter, row, record):
     while not worker.done() and len(worker._output_token_ids()) < 32:
         worker.step()
         if bench.matched.BOUNDARY.search(worker.final_text()):
             break
     prefix = bench.tensor_identity(worker._current_token_tensor())
+    # Keep the observed identity even when validation or the diagnostic fails.
+    record["prefix"] = prefix
     if prefix != row["tokens_identity"] or worker.final_text() != row["prefix"]:
         raise ValueError("different prefix")
     meter.boundary_length = prefix["shape"][-1]
@@ -98,7 +100,6 @@ def align_boundary(worker, meter, row):
     observation = worker.request_controller_diagnostics(bench.clause_structure.offer(worker)["request"])[0]
     if observation["status"] != "ok":
         raise ValueError("diagnostic unavailable")
-    return prefix
 
 
 def run(args, report, persist, deadline):
@@ -128,7 +129,7 @@ def run(args, report, persist, deadline):
     runtime.run_with_cache = sample
     try:
         with meter.install():
-            report["prefix"] = align_boundary(worker, meter, row)
+            align_boundary(worker, meter, row, report)
             report["forwards"][stage] = deepcopy(meter.counts)
             before = bench.state_identity(worker)
             persist()

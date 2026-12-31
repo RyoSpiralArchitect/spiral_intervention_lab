@@ -75,6 +75,22 @@ def test_freeze_and_first_failure_are_not_overwritten(tmp_path, monkeypatch):
     assert (out / "results.json").read_bytes() == first
 
 
+@pytest.mark.parametrize("mismatch", [True, False])
+def test_boundary_failure_retains_the_actual_prefix(mismatch, monkeypatch):
+    worker = contract_worker()
+    monkeypatch.setattr(worker, "done", lambda: True)
+    observed = study.bench.tensor_identity(worker._current_token_tensor())
+    row = {"tokens_identity": {} if mismatch else observed, "prefix": worker.final_text()}
+    align = Mock(side_effect=RuntimeError("alignment failed"))
+    monkeypatch.setattr(study.bench.clause_specificity, "align_cache", align)
+    record = {}
+    with pytest.raises(ValueError if mismatch else RuntimeError,
+                       match="different prefix" if mismatch else "alignment failed"):
+        study.replay.align_boundary(worker, SimpleNamespace(), row, record)
+    assert record["prefix"] == observed
+    assert align.call_count == int(not mismatch)
+
+
 def test_archived_formats_are_paired_and_rescore_without_model_or_provider():
     directory = study.replay.ROOT / "results/structure_b1_formats_20261213"
     manifest = (directory / "manifest.json").read_bytes()
@@ -85,7 +101,9 @@ def test_archived_formats_are_paired_and_rescore_without_model_or_provider():
     assert receipt["checkpoint_sha256_verified"] == plan["checkpoint_sha256"]
     spec, original = study.replay.source_study()
     assert plan["source_sha256"] == study.replay.RECEIPT
-    assert plan["replay_sha256"] == study.replay.sha(study.REFERENCE)
+    assert plan["replay_sha256"] == study.replay.sha(study.REFERENCE) == study.REFERENCE_SHA
+    prior = json.loads(study.REFERENCE.read_bytes())
+    assert prior["source_sha256"] == plan["source_sha256"] and prior["status"] == "complete"
     assert plan["excluded"] == [{"case_id": "structure_001", "reason": "no_validated_hint"}]
     assert [c["case_id"] for c in plan["cases"]] == ["structure_000", "structure_002"]
     assert plan["order"] == list(study.FORMATS) and plan["templates"] == study.FORMATS
@@ -93,6 +111,12 @@ def test_archived_formats_are_paired_and_rescore_without_model_or_provider():
         assert row["case_id"] == case["case_id"] and list(row["arms"]) == plan["order"]
         source = next(r for r in original["cases"] if r["case_id"] == case["case_id"])
         assert case["hint"] == source["policies"]["b1"]["prompt_hint"]
+        replayed = case["case_id"] == prior["case_id"]
+        assert case["original_reference"] == ("offline_replay" if replayed else "live")
+        controls = {"b0": source["policies"]["b0"],
+                    "original": prior["b1"] if replayed else source["policies"]["b1"]}
+        assert case["controls"] == {
+            name: {key: value[key] for key in study.CONTROL_FIELDS} for name, value in controls.items()}
         assert row["setup"]["prefix"] == source["tokens_identity"] == case["inputs"]["b0"]
         frozen = next(c for c in spec["cases"] if c["case_id"] == case["case_id"])
         task = study.bench.SurfaceV2Env(study.task_from(frozen).case)

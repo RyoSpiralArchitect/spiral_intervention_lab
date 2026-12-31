@@ -149,7 +149,7 @@ def run_case(model, case, row, task, meter, result, persist):
     current = result["setup"] = {"status": "running", "forwards": meter.counts}
     try:
         with meter.install():
-            current["prefix"] = replay.align_boundary(worker, meter, row)
+            replay.align_boundary(worker, meter, row, current)
             current["status"] = "ok"
             persist()
             for name in FORMATS:
