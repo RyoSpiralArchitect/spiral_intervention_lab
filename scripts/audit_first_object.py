@@ -11,6 +11,9 @@ from SpiralInterventionLab.examples.rescore_structural_rescue import sha, task_f
 from SpiralInterventionLab.runtime.clause_form_gate import _FIRST
 from SpiralInterventionLab.tasks.structural_rescue_axes import evaluate_axes
 
+FROZEN_SHA = "110ff81b7eed024bc46cd0487e3dd64bbc78578d2d5b209cf7b898ddc934c0a2"
+RESULTS_SHA = "565dbb0f45c7f5ec3df9e62baa1d04ddf051fcf0f9ff60f58a03a61fa467e9f7"
+
 
 def count_phrase(text, phrase):
     return len(re.findall(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", " ".join(text.split()), re.I))
@@ -52,7 +55,7 @@ def audit(directory: Path):
     plan, run = json.loads(data), json.loads(raw)
     origin, spec, archive = trial.inputs()
     expected = [(r["case_id"], r["saved_next_id"], r["expected_signal"], r["arm"]) for r in plan["cases"]]
-    if (run["status"] != "complete" or run["manifest_sha256"] != sha(data)
+    if (run["status"] != "complete" or sha(data) != FROZEN_SHA or run["manifest_sha256"] != FROZEN_SHA
             or plan["protocol_sha256"] != sha(trial.PROTOCOL.read_bytes())
             or run["provider_calls"] or run["production_apply_allowed"] is not False
             or plan["origin"] != origin or tuple(expected) != trial.CASES
@@ -65,6 +68,9 @@ def audit(directory: Path):
         task = task_from(case)
         observed, ctx = row["observation"], row["observed_context"]
         paired = arm != "observe_only"
+        if (row.get("controller_choice", ...) is not None or row.get("production_apply_allowed") is not False
+                or row["b0"].get("runtime_telemetry") != [] or row["b0"].get("command", ...) is not None):
+            raise ValueError("unexpected controller or baseline write: " + key)
         if (row["case_id"] != key or row["status"] != "complete" or row["arm"] != arm
                 or row["archive_check"]["tokens_identity"] != old["tokens_identity"]
                 or ctx["checkpoint_identity"] != run["verified_checkpoint_identity"]
@@ -72,7 +78,7 @@ def audit(directory: Path):
                 or ctx["winner"] != top or observed["raw_winner"] != top or observed["signal"] != signal
                 or observed["role_mismatch"] is not (None if not paired else signal == "other_roster_name")
                 or row["b0"]["output"] != old["policies"]["b0"]["output"]
-                or row["b0"]["command"] is not None or row["b0"]["first_token_id"] != top
+                or row["b0"]["first_token_id"] != top
                 or row["write_verified"] is not paired or ("counterfactual" in row) != paired
                 or row["read_checks"]["edited_attempts"] != int(paired)):
             raise ValueError("incomplete or mismatched pair: " + key)
@@ -111,6 +117,9 @@ def audit(directory: Path):
                 summary["axes_rescues" if outcome["axes_pass"] else "axes_regressions"].append(key)
             if base["deadline_mentions"] < 2 <= outcome["deadline_mentions"]:
                 summary["new_deadline_repetitions"].append(key)
+    # Role and structural scores alone cannot authenticate the recorded suffix.
+    if sha(raw) != RESULTS_SHA:
+        raise ValueError("not the frozen first-object results")
     return {"scope": "post_hoc_saved_branch_projection_not_live_policy", "total_cases": len(rows),
             "manifest_sha256": sha(data), "results_sha256": sha(raw),
             "new_model_calls": 0, "production_apply_allowed": False,
