@@ -99,7 +99,7 @@ with voucher and both failed with badge. This motivates crossing object
 nouns with names and roles under a fixed prompt template; it does not
 isolate a general effect of possession or license broad intervention.
 
-The matched second-item follow-up re-runs all
+The [matched second-item follow-up](first_object_nouns.md) re-runs all
 eight 1/1 contexts with badge, voucher and permit, distinguishing the
 eight repeat inputs from the 16 substitutions.
 

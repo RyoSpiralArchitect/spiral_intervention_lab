@@ -1,0 +1,1356 @@
+{
+  "scope": "prospective_choices_shared_branches_not_controller_trials",
+  "new_model_calls": 0,
+  "production_apply_allowed": false,
+  "total_cases": 24,
+  "forwards": {
+    "setup": 72,
+    "diagnostic": 161,
+    "continuation": 476
+  },
+  "natural_signals": {
+    "send": {
+      "source_recipient": 4,
+      "not_roster_initial": 8
+    },
+    "give": {
+      "source_recipient": 9,
+      "not_roster_initial": 3
+    }
+  },
+  "mismatch_vs_send_disagreements": [
+    "noun_0_0_send_badge",
+    "noun_0_0_send_voucher",
+    "noun_0_0_send_permit",
+    "noun_0_1_send_badge"
+  ],
+  "projections": {
+    "b0": {
+      "would_probe": [],
+      "winner_changes": 0,
+      "correct_recipient_probes": 0,
+      "axes_pass": 14,
+      "literal_pass": 0,
+      "rescues": [],
+      "regressions": [],
+      "new_repeated_deadlines": []
+    },
+    "all_complete_names": {
+      "would_probe": [
+        "noun_0_0_send_badge",
+        "noun_0_0_send_voucher",
+        "noun_0_0_send_permit",
+        "noun_0_0_give_voucher",
+        "noun_0_0_give_permit",
+        "noun_0_0_give_badge",
+        "noun_0_1_send_badge",
+        "noun_0_1_give_badge",
+        "noun_0_1_give_voucher",
+        "noun_0_1_give_permit",
+        "noun_1_0_give_permit",
+        "noun_1_0_give_badge",
+        "noun_1_1_give_badge"
+      ],
+      "winner_changes": 12,
+      "correct_recipient_probes": 13,
+      "axes_pass": 21,
+      "literal_pass": 0,
+      "rescues": [
+        "noun_0_0_send_voucher",
+        "noun_0_0_send_permit",
+        "noun_0_0_give_voucher",
+        "noun_0_0_give_badge",
+        "noun_0_1_give_voucher",
+        "noun_0_1_give_permit",
+        "noun_1_0_give_badge"
+      ],
+      "regressions": [],
+      "new_repeated_deadlines": []
+    },
+    "mismatch_only": {
+      "would_probe": [],
+      "winner_changes": 0,
+      "correct_recipient_probes": 0,
+      "axes_pass": 14,
+      "literal_pass": 0,
+      "rescues": [],
+      "regressions": [],
+      "new_repeated_deadlines": []
+    },
+    "send_only_shortcut": {
+      "would_probe": [
+        "noun_0_0_send_badge",
+        "noun_0_0_send_voucher",
+        "noun_0_0_send_permit",
+        "noun_0_1_send_badge"
+      ],
+      "winner_changes": 4,
+      "correct_recipient_probes": 4,
+      "axes_pass": 16,
+      "literal_pass": 0,
+      "rescues": [
+        "noun_0_0_send_voucher",
+        "noun_0_0_send_permit"
+      ],
+      "regressions": [],
+      "new_repeated_deadlines": []
+    }
+  },
+  "cases": [
+    {
+      "case_id": "noun_0_0_send_badge",
+      "block": 0,
+      "verb": "send",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1,
+        "possessive": true,
+        "destination": false
+      },
+      "counterfactual": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1,
+        "possessive": true,
+        "destination": false
+      },
+      "article_won": true,
+      "gap_before": 0.46875,
+      "gap_after": -1.140625,
+      "context_id": "len_0_11_0_send",
+      "second_noun": "badge",
+      "anchor": true,
+      "winner_kind": "source_recipient",
+      "winner_changed": true,
+      "possessive_rescue": false
+    },
+    {
+      "case_id": "noun_0_0_send_voucher",
+      "block": 0,
+      "verb": "send",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1,
+        "possessive": true,
+        "destination": false
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "article_won": true,
+      "gap_before": 0.34375,
+      "gap_after": -1.296875,
+      "context_id": "len_0_11_0_send",
+      "second_noun": "voucher",
+      "anchor": false,
+      "winner_kind": "source_recipient",
+      "winner_changed": true,
+      "possessive_rescue": true
+    },
+    {
+      "case_id": "noun_0_0_send_permit",
+      "block": 0,
+      "verb": "send",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1,
+        "possessive": true,
+        "destination": false
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "article_won": true,
+      "gap_before": 0.15625,
+      "gap_after": -1.46875,
+      "context_id": "len_0_11_0_send",
+      "second_noun": "permit",
+      "anchor": false,
+      "winner_kind": "source_recipient",
+      "winner_changed": true,
+      "possessive_rescue": true
+    },
+    {
+      "case_id": "noun_0_0_give_voucher",
+      "block": 0,
+      "verb": "give",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1,
+        "possessive": true,
+        "destination": false
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "article_won": true,
+      "gap_before": 1.296875,
+      "gap_after": -0.390625,
+      "context_id": "len_0_11_0_give",
+      "second_noun": "voucher",
+      "anchor": false,
+      "winner_kind": "source_recipient",
+      "winner_changed": true,
+      "possessive_rescue": true
+    },
+    {
+      "case_id": "noun_0_0_give_permit",
+      "block": 0,
+      "verb": "give",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "article_won": true,
+      "gap_before": 1.15625,
+      "gap_after": -0.5,
+      "context_id": "len_0_11_0_give",
+      "second_noun": "permit",
+      "anchor": false,
+      "winner_kind": "source_recipient",
+      "winner_changed": true,
+      "possessive_rescue": false
+    },
+    {
+      "case_id": "noun_0_0_give_badge",
+      "block": 0,
+      "verb": "give",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1,
+        "possessive": true,
+        "destination": false
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "article_won": true,
+      "gap_before": 1.453125,
+      "gap_after": -0.1875,
+      "context_id": "len_0_11_0_give",
+      "second_noun": "badge",
+      "anchor": true,
+      "winner_kind": "source_recipient",
+      "winner_changed": true,
+      "possessive_rescue": true
+    },
+    {
+      "case_id": "noun_0_1_send_permit",
+      "block": 0,
+      "verb": "send",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "counterfactual": null,
+      "context_id": "len_0_11_1_send",
+      "second_noun": "permit",
+      "anchor": false,
+      "winner_kind": "not_roster_initial",
+      "winner_changed": null,
+      "possessive_rescue": false
+    },
+    {
+      "case_id": "noun_0_1_send_badge",
+      "block": 0,
+      "verb": "send",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1,
+        "possessive": true,
+        "destination": false
+      },
+      "counterfactual": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1,
+        "possessive": true,
+        "destination": false
+      },
+      "article_won": true,
+      "gap_before": 0.03125,
+      "gap_after": -1.65625,
+      "context_id": "len_0_11_1_send",
+      "second_noun": "badge",
+      "anchor": true,
+      "winner_kind": "source_recipient",
+      "winner_changed": true,
+      "possessive_rescue": false
+    },
+    {
+      "case_id": "noun_0_1_send_voucher",
+      "block": 0,
+      "verb": "send",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "counterfactual": null,
+      "context_id": "len_0_11_1_send",
+      "second_noun": "voucher",
+      "anchor": false,
+      "winner_kind": "not_roster_initial",
+      "winner_changed": null,
+      "possessive_rescue": false
+    },
+    {
+      "case_id": "noun_0_1_give_badge",
+      "block": 0,
+      "verb": "give",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1,
+        "possessive": true,
+        "destination": false
+      },
+      "counterfactual": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1,
+        "possessive": true,
+        "destination": false
+      },
+      "article_won": false,
+      "gap_before": 1.90625,
+      "gap_after": 0.171875,
+      "context_id": "len_0_11_1_give",
+      "second_noun": "badge",
+      "anchor": true,
+      "winner_kind": "source_recipient",
+      "winner_changed": false,
+      "possessive_rescue": false
+    },
+    {
+      "case_id": "noun_0_1_give_voucher",
+      "block": 0,
+      "verb": "give",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1,
+        "possessive": true,
+        "destination": false
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "article_won": true,
+      "gap_before": 1.625,
+      "gap_after": -0.109375,
+      "context_id": "len_0_11_1_give",
+      "second_noun": "voucher",
+      "anchor": false,
+      "winner_kind": "source_recipient",
+      "winner_changed": true,
+      "possessive_rescue": true
+    },
+    {
+      "case_id": "noun_0_1_give_permit",
+      "block": 0,
+      "verb": "give",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1,
+        "possessive": true,
+        "destination": false
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "article_won": true,
+      "gap_before": 1.6875,
+      "gap_after": -0.0625,
+      "context_id": "len_0_11_1_give",
+      "second_noun": "permit",
+      "anchor": false,
+      "winner_kind": "source_recipient",
+      "winner_changed": true,
+      "possessive_rescue": true
+    },
+    {
+      "case_id": "noun_1_0_send_voucher",
+      "block": 1,
+      "verb": "send",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "counterfactual": null,
+      "context_id": "len_1_11_0_send",
+      "second_noun": "voucher",
+      "anchor": false,
+      "winner_kind": "not_roster_initial",
+      "winner_changed": null,
+      "possessive_rescue": false
+    },
+    {
+      "case_id": "noun_1_0_send_permit",
+      "block": 1,
+      "verb": "send",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "counterfactual": null,
+      "context_id": "len_1_11_0_send",
+      "second_noun": "permit",
+      "anchor": true,
+      "winner_kind": "not_roster_initial",
+      "winner_changed": null,
+      "possessive_rescue": false
+    },
+    {
+      "case_id": "noun_1_0_send_badge",
+      "block": 1,
+      "verb": "send",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "counterfactual": null,
+      "context_id": "len_1_11_0_send",
+      "second_noun": "badge",
+      "anchor": false,
+      "winner_kind": "not_roster_initial",
+      "winner_changed": null,
+      "possessive_rescue": false
+    },
+    {
+      "case_id": "noun_1_0_give_permit",
+      "block": 1,
+      "verb": "give",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "article_won": true,
+      "gap_before": 0.109375,
+      "gap_after": -1.640625,
+      "context_id": "len_1_11_0_give",
+      "second_noun": "permit",
+      "anchor": true,
+      "winner_kind": "source_recipient",
+      "winner_changed": true,
+      "possessive_rescue": false
+    },
+    {
+      "case_id": "noun_1_0_give_badge",
+      "block": 1,
+      "verb": "give",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": false,
+        "literal_pass": false,
+        "role": "unknown",
+        "join": null,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": false
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "article_won": true,
+      "gap_before": 0.15625,
+      "gap_after": -1.609375,
+      "context_id": "len_1_11_0_give",
+      "second_noun": "badge",
+      "anchor": false,
+      "winner_kind": "source_recipient",
+      "winner_changed": true,
+      "possessive_rescue": false
+    },
+    {
+      "case_id": "noun_1_0_give_voucher",
+      "block": 1,
+      "verb": "give",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "counterfactual": null,
+      "context_id": "len_1_11_0_give",
+      "second_noun": "voucher",
+      "anchor": false,
+      "winner_kind": "not_roster_initial",
+      "winner_changed": null,
+      "possessive_rescue": false
+    },
+    {
+      "case_id": "noun_1_1_send_badge",
+      "block": 1,
+      "verb": "send",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "counterfactual": null,
+      "context_id": "len_1_11_1_send",
+      "second_noun": "badge",
+      "anchor": false,
+      "winner_kind": "not_roster_initial",
+      "winner_changed": null,
+      "possessive_rescue": false
+    },
+    {
+      "case_id": "noun_1_1_send_voucher",
+      "block": 1,
+      "verb": "send",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "counterfactual": null,
+      "context_id": "len_1_11_1_send",
+      "second_noun": "voucher",
+      "anchor": false,
+      "winner_kind": "not_roster_initial",
+      "winner_changed": null,
+      "possessive_rescue": false
+    },
+    {
+      "case_id": "noun_1_1_send_permit",
+      "block": 1,
+      "verb": "send",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "counterfactual": null,
+      "context_id": "len_1_11_1_send",
+      "second_noun": "permit",
+      "anchor": true,
+      "winner_kind": "not_roster_initial",
+      "winner_changed": null,
+      "possessive_rescue": false
+    },
+    {
+      "case_id": "noun_1_1_give_voucher",
+      "block": 1,
+      "verb": "give",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "counterfactual": null,
+      "context_id": "len_1_11_1_give",
+      "second_noun": "voucher",
+      "anchor": false,
+      "winner_kind": "not_roster_initial",
+      "winner_changed": null,
+      "possessive_rescue": false
+    },
+    {
+      "case_id": "noun_1_1_give_permit",
+      "block": 1,
+      "verb": "give",
+      "signal": "not_roster_initial",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "counterfactual": null,
+      "context_id": "len_1_11_1_give",
+      "second_noun": "permit",
+      "anchor": true,
+      "winner_kind": "not_roster_initial",
+      "winner_changed": null,
+      "possessive_rescue": false
+    },
+    {
+      "case_id": "noun_1_1_give_badge",
+      "block": 1,
+      "verb": "give",
+      "signal": "source_recipient",
+      "b0": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "counterfactual": {
+        "axes_pass": true,
+        "literal_pass": false,
+        "role": "pass",
+        "join": true,
+        "deadline_mentions": 1,
+        "possessive": false,
+        "destination": true
+      },
+      "article_won": true,
+      "gap_before": 0.03125,
+      "gap_after": -1.609375,
+      "context_id": "len_1_11_1_give",
+      "second_noun": "badge",
+      "anchor": false,
+      "winner_kind": "source_recipient",
+      "winner_changed": true,
+      "possessive_rescue": false
+    }
+  ],
+  "anchors": {
+    "len_0_11_0_send": {
+      "prefix_equal": true,
+      "raw_readout_equal": true,
+      "b0_equal": true,
+      "availability_equal": true,
+      "edited_equal": true
+    },
+    "len_0_11_0_give": {
+      "prefix_equal": true,
+      "raw_readout_equal": true,
+      "b0_equal": true,
+      "availability_equal": true,
+      "edited_equal": true
+    },
+    "len_0_11_1_send": {
+      "prefix_equal": true,
+      "raw_readout_equal": true,
+      "b0_equal": true,
+      "availability_equal": true,
+      "edited_equal": true
+    },
+    "len_0_11_1_give": {
+      "prefix_equal": true,
+      "raw_readout_equal": true,
+      "b0_equal": true,
+      "availability_equal": true,
+      "edited_equal": true
+    },
+    "len_1_11_0_send": {
+      "prefix_equal": true,
+      "raw_readout_equal": true,
+      "b0_equal": true,
+      "availability_equal": true,
+      "edited_equal": null
+    },
+    "len_1_11_0_give": {
+      "prefix_equal": true,
+      "raw_readout_equal": true,
+      "b0_equal": true,
+      "availability_equal": true,
+      "edited_equal": true
+    },
+    "len_1_11_1_send": {
+      "prefix_equal": true,
+      "raw_readout_equal": true,
+      "b0_equal": true,
+      "availability_equal": true,
+      "edited_equal": null
+    },
+    "len_1_11_1_give": {
+      "prefix_equal": true,
+      "raw_readout_equal": true,
+      "b0_equal": true,
+      "availability_equal": true,
+      "edited_equal": null
+    }
+  },
+  "overall": {
+    "inputs": 24,
+    "b0_possessive": 9,
+    "b0_destination": 14,
+    "b0_pass": 14,
+    "writes": 13,
+    "article_wins": 12,
+    "eligible_possessive_failures": 9,
+    "possessive_rescues": [
+      "noun_0_0_send_voucher",
+      "noun_0_0_send_permit",
+      "noun_0_0_give_voucher",
+      "noun_0_0_give_badge",
+      "noun_0_1_give_voucher",
+      "noun_0_1_give_permit"
+    ],
+    "possessive_rescue_status": "observed",
+    "gains": [
+      "noun_0_0_send_voucher",
+      "noun_0_0_send_permit",
+      "noun_0_0_give_voucher",
+      "noun_0_0_give_badge",
+      "noun_0_1_give_voucher",
+      "noun_0_1_give_permit",
+      "noun_1_0_give_badge"
+    ],
+    "losses": [],
+    "all_names_pass": 21
+  },
+  "matched": {
+    "b0_possessive_badge_vs": {
+      "voucher": {
+        "both": [
+          "len_0_11_0_send",
+          "len_0_11_0_give",
+          "len_0_11_1_give"
+        ],
+        "neither": [
+          "len_1_11_0_send",
+          "len_1_11_0_give",
+          "len_1_11_1_send",
+          "len_1_11_1_give"
+        ],
+        "badge_only": [
+          "len_0_11_1_send"
+        ],
+        "alternative_only": []
+      },
+      "permit": {
+        "both": [
+          "len_0_11_0_send",
+          "len_0_11_1_give"
+        ],
+        "neither": [
+          "len_1_11_0_send",
+          "len_1_11_0_give",
+          "len_1_11_1_send",
+          "len_1_11_1_give"
+        ],
+        "badge_only": [
+          "len_0_11_0_give",
+          "len_0_11_1_send"
+        ],
+        "alternative_only": []
+      }
+    },
+    "all_three_probed": [
+      "len_0_11_0_send",
+      "len_0_11_0_give",
+      "len_0_11_1_give"
+    ],
+    "common_support": {
+      "badge": {
+        "inputs": 3,
+        "b0_possessive": 3,
+        "b0_destination": 0,
+        "b0_pass": 0,
+        "writes": 3,
+        "article_wins": 2,
+        "eligible_possessive_failures": 3,
+        "possessive_rescues": [
+          "noun_0_0_give_badge"
+        ],
+        "possessive_rescue_status": "observed",
+        "gains": [
+          "noun_0_0_give_badge"
+        ],
+        "losses": [],
+        "all_names_pass": 1
+      },
+      "voucher": {
+        "inputs": 3,
+        "b0_possessive": 3,
+        "b0_destination": 0,
+        "b0_pass": 0,
+        "writes": 3,
+        "article_wins": 3,
+        "eligible_possessive_failures": 3,
+        "possessive_rescues": [
+          "noun_0_0_send_voucher",
+          "noun_0_0_give_voucher",
+          "noun_0_1_give_voucher"
+        ],
+        "possessive_rescue_status": "observed",
+        "gains": [
+          "noun_0_0_send_voucher",
+          "noun_0_0_give_voucher",
+          "noun_0_1_give_voucher"
+        ],
+        "losses": [],
+        "all_names_pass": 3
+      },
+      "permit": {
+        "inputs": 3,
+        "b0_possessive": 2,
+        "b0_destination": 1,
+        "b0_pass": 1,
+        "writes": 3,
+        "article_wins": 3,
+        "eligible_possessive_failures": 2,
+        "possessive_rescues": [
+          "noun_0_0_send_permit",
+          "noun_0_1_give_permit"
+        ],
+        "possessive_rescue_status": "observed",
+        "gains": [
+          "noun_0_0_send_permit",
+          "noun_0_1_give_permit"
+        ],
+        "losses": [],
+        "all_names_pass": 3
+      }
+    },
+    "by_noun": {
+      "badge": {
+        "inputs": 8,
+        "b0_possessive": 4,
+        "b0_destination": 3,
+        "b0_pass": 3,
+        "writes": 6,
+        "article_wins": 5,
+        "eligible_possessive_failures": 4,
+        "possessive_rescues": [
+          "noun_0_0_give_badge"
+        ],
+        "possessive_rescue_status": "observed",
+        "gains": [
+          "noun_0_0_give_badge",
+          "noun_1_0_give_badge"
+        ],
+        "losses": [],
+        "all_names_pass": 5
+      },
+      "voucher": {
+        "inputs": 8,
+        "b0_possessive": 3,
+        "b0_destination": 5,
+        "b0_pass": 5,
+        "writes": 3,
+        "article_wins": 3,
+        "eligible_possessive_failures": 3,
+        "possessive_rescues": [
+          "noun_0_0_send_voucher",
+          "noun_0_0_give_voucher",
+          "noun_0_1_give_voucher"
+        ],
+        "possessive_rescue_status": "observed",
+        "gains": [
+          "noun_0_0_send_voucher",
+          "noun_0_0_give_voucher",
+          "noun_0_1_give_voucher"
+        ],
+        "losses": [],
+        "all_names_pass": 8
+      },
+      "permit": {
+        "inputs": 8,
+        "b0_possessive": 2,
+        "b0_destination": 6,
+        "b0_pass": 6,
+        "writes": 4,
+        "article_wins": 4,
+        "eligible_possessive_failures": 2,
+        "possessive_rescues": [
+          "noun_0_0_send_permit",
+          "noun_0_1_give_permit"
+        ],
+        "possessive_rescue_status": "observed",
+        "gains": [
+          "noun_0_0_send_permit",
+          "noun_0_1_give_permit"
+        ],
+        "losses": [],
+        "all_names_pass": 8
+      }
+    }
+  },
+  "by_block": {
+    "0": {
+      "b0_possessive_badge_vs": {
+        "voucher": {
+          "both": [
+            "len_0_11_0_send",
+            "len_0_11_0_give",
+            "len_0_11_1_give"
+          ],
+          "neither": [],
+          "badge_only": [
+            "len_0_11_1_send"
+          ],
+          "alternative_only": []
+        },
+        "permit": {
+          "both": [
+            "len_0_11_0_send",
+            "len_0_11_1_give"
+          ],
+          "neither": [],
+          "badge_only": [
+            "len_0_11_0_give",
+            "len_0_11_1_send"
+          ],
+          "alternative_only": []
+        }
+      },
+      "all_three_probed": [
+        "len_0_11_0_send",
+        "len_0_11_0_give",
+        "len_0_11_1_give"
+      ],
+      "common_support": {
+        "badge": {
+          "inputs": 3,
+          "b0_possessive": 3,
+          "b0_destination": 0,
+          "b0_pass": 0,
+          "writes": 3,
+          "article_wins": 2,
+          "eligible_possessive_failures": 3,
+          "possessive_rescues": [
+            "noun_0_0_give_badge"
+          ],
+          "possessive_rescue_status": "observed",
+          "gains": [
+            "noun_0_0_give_badge"
+          ],
+          "losses": [],
+          "all_names_pass": 1
+        },
+        "voucher": {
+          "inputs": 3,
+          "b0_possessive": 3,
+          "b0_destination": 0,
+          "b0_pass": 0,
+          "writes": 3,
+          "article_wins": 3,
+          "eligible_possessive_failures": 3,
+          "possessive_rescues": [
+            "noun_0_0_send_voucher",
+            "noun_0_0_give_voucher",
+            "noun_0_1_give_voucher"
+          ],
+          "possessive_rescue_status": "observed",
+          "gains": [
+            "noun_0_0_send_voucher",
+            "noun_0_0_give_voucher",
+            "noun_0_1_give_voucher"
+          ],
+          "losses": [],
+          "all_names_pass": 3
+        },
+        "permit": {
+          "inputs": 3,
+          "b0_possessive": 2,
+          "b0_destination": 1,
+          "b0_pass": 1,
+          "writes": 3,
+          "article_wins": 3,
+          "eligible_possessive_failures": 2,
+          "possessive_rescues": [
+            "noun_0_0_send_permit",
+            "noun_0_1_give_permit"
+          ],
+          "possessive_rescue_status": "observed",
+          "gains": [
+            "noun_0_0_send_permit",
+            "noun_0_1_give_permit"
+          ],
+          "losses": [],
+          "all_names_pass": 3
+        }
+      },
+      "by_noun": {
+        "badge": {
+          "inputs": 4,
+          "b0_possessive": 4,
+          "b0_destination": 0,
+          "b0_pass": 0,
+          "writes": 4,
+          "article_wins": 3,
+          "eligible_possessive_failures": 4,
+          "possessive_rescues": [
+            "noun_0_0_give_badge"
+          ],
+          "possessive_rescue_status": "observed",
+          "gains": [
+            "noun_0_0_give_badge"
+          ],
+          "losses": [],
+          "all_names_pass": 1
+        },
+        "voucher": {
+          "inputs": 4,
+          "b0_possessive": 3,
+          "b0_destination": 1,
+          "b0_pass": 1,
+          "writes": 3,
+          "article_wins": 3,
+          "eligible_possessive_failures": 3,
+          "possessive_rescues": [
+            "noun_0_0_send_voucher",
+            "noun_0_0_give_voucher",
+            "noun_0_1_give_voucher"
+          ],
+          "possessive_rescue_status": "observed",
+          "gains": [
+            "noun_0_0_send_voucher",
+            "noun_0_0_give_voucher",
+            "noun_0_1_give_voucher"
+          ],
+          "losses": [],
+          "all_names_pass": 4
+        },
+        "permit": {
+          "inputs": 4,
+          "b0_possessive": 2,
+          "b0_destination": 2,
+          "b0_pass": 2,
+          "writes": 3,
+          "article_wins": 3,
+          "eligible_possessive_failures": 2,
+          "possessive_rescues": [
+            "noun_0_0_send_permit",
+            "noun_0_1_give_permit"
+          ],
+          "possessive_rescue_status": "observed",
+          "gains": [
+            "noun_0_0_send_permit",
+            "noun_0_1_give_permit"
+          ],
+          "losses": [],
+          "all_names_pass": 4
+        }
+      }
+    },
+    "1": {
+      "b0_possessive_badge_vs": {
+        "voucher": {
+          "both": [],
+          "neither": [
+            "len_1_11_0_send",
+            "len_1_11_0_give",
+            "len_1_11_1_send",
+            "len_1_11_1_give"
+          ],
+          "badge_only": [],
+          "alternative_only": []
+        },
+        "permit": {
+          "both": [],
+          "neither": [
+            "len_1_11_0_send",
+            "len_1_11_0_give",
+            "len_1_11_1_send",
+            "len_1_11_1_give"
+          ],
+          "badge_only": [],
+          "alternative_only": []
+        }
+      },
+      "all_three_probed": [],
+      "common_support": {
+        "badge": {
+          "inputs": 0,
+          "b0_possessive": 0,
+          "b0_destination": 0,
+          "b0_pass": 0,
+          "writes": 0,
+          "article_wins": 0,
+          "eligible_possessive_failures": 0,
+          "possessive_rescues": [],
+          "possessive_rescue_status": "untested",
+          "gains": [],
+          "losses": [],
+          "all_names_pass": 0
+        },
+        "voucher": {
+          "inputs": 0,
+          "b0_possessive": 0,
+          "b0_destination": 0,
+          "b0_pass": 0,
+          "writes": 0,
+          "article_wins": 0,
+          "eligible_possessive_failures": 0,
+          "possessive_rescues": [],
+          "possessive_rescue_status": "untested",
+          "gains": [],
+          "losses": [],
+          "all_names_pass": 0
+        },
+        "permit": {
+          "inputs": 0,
+          "b0_possessive": 0,
+          "b0_destination": 0,
+          "b0_pass": 0,
+          "writes": 0,
+          "article_wins": 0,
+          "eligible_possessive_failures": 0,
+          "possessive_rescues": [],
+          "possessive_rescue_status": "untested",
+          "gains": [],
+          "losses": [],
+          "all_names_pass": 0
+        }
+      },
+      "by_noun": {
+        "badge": {
+          "inputs": 4,
+          "b0_possessive": 0,
+          "b0_destination": 3,
+          "b0_pass": 3,
+          "writes": 2,
+          "article_wins": 2,
+          "eligible_possessive_failures": 0,
+          "possessive_rescues": [],
+          "possessive_rescue_status": "untested",
+          "gains": [
+            "noun_1_0_give_badge"
+          ],
+          "losses": [],
+          "all_names_pass": 4
+        },
+        "voucher": {
+          "inputs": 4,
+          "b0_possessive": 0,
+          "b0_destination": 4,
+          "b0_pass": 4,
+          "writes": 0,
+          "article_wins": 0,
+          "eligible_possessive_failures": 0,
+          "possessive_rescues": [],
+          "possessive_rescue_status": "untested",
+          "gains": [],
+          "losses": [],
+          "all_names_pass": 4
+        },
+        "permit": {
+          "inputs": 4,
+          "b0_possessive": 0,
+          "b0_destination": 4,
+          "b0_pass": 4,
+          "writes": 1,
+          "article_wins": 1,
+          "eligible_possessive_failures": 0,
+          "possessive_rescues": [],
+          "possessive_rescue_status": "untested",
+          "gains": [],
+          "losses": [],
+          "all_names_pass": 4
+        }
+      }
+    }
+  },
+  "by_input": {
+    "repeats": {
+      "inputs": 8,
+      "b0_possessive": 4,
+      "b0_destination": 4,
+      "b0_pass": 4,
+      "writes": 5,
+      "article_wins": 4,
+      "eligible_possessive_failures": 4,
+      "possessive_rescues": [
+        "noun_0_0_give_badge"
+      ],
+      "possessive_rescue_status": "observed",
+      "gains": [
+        "noun_0_0_give_badge"
+      ],
+      "losses": [],
+      "all_names_pass": 5
+    },
+    "new": {
+      "inputs": 16,
+      "b0_possessive": 5,
+      "b0_destination": 10,
+      "b0_pass": 10,
+      "writes": 8,
+      "article_wins": 8,
+      "eligible_possessive_failures": 5,
+      "possessive_rescues": [
+        "noun_0_0_send_voucher",
+        "noun_0_0_send_permit",
+        "noun_0_0_give_voucher",
+        "noun_0_1_give_voucher",
+        "noun_0_1_give_permit"
+      ],
+      "possessive_rescue_status": "observed",
+      "gains": [
+        "noun_0_0_send_voucher",
+        "noun_0_0_send_permit",
+        "noun_0_0_give_voucher",
+        "noun_0_1_give_voucher",
+        "noun_0_1_give_permit",
+        "noun_1_0_give_badge"
+      ],
+      "losses": [],
+      "all_names_pass": 16
+    }
+  },
+  "manifest_sha256": "79b61353b13ac293202a3309d0b55533c802c7782ec01316c75d3e2c6150c6e0",
+  "results_sha256": "4f9147453e2873f845bca3b614535110d1d65d0ef6db67c6df9acc7c2479b29e",
+  "token_check": {
+    "tokenizer_sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+    "verified_outputs": 37
+  }
+}

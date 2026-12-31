@@ -41,6 +41,13 @@ The repo has now moved beyond the initial v0 scaffold. It includes the intervent
 
 Key current notes:
 
+- [Second-item crossing](docs/first_object_nouns.md)
+  With both middle names held at one token, varying badge / voucher /
+  permit gave 14/24 structural passes without edits and 21/24 on shared
+  branches probing complete names. Six gains restored destinations and
+  one recovered a missing clause. All nine baseline possessives were in
+  one frame. No answer kept the explicit purpose.
+
 - [Role versus name token count](docs/first_object_lengths.md)
   In 32 Llama prompts, no one-token pair naturally produced the wrong
   second agent at the first object. The primary rescue question is untested.
