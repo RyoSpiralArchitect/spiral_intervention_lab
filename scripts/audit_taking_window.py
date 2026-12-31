@@ -33,6 +33,12 @@ def check_arm(case, arm, ctx, task):
             or (ctx["winner"] == arm["first_token_id"]
                 and logits["max"] - logits["article"] != read["edited_gap_to_fixed_winner"])):
         raise ValueError("invalid branch readout or prefix")
+    # Omitting the rest of the vocabulary can only raise the softmax probability.
+    peak = max(logits["article"], logits["recipient"])
+    article = math.exp(logits["article"] - peak)
+    recipient = math.exp(logits["recipient"] - peak)
+    if after > article / (article + recipient) + 1e-12:
+        raise ValueError("article probability exceeds the two-token bound")
     for token, label in ((study.trial.ARTICLE_ID, "article"), (study.STEFAN, "recipient")):
         if arm["first_token_id"] == token and logits[label] != logits["max"]:
             raise ValueError("winner logit mismatch")

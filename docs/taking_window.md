@@ -100,6 +100,11 @@ losses separately. A measured gap here is not a forecast made earlier.
 
 ## Reproduction
 
+The reader checks that the saved article probability and its change
+agree across branches. The article and recipient logits give an upper
+bound on that probability, not an independent reconstruction of the
+full-vocabulary softmax.
+
 Audit without generating new continuations (choose a new output file):
 
 ~~~sh

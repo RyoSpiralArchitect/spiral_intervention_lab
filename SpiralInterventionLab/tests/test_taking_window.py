@@ -106,6 +106,7 @@ def test_reject_tampered_taking_receipt(tmp_path, error):
     ("row", "forward totals differ"),
     ("both", "disagree with boundary reads"),
     ("probability", "inconsistent article probability"),
+    ("joint", "exceeds the two-token bound"),
     ("delta", "inconsistent article probability"),
     ("nan", "inconsistent article probability"),
     ("boolean", "inconsistent article probability"),
@@ -126,7 +127,9 @@ def test_taking_audit_reconciles_physical_counts_and_probabilities(tmp_path, fau
         if fault == "baseline":
             read["baseline_probability"] += 0.01
         else:
-            read["edited_probability"] = {"nan": float("nan"), "boolean": True, "probability": 1.01}[fault]
+            read["edited_probability"] = {
+                "nan": float("nan"), "boolean": True, "probability": 1.01, "joint": 0.9,
+            }[fault]
         read["probability_delta"] = read["edited_probability"] - read["baseline_probability"]
     (tmp_path / "manifest.json").write_bytes((DIRECTORY / "manifest.json").read_bytes())
     (tmp_path / "results.json").write_text(json.dumps(run))
