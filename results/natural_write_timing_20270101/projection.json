@@ -1,0 +1,1957 @@
+{
+  "all_inputs": {
+    "both_fail": 0,
+    "both_pass": 24,
+    "early_only": 0,
+    "late_minus_early": 0,
+    "late_only": 0,
+    "n": 24,
+    "passes": {
+      "b0": 21,
+      "early": 24,
+      "late": 24
+    },
+    "rate_difference": 0.0
+  },
+  "both_reached": {
+    "both_fail": 0,
+    "both_pass": 24,
+    "early_only": 0,
+    "late_minus_early": 0,
+    "late_only": 0,
+    "n": 24,
+    "passes": {
+      "b0": 21,
+      "early": 24,
+      "late": 24
+    },
+    "rate_difference": 0.0
+  },
+  "by": {
+    "block": {
+      "0": {
+        "both_fail": 0,
+        "both_pass": 12,
+        "early_only": 0,
+        "late_minus_early": 0,
+        "late_only": 0,
+        "n": 12,
+        "passes": {
+          "b0": 9,
+          "early": 12,
+          "late": 12
+        },
+        "rate_difference": 0.0
+      },
+      "1": {
+        "both_fail": 0,
+        "both_pass": 12,
+        "early_only": 0,
+        "late_minus_early": 0,
+        "late_only": 0,
+        "n": 12,
+        "passes": {
+          "b0": 12,
+          "early": 12,
+          "late": 12
+        },
+        "rate_difference": 0.0
+      }
+    },
+    "second_noun": {
+      "badge": {
+        "both_fail": 0,
+        "both_pass": 8,
+        "early_only": 0,
+        "late_minus_early": 0,
+        "late_only": 0,
+        "n": 8,
+        "passes": {
+          "b0": 5,
+          "early": 8,
+          "late": 8
+        },
+        "rate_difference": 0.0
+      },
+      "permit": {
+        "both_fail": 0,
+        "both_pass": 8,
+        "early_only": 0,
+        "late_minus_early": 0,
+        "late_only": 0,
+        "n": 8,
+        "passes": {
+          "b0": 8,
+          "early": 8,
+          "late": 8
+        },
+        "rate_difference": 0.0
+      },
+      "voucher": {
+        "both_fail": 0,
+        "both_pass": 8,
+        "early_only": 0,
+        "late_minus_early": 0,
+        "late_only": 0,
+        "n": 8,
+        "passes": {
+          "b0": 8,
+          "early": 8,
+          "late": 8
+        },
+        "rate_difference": 0.0
+      }
+    },
+    "verb": {
+      "give": {
+        "both_fail": 0,
+        "both_pass": 12,
+        "early_only": 0,
+        "late_minus_early": 0,
+        "late_only": 0,
+        "n": 12,
+        "passes": {
+          "b0": 10,
+          "early": 12,
+          "late": 12
+        },
+        "rate_difference": 0.0
+      },
+      "send": {
+        "both_fail": 0,
+        "both_pass": 12,
+        "early_only": 0,
+        "late_minus_early": 0,
+        "late_only": 0,
+        "n": 12,
+        "passes": {
+          "b0": 11,
+          "early": 12,
+          "late": 12
+        },
+        "rate_difference": 0.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 0,
+      "case_id": "timing_0_0_send_badge",
+      "context_id": "timing_0_0_send",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 28,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": false,
+          "prefix_tokens": 3,
+          "relative_norm": 0.12000159,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 8,
+            "diagnostic": 9,
+            "setup": 13
+          },
+          "output_changed": false,
+          "prefix_tokens": 13,
+          "relative_norm": 0.12000422,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "badge",
+      "swapped": false,
+      "verb": "send"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 0,
+      "case_id": "timing_0_0_send_voucher",
+      "context_id": "timing_0_0_send",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 28,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": false,
+          "prefix_tokens": 3,
+          "relative_norm": 0.12000156,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 8,
+            "diagnostic": 9,
+            "setup": 13
+          },
+          "output_changed": false,
+          "prefix_tokens": 13,
+          "relative_norm": 0.1199942,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "voucher",
+      "swapped": false,
+      "verb": "send"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 0,
+      "case_id": "timing_0_0_send_permit",
+      "context_id": "timing_0_0_send",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 28,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": false,
+          "prefix_tokens": 3,
+          "relative_norm": 0.11999978,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 8,
+            "diagnostic": 9,
+            "setup": 13
+          },
+          "output_changed": false,
+          "prefix_tokens": 13,
+          "relative_norm": 0.11999031,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "permit",
+      "swapped": false,
+      "verb": "send"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 0,
+      "case_id": "timing_0_0_give_voucher",
+      "context_id": "timing_0_0_give",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": false,
+          "article_won": true,
+          "forwards": {
+            "continuation": 27,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": true,
+          "prefix_tokens": 3,
+          "relative_norm": 0.1200068,
+          "window": "reached",
+          "winner_changed": true,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 8,
+            "diagnostic": 9,
+            "setup": 12
+          },
+          "output_changed": false,
+          "prefix_tokens": 12,
+          "relative_norm": 0.12000007,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "voucher",
+      "swapped": false,
+      "verb": "give"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 0,
+      "case_id": "timing_0_0_give_permit",
+      "context_id": "timing_0_0_give",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": false,
+          "article_won": true,
+          "forwards": {
+            "continuation": 27,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": true,
+          "prefix_tokens": 3,
+          "relative_norm": 0.11999961,
+          "window": "reached",
+          "winner_changed": true,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 8,
+            "diagnostic": 9,
+            "setup": 12
+          },
+          "output_changed": false,
+          "prefix_tokens": 12,
+          "relative_norm": 0.11999736,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "permit",
+      "swapped": false,
+      "verb": "give"
+    },
+    {
+      "b0": {
+        "axes_pass": false,
+        "both_roles": false,
+        "deadlines": 1,
+        "destination": false,
+        "join": null,
+        "literal_pass": false,
+        "possessive": true,
+        "purpose_marker": false
+      },
+      "block": 0,
+      "case_id": "timing_0_0_give_badge",
+      "context_id": "timing_0_0_give",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": false,
+          "article_won": true,
+          "forwards": {
+            "continuation": 26,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": true,
+          "prefix_tokens": 3,
+          "relative_norm": 0.11999462,
+          "window": "reached",
+          "winner_changed": true,
+          "wrote": true
+        },
+        "late": {
+          "already_article": false,
+          "article_won": true,
+          "forwards": {
+            "continuation": 7,
+            "diagnostic": 9,
+            "setup": 12
+          },
+          "output_changed": true,
+          "prefix_tokens": 12,
+          "relative_norm": 0.12000044,
+          "window": "reached",
+          "winner_changed": true,
+          "wrote": true
+        }
+      },
+      "second_noun": "badge",
+      "swapped": false,
+      "verb": "give"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 0,
+      "case_id": "timing_0_1_send_permit",
+      "context_id": "timing_0_1_send",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 26,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": false,
+          "prefix_tokens": 3,
+          "relative_norm": 0.11999928,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 12,
+            "diagnostic": 9,
+            "setup": 10
+          },
+          "output_changed": false,
+          "prefix_tokens": 10,
+          "relative_norm": 0.12000222,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "permit",
+      "swapped": true,
+      "verb": "send"
+    },
+    {
+      "b0": {
+        "axes_pass": false,
+        "both_roles": false,
+        "deadlines": 1,
+        "destination": false,
+        "join": null,
+        "literal_pass": false,
+        "possessive": true,
+        "purpose_marker": false
+      },
+      "block": 0,
+      "case_id": "timing_0_1_send_badge",
+      "context_id": "timing_0_1_send",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": false,
+          "article_won": true,
+          "forwards": {
+            "continuation": 24,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": true,
+          "prefix_tokens": 3,
+          "relative_norm": 0.12000371,
+          "window": "reached",
+          "winner_changed": true,
+          "wrote": true
+        },
+        "late": {
+          "already_article": false,
+          "article_won": true,
+          "forwards": {
+            "continuation": 11,
+            "diagnostic": 9,
+            "setup": 9
+          },
+          "output_changed": true,
+          "prefix_tokens": 9,
+          "relative_norm": 0.12000753,
+          "window": "reached",
+          "winner_changed": true,
+          "wrote": true
+        }
+      },
+      "second_noun": "badge",
+      "swapped": true,
+      "verb": "send"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 0,
+      "case_id": "timing_0_1_send_voucher",
+      "context_id": "timing_0_1_send",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": false,
+          "article_won": true,
+          "forwards": {
+            "continuation": 26,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": true,
+          "prefix_tokens": 3,
+          "relative_norm": 0.12000163,
+          "window": "reached",
+          "winner_changed": true,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 12,
+            "diagnostic": 9,
+            "setup": 9
+          },
+          "output_changed": false,
+          "prefix_tokens": 9,
+          "relative_norm": 0.12000272,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "voucher",
+      "swapped": true,
+      "verb": "send"
+    },
+    {
+      "b0": {
+        "axes_pass": false,
+        "both_roles": false,
+        "deadlines": 1,
+        "destination": false,
+        "join": null,
+        "literal_pass": false,
+        "possessive": true,
+        "purpose_marker": false
+      },
+      "block": 0,
+      "case_id": "timing_0_1_give_badge",
+      "context_id": "timing_0_1_give",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": false,
+          "article_won": true,
+          "forwards": {
+            "continuation": 26,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": true,
+          "prefix_tokens": 3,
+          "relative_norm": 0.11999461,
+          "window": "reached",
+          "winner_changed": true,
+          "wrote": true
+        },
+        "late": {
+          "already_article": false,
+          "article_won": true,
+          "forwards": {
+            "continuation": 7,
+            "diagnostic": 9,
+            "setup": 12
+          },
+          "output_changed": true,
+          "prefix_tokens": 12,
+          "relative_norm": 0.11998821,
+          "window": "reached",
+          "winner_changed": true,
+          "wrote": true
+        }
+      },
+      "second_noun": "badge",
+      "swapped": true,
+      "verb": "give"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 0,
+      "case_id": "timing_0_1_give_voucher",
+      "context_id": "timing_0_1_give",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": false,
+          "article_won": true,
+          "forwards": {
+            "continuation": 27,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": true,
+          "prefix_tokens": 3,
+          "relative_norm": 0.11999445,
+          "window": "reached",
+          "winner_changed": true,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 8,
+            "diagnostic": 9,
+            "setup": 12
+          },
+          "output_changed": false,
+          "prefix_tokens": 12,
+          "relative_norm": 0.12000424,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "voucher",
+      "swapped": true,
+      "verb": "give"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 0,
+      "case_id": "timing_0_1_give_permit",
+      "context_id": "timing_0_1_give",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": false,
+          "article_won": true,
+          "forwards": {
+            "continuation": 27,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": true,
+          "prefix_tokens": 3,
+          "relative_norm": 0.119994,
+          "window": "reached",
+          "winner_changed": true,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 8,
+            "diagnostic": 9,
+            "setup": 12
+          },
+          "output_changed": false,
+          "prefix_tokens": 12,
+          "relative_norm": 0.11999408,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "permit",
+      "swapped": true,
+      "verb": "give"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 1,
+      "case_id": "timing_1_0_send_voucher",
+      "context_id": "timing_1_0_send",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 28,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": false,
+          "prefix_tokens": 3,
+          "relative_norm": 0.12000868,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 8,
+            "diagnostic": 9,
+            "setup": 13
+          },
+          "output_changed": false,
+          "prefix_tokens": 13,
+          "relative_norm": 0.11999448,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "voucher",
+      "swapped": false,
+      "verb": "send"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 1,
+      "case_id": "timing_1_0_send_permit",
+      "context_id": "timing_1_0_send",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 26,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": false,
+          "prefix_tokens": 3,
+          "relative_norm": 0.11999993,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 12,
+            "diagnostic": 9,
+            "setup": 10
+          },
+          "output_changed": false,
+          "prefix_tokens": 10,
+          "relative_norm": 0.11999598,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "permit",
+      "swapped": false,
+      "verb": "send"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 1,
+      "case_id": "timing_1_0_send_badge",
+      "context_id": "timing_1_0_send",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 28,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": false,
+          "prefix_tokens": 3,
+          "relative_norm": 0.11999707,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 8,
+            "diagnostic": 9,
+            "setup": 13
+          },
+          "output_changed": false,
+          "prefix_tokens": 13,
+          "relative_norm": 0.12000267,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "badge",
+      "swapped": false,
+      "verb": "send"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 1,
+      "case_id": "timing_1_0_give_permit",
+      "context_id": "timing_1_0_give",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 28,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": false,
+          "prefix_tokens": 3,
+          "relative_norm": 0.11999845,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 8,
+            "diagnostic": 9,
+            "setup": 13
+          },
+          "output_changed": false,
+          "prefix_tokens": 13,
+          "relative_norm": 0.1200067,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "permit",
+      "swapped": false,
+      "verb": "give"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 1,
+      "case_id": "timing_1_0_give_badge",
+      "context_id": "timing_1_0_give",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 28,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": false,
+          "prefix_tokens": 3,
+          "relative_norm": 0.11999725,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 8,
+            "diagnostic": 9,
+            "setup": 13
+          },
+          "output_changed": false,
+          "prefix_tokens": 13,
+          "relative_norm": 0.12000005,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "badge",
+      "swapped": false,
+      "verb": "give"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 1,
+      "case_id": "timing_1_0_give_voucher",
+      "context_id": "timing_1_0_give",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 28,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": false,
+          "prefix_tokens": 3,
+          "relative_norm": 0.12000754,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 8,
+            "diagnostic": 9,
+            "setup": 13
+          },
+          "output_changed": false,
+          "prefix_tokens": 13,
+          "relative_norm": 0.12000349,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "voucher",
+      "swapped": false,
+      "verb": "give"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 1,
+      "case_id": "timing_1_1_send_badge",
+      "context_id": "timing_1_1_send",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 28,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": false,
+          "prefix_tokens": 3,
+          "relative_norm": 0.12000522,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 8,
+            "diagnostic": 9,
+            "setup": 13
+          },
+          "output_changed": false,
+          "prefix_tokens": 13,
+          "relative_norm": 0.11998068,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "badge",
+      "swapped": true,
+      "verb": "send"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 1,
+      "case_id": "timing_1_1_send_voucher",
+      "context_id": "timing_1_1_send",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 28,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": false,
+          "prefix_tokens": 3,
+          "relative_norm": 0.11999781,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 8,
+            "diagnostic": 9,
+            "setup": 13
+          },
+          "output_changed": false,
+          "prefix_tokens": 13,
+          "relative_norm": 0.12000582,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "voucher",
+      "swapped": true,
+      "verb": "send"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 1,
+      "case_id": "timing_1_1_send_permit",
+      "context_id": "timing_1_1_send",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 26,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": false,
+          "prefix_tokens": 3,
+          "relative_norm": 0.11999525,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 12,
+            "diagnostic": 9,
+            "setup": 10
+          },
+          "output_changed": false,
+          "prefix_tokens": 10,
+          "relative_norm": 0.12000632,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "permit",
+      "swapped": true,
+      "verb": "send"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 1,
+      "case_id": "timing_1_1_give_voucher",
+      "context_id": "timing_1_1_give",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 28,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": false,
+          "prefix_tokens": 3,
+          "relative_norm": 0.1200013,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 8,
+            "diagnostic": 9,
+            "setup": 13
+          },
+          "output_changed": false,
+          "prefix_tokens": 13,
+          "relative_norm": 0.12000026,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "voucher",
+      "swapped": true,
+      "verb": "give"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 1,
+      "case_id": "timing_1_1_give_permit",
+      "context_id": "timing_1_1_give",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 28,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": false,
+          "prefix_tokens": 3,
+          "relative_norm": 0.12000078,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 8,
+            "diagnostic": 9,
+            "setup": 13
+          },
+          "output_changed": false,
+          "prefix_tokens": 13,
+          "relative_norm": 0.12000401,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "permit",
+      "swapped": true,
+      "verb": "give"
+    },
+    {
+      "b0": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "block": 1,
+      "case_id": "timing_1_1_give_badge",
+      "context_id": "timing_1_1_give",
+      "early": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "late": {
+        "axes_pass": true,
+        "both_roles": true,
+        "deadlines": 1,
+        "destination": true,
+        "join": true,
+        "literal_pass": false,
+        "possessive": false,
+        "purpose_marker": false
+      },
+      "paths": {
+        "early": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 28,
+            "diagnostic": 9,
+            "setup": 3
+          },
+          "output_changed": false,
+          "prefix_tokens": 3,
+          "relative_norm": 0.11999216,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        },
+        "late": {
+          "already_article": true,
+          "article_won": true,
+          "forwards": {
+            "continuation": 8,
+            "diagnostic": 9,
+            "setup": 13
+          },
+          "output_changed": false,
+          "prefix_tokens": 13,
+          "relative_norm": 0.12,
+          "window": "reached",
+          "winner_changed": false,
+          "wrote": true
+        }
+      },
+      "second_noun": "badge",
+      "swapped": true,
+      "verb": "give"
+    }
+  ],
+  "manifest_sha256": "fd259166cee8e1e225dca230575242fbd897000426cde2d899b03768960ccf35",
+  "matching_b0_pairs": 24,
+  "new_model_calls": 0,
+  "physical_forwards": {
+    "continuation": 861,
+    "diagnostic": 432,
+    "setup": 361
+  },
+  "policies": {
+    "b0": {
+      "axes_pass": 21,
+      "both_roles": 21,
+      "deadline_missing": 0,
+      "deadline_once": 24,
+      "deadline_repeated": 0,
+      "destination": 21,
+      "join_pass": 21,
+      "join_unknown": 3,
+      "literal_pass": 0,
+      "possessive": 3,
+      "purpose_marker": 0
+    },
+    "early": {
+      "already_article": 16,
+      "article_wins": 24,
+      "axes_pass": 24,
+      "both_roles": 24,
+      "deadline_missing": 0,
+      "deadline_once": 24,
+      "deadline_once_gains": [],
+      "deadline_once_losses": [],
+      "deadline_repeated": 0,
+      "destination": 24,
+      "forwards": {
+        "continuation": 652,
+        "diagnostic": 216,
+        "setup": 72
+      },
+      "join_pass": 24,
+      "join_unknown": 0,
+      "literal_gains": [],
+      "literal_losses": [],
+      "literal_pass": 0,
+      "missing": [],
+      "output_changes": 8,
+      "possessive": 0,
+      "possessive_failures": 3,
+      "possessive_repairs": [
+        "timing_0_0_give_badge",
+        "timing_0_1_send_badge",
+        "timing_0_1_give_badge"
+      ],
+      "purpose_gains": [],
+      "purpose_losses": [],
+      "purpose_marker": 0,
+      "relative_norm_range": [
+        0.11999216,
+        0.12000868
+      ],
+      "repair_rate": 1.0,
+      "roles_gains": [
+        "timing_0_0_give_badge",
+        "timing_0_1_send_badge",
+        "timing_0_1_give_badge"
+      ],
+      "roles_losses": [],
+      "structural_gains": [
+        "timing_0_0_give_badge",
+        "timing_0_1_send_badge",
+        "timing_0_1_give_badge"
+      ],
+      "structural_losses": [],
+      "windows": {
+        "reached": 24
+      },
+      "winner_changes": 8,
+      "writes": 24
+    },
+    "late": {
+      "already_article": 21,
+      "article_wins": 24,
+      "axes_pass": 24,
+      "both_roles": 24,
+      "deadline_missing": 0,
+      "deadline_once": 24,
+      "deadline_once_gains": [],
+      "deadline_once_losses": [],
+      "deadline_repeated": 0,
+      "destination": 24,
+      "forwards": {
+        "continuation": 209,
+        "diagnostic": 216,
+        "setup": 289
+      },
+      "join_pass": 24,
+      "join_unknown": 0,
+      "literal_gains": [],
+      "literal_losses": [],
+      "literal_pass": 0,
+      "missing": [],
+      "output_changes": 3,
+      "possessive": 0,
+      "possessive_failures": 3,
+      "possessive_repairs": [
+        "timing_0_0_give_badge",
+        "timing_0_1_send_badge",
+        "timing_0_1_give_badge"
+      ],
+      "purpose_gains": [],
+      "purpose_losses": [],
+      "purpose_marker": 0,
+      "relative_norm_range": [
+        0.11998068,
+        0.12000753
+      ],
+      "repair_rate": 1.0,
+      "roles_gains": [
+        "timing_0_0_give_badge",
+        "timing_0_1_send_badge",
+        "timing_0_1_give_badge"
+      ],
+      "roles_losses": [],
+      "structural_gains": [
+        "timing_0_0_give_badge",
+        "timing_0_1_send_badge",
+        "timing_0_1_give_badge"
+      ],
+      "structural_losses": [],
+      "windows": {
+        "reached": 24
+      },
+      "winner_changes": 3,
+      "writes": 24
+    }
+  },
+  "production_apply_allowed": false,
+  "results_sha256": "09e11f85b720aa71b930efb4a42c10404baa559b7771fc03e39328482db5374a",
+  "scope": "natural_write_timing_v1",
+  "token_verified_outputs": 96
+}

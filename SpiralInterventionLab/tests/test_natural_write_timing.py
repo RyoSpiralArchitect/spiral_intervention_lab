@@ -209,3 +209,130 @@ def test_all_inputs_keep_missed_opportunities_and_semantic_losses():
     assert summary["possessive_failures"] == 4 and summary["possessive_repairs"] == ["1", "3"]
     assert summary["purpose_losses"] == summary["deadline_once_losses"] == summary["structural_gains"]
     assert summary["forwards"]["setup"] == 160
+
+
+@pytest.mark.parametrize("ids,expected,position", [
+    ([9, study.TAKING, 9, study.TAKING, 6], "reached", 2),
+    ([9] * 39 + [study.TAKING, 6], "reached", 40),
+    ([9] * 40 + [study.TAKING, 6], "search_limit", 40),
+    ([9] * 39 + [6], "stopped", 40),
+])
+def test_first_natural_late_boundary_and_limit(ids, expected, position):
+    class Sequence:
+        _steps = 0
+
+        def _output_token_ids(self):
+            return ids[:self._steps]
+
+        def _collect_active_edits(self):
+            return []
+
+        def done(self):
+            return self._steps == len(ids)
+
+        def step(self):
+            self._steps += 1
+
+    sequence = Sequence()
+    assert study.locate(sequence, None, "late") == expected and sequence._steps == position
+    with pytest.raises(ValueError, match="non-fresh"):
+        study.locate(sequence, None, "late")
+
+
+DIRECTORY = study.ROOT / "results/natural_write_timing_20270101"
+FROZEN = "fd259166cee8e1e225dca230575242fbd897000426cde2d899b03768960ccf35"
+RAW = "09e11f85b720aa71b930efb4a42c10404baa559b7771fc03e39328482db5374a"
+EXPECTED = {"b0": 21, "early": 24, "late": 24}
+
+
+def test_frozen_timing_identity_and_accounting():
+    # CI can verify the exact approved evidence without installing the Llama tokenizer.
+    blobs = [(DIRECTORY / name).read_bytes() for name in ("manifest.json", "results.json", "projection.json")]
+    plan, run, projection = map(json.loads, blobs)
+    digest = study.cross.sha
+    assert digest(blobs[0]) == FROZEN == run["manifest_sha256"] == projection["manifest_sha256"]
+    assert digest(blobs[1]) == RAW == projection["results_sha256"]
+    assert digest(study.PROTOCOL.read_bytes()) == plan["protocol_sha256"]
+    assert run["status"] == "complete" and run["provider_calls"] == 0
+    assert plan["cases"] == json.loads(study.nouns.serialize(study.cohort()))
+    assert projection["matching_b0_pairs"] == len(run["cases"]) == 24
+    calls, wins, scores, writes = Counter(), Counter(), Counter(), Counter()
+    for case, pair, summary in zip(plan["cases"], run["cases"], projection["cases"], strict=True):
+        assert case["case_id"] == pair["case_id"] == summary["case_id"]
+        paths = pair["paths"]
+        study.check_pair(paths)
+        results = {"b0": paths["early"]["b0"]}
+        for key in study.TIMINGS:
+            path = paths[key]
+            present = "counterfactual" in path
+            assert present == path["write_verified"] == (path["window"] == "reached")
+            writes[key] += present
+            results[key] = path["counterfactual"] if present else path["b0"]
+            calls.update({stage: v["completed"] for stage, v in path["forwards"].items()})
+        for key, arm in results.items():
+            axes = study.cross.evaluate_axes(study.cross.task_from(case), arm["output"])
+            assert summary[key]["axes_pass"] == axes["joint_success"]
+            assert summary[key]["literal_pass"] == axes["normcap_v2_pass"]
+            scores[key] += axes["joint_success"]
+        wins[summary["early"]["axes_pass"], summary["late"]["axes_pass"]] += 1
+    assert dict(calls) == projection["physical_forwards"]
+    assert projection["token_verified_outputs"] == 48 + sum(writes.values())
+    assert dict(writes) == {k: projection["policies"][k]["writes"] for k in study.TIMINGS}
+    assert projection["all_inputs"]["passes"] == dict(scores) == EXPECTED
+    assert wins[False, True] == projection["all_inputs"]["late_only"]
+    assert wins[True, False] == projection["all_inputs"]["early_only"]
+    assert wins[False, True] - wins[True, False] == projection["all_inputs"]["late_minus_early"]
+
+
+@pytest.mark.skipif("SIL_AUDIT_TOKENIZER_JSON" not in os.environ, reason="optional local tokenizer")
+def test_reproduce_timing_projection_byte_for_byte():
+    path = Path(os.environ["SIL_AUDIT_TOKENIZER_JSON"])
+    result = audit.project(DIRECTORY, FROZEN, path)
+    assert study.nouns.serialize(result) == (DIRECTORY / "projection.json").read_bytes()
+
+
+def test_no_projection_without_verified_tokens_or_complete_run(tmp_path):
+    with pytest.raises(ValueError, match="matching tokenizer"):
+        audit.project(DIRECTORY, FROZEN, None)
+    wrong = tmp_path / "tokenizer.json"
+    wrong.write_text("{}")
+    with pytest.raises(ValueError, match="matching tokenizer"):
+        audit.project(DIRECTORY, FROZEN, wrong)
+    (tmp_path / "manifest.json").write_bytes((DIRECTORY / "manifest.json").read_bytes())
+    raw = json.loads((DIRECTORY / "results.json").read_bytes())
+    raw["status"] = "running"
+    (tmp_path / "results.json").write_text(json.dumps(raw))
+    with pytest.raises(ValueError, match="complete frozen"):
+        audit.project(tmp_path, FROZEN, wrong)
+
+
+def test_observed_wording_changes_do_not_imply_semantic_superiority():
+    run = json.loads((DIRECTORY / "results.json").read_bytes())
+    cases = json.loads((DIRECTORY / "manifest.json").read_bytes())["cases"]
+    changed_early, moved_deadline, repaired = [], [], []
+    for case, pair in zip(cases, run["cases"], strict=True):
+        early, late = (pair["paths"][key] for key in study.TIMINGS)
+        original = early["b0"]["output"]
+        left, right = (path["counterfactual"]["output"] for path in (early, late))
+        agent, verb, _, recipient = case["frames_evaluation_only"][0]
+        assert f"{agent} should {verb}" in case["source"]
+        for text in (original, left, right):
+            assert text.count(case["deadline"]) == 1
+            assert case["purpose"] not in text.split()
+            assert text.lstrip().startswith(f"{agent} {verb}s ") and "should" not in text.split()
+        if late["b0"]["axes"]["joint_success"]:
+            assert right == original
+        else:
+            assert late["b0"]["axes"]["clause_join_ok"] is None
+            assert "Stefan's badge" in original
+            assert right == original.replace("Stefan's badge", "the badge to Stefan")
+            assert left != original
+            repaired.append(case["case_id"])
+        if left != original:
+            changed_early.append(case["case_id"])
+            assert f"{recipient} a ticket" in original and f"the ticket to {recipient}" in left
+            if left.endswith("before supper.") != original.endswith("before supper."):
+                moved_deadline.append(case["case_id"])
+    assert len(changed_early) == 8
+    assert repaired == ["timing_0_0_give_badge", "timing_0_1_send_badge", "timing_0_1_give_badge"]
+    assert moved_deadline == ["timing_0_1_send_voucher"]
