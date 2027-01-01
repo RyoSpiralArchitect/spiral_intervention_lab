@@ -41,6 +41,12 @@ The repo has now moved beyond the initial v0 scaffold. It includes the intervent
 
 Key current notes:
 
+- [One write on naturally generated prefixes](docs/natural_write_timing.md)
+  On 24 new prompts the worker reached both positions. One write at
+  the first object or after taking repaired the same three failures
+  (21 to 24 structural passes). Early changed eight answers, late only
+  three, with 24 writes each. Neither preserved the explicit purpose.
+
 - [Second-object window after taking](docs/taking_window.md)
   Holding the archived first clause fixed, one local write repaired two
   of the three remaining badge failures. The third started farther from
